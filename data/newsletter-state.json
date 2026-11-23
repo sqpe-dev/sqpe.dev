@@ -3,8 +3,8 @@
   "lastDeployedIssue": "2026-11-08",
   "pendingItemIds": [],
   "incompleteCheck": {
-    "date": "2026-11-15",
-    "reason": "Remaining discovery review is unfinished; the November 8 runtime deadline and exemption correction was deployed and verified November 15.",
+    "date": "2026-11-22",
+    "reason": "Publication blocked: Wrangler unauthenticated, no in-app browser available, and automatic approval for saving project changes timed out. Existing production issue and feeds verified. No new issue prepared.",
     "verifiedCandidates": [
       {
         "id": "snowflake-page-filtering-2026-11-10",
@@ -17,6 +17,18 @@
         "date": "2026-11-13",
         "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
         "finding": "Declarative Automation Bundles support AI Function tasks in Beta; distinct from November 4 task introduction."
+      },
+      {
+        "id": "snowflake-extract-citations-preview",
+        "date": "2026-11-18",
+        "source": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations",
+        "finding": "Preview citations provide page numbers and bounding boxes or text offsets for extracted fields, optionally alongside extraction scores."
+      },
+      {
+        "id": "snowflake-prompt-caching-ga",
+        "date": "2026-11-18",
+        "source": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching",
+        "finding": "Automatic shared-prefix caching generally available for AI_COMPLETE; distinct from September response caching. Vendor cost and latency claims not independently reproduced."
       }
     ],
     "correction": {
