@@ -1,3 +1,4 @@
+import { validateSurvey } from './survey.mjs';
 import { peoplePage, validatePeopleCoverage } from './people.mjs';
 import { bibtexEntry } from './bibtex.mjs';
 import { validateCatalog } from './validate-catalog.mjs';
@@ -27,6 +28,10 @@ const newsletter = JSON.parse(await readFile('data/newsletter.json', 'utf8'));
 validateNewsletter(newsletter, bibliography);
 const latestIssue = newestIssues(newsletter)[0];
 validateCatalog(bibliography, JSON.parse(await readFile('data/reference-inventory.json', 'utf8')));
+validateSurvey(
+  await readFile('references/state-of-the-art.md', 'utf8'),
+  JSON.parse(await readFile('data/reference-inventory.json', 'utf8')),
+);
 const research = bibliography.filter((r) => r.profile && r.category !== 'Industry platform');
 const industry = bibliography.filter((r) => r.profile && r.category === 'Industry platform');
 const records = bibliography.filter((r) => r.profile);

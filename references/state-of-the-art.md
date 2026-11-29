@@ -1,6 +1,6 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: October 23, 2026. See the [Changelog](#changelog)._
+_Last updated: November 29, 2026. See the [Changelog](#changelog)._
 
 ## Scope
 
@@ -513,6 +513,12 @@ EVAPORATE is not an SQPE in the same direct sense as LOTUS or UQE, but it addres
 
 ---
 
+#### TADA: reusable semantic outputs for analytical workflows
+
+[Semantic Atoms for Scalable Text Analysis in Data Analytics in the Era of LLM-Based Agents](https://arxiv.org/abs/2610.34860) studies analytical workflows that interleave language-model processing with exact SQL or Python computation. Its **Tagging** atom produces a row-aligned column, while **Categorization** produces a category table. These materialized outputs expose reusable semantic state to subsequent analytical steps. TADA-Agent realizes the interface inside generated Python programs and is evaluated on TABench's 40 complete analysis requests.
+
+This is relevant to the boundary between semantic and relational execution: the choice of intermediate representation determines which later steps need another model call and which can operate on explicit data.
+
 ### 4. Hybrid structured/unstructured query languages
 
 #### SUQL
@@ -529,6 +535,12 @@ Key ideas:
 Why it matters:
 
 SUQL is important because many enterprise questions require both structured constraints and unstructured evidence. For example: "Find high-value customers whose last support call suggests they are likely to churn." That query is neither pure SQL nor pure RAG.
+
+#### OmniTQA: relational-semantic plans over hybrid schemas
+
+[From Textual Columns to Query Plans](https://aclanthology.org/2026.findings-aacl.200/) introduces **OmniTQA**, a framework for questions whose relevant attributes may be explicit columns or implicit in free text. It compiles questions into DAGs of relational and semantic operators, explores alternative semantic interpretations, and applies cost-aware optimization before execution across relational and LLM engines.
+
+Its SQPE relevance is the execution plan: extracting an implicit attribute, filtering on it, and joining the result become operations that can be organized together. The reported evaluation concerns hybrid table question answering; it does not establish a general equivalence between model-based interpretations of a question.
 
 #### dIR and related hybrid retrieval/query systems
 
@@ -673,6 +685,12 @@ Conceptually, FFX complements Kalypso:
 | Relational intermediate representation | Avoid flattening join-heavy subplans before semantic operators | FFX |
 | LLM serving and KV-cache scheduling | Avoid recomputing shared prefixes after semantic plans are formed | Kalypso |
 | Operator access path | Reduce or approximate expensive semantic invocations | LOTUS, UQE, FDJ, SemJoin, Larch |
+
+#### SeqoFlow: joint plan adaptation and concurrent-query scheduling
+
+[Navigating Runtime Dynamism in Semantic Query Serving](https://arxiv.org/abs/2611.04248) introduces **SeqoFlow**. It addresses a coupling between inter-query scheduling and within-query plan adaptation: remaining model work depends on the plan, while a useful schedule requires an estimate of that work. SeqoFlow considers equivalence-preserving alternatives under operator dependencies, adapts at batch boundaries, and uses speculative cost estimates to guide both decisions.
+
+The preprint extends the serving discussion from reuse and pipelining to runtime feedback across concurrent queries. Its latency results are workload-dependent empirical evidence; the plan alternatives remain constrained by operator dependencies.
 
 #### Related serving and runtime work
 
@@ -821,6 +839,12 @@ flowchart LR
 #### UDA-Bench: relational answers over extracted unstructured data
 
 [Unstructured Data Analysis using LLMs: A Comprehensive Benchmark](https://arxiv.org/abs/2510.27119) (Deng et al.; reported as PVLDB 2026 in subsequent literature) evaluates unstructured-document analytics against manually annotated **relational views** and query workloads. The benchmark decomposes performance into extraction of relational attributes from documents, evaluation of classical relational operators on those attributes, and end-to-end query correctness. This bridges SemBench's heterogeneous semantic-operator scenarios, LROBench's relation-native operator variants, and the **uncertainty-propagation** problems studied below. Its repository is available at [UDA-Bench](https://github.com/Chandrika2527/UDA-Bench).
+
+#### SemCEB and Cascadeability: evaluating optimizer inputs and proxy cascades
+
+[SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081) isolates cardinality estimation for semantic filters and joins. Its 102 curated queries over text and images compare sampling methods and an adaptation of semantic histograms on accuracy, cost, latency, and memory. This fills a different evaluation role from an end-to-end engine benchmark: it tests an input to plan selection rather than only the final plan's performance.
+
+[Cascadeability and the Realization Gap](https://arxiv.org/abs/2611.23898) compares four semantic-filter systems through proxy construction, threshold calibration, and cascade inference. **Cascadeability** is the retrospective oracle reduction attainable from fixed proxy scores at an accuracy target, computed with complete oracle labels. The **realization gap** separates that attainable reduction from the reduction achieved by the calibrated cascade. The ten-workload study helps distinguish proxy limitations from calibration limitations; its retrospective diagnostic is not an online guarantee available without the labels.
 
 #### Same Query, Different Answer: run-to-run variance in SQPE execution
 
@@ -989,6 +1013,16 @@ Why it matters:
 
 This paper is important because it decomposes semantic filtering into reusable physical design knobs rather than treating each published method as a separate algorithm. It also shows that **difficulty-aware operator selection** belongs inside the SQPE optimizer.
 
+### Adaptive semantic filtering and task-aligned routing
+
+Three November preprints refine different parts of the proxy-cascade access path:
+
+- [CascadeFilter](https://arxiv.org/abs/2611.08367) jointly searches stage thresholds for a small model processing extracted evidence and full documents before forwarding unresolved cases to an oracle. It minimizes token-aware cost over a fixed grid subject to an oracle-relative error constraint. Its calibration procedure addresses selection among threshold configurations; agreement with the oracle remains distinct from correctness against external labels.
+- [OASIS](https://arxiv.org/abs/2611.24518) combines a query-independent document-similarity graph with query-conditioned proxy learning. Density-aware active learning and adaptive calibration determine how many oracle labels to acquire for an online semantic filter. The preprint reports latency and model-invocation reductions under its evaluated accuracy setting.
+- [PROBE](https://arxiv.org/abs/2611.01454) targets highly selective multimodal predicates. It combines selectivity-adaptive sampling, a learned proxy, graph-based score refinement, and separate calibration before routing candidates to the LLM. The evaluation studies the quality/cost trade-off when qualifying rows are rare; its measured F1 should not be treated as a universal accuracy guarantee.
+
+[ARoute: Task-Aligned Batch and Streaming Model Routing](https://arxiv.org/abs/2611.13209) is a related technique for selecting a model before inference using learned task-specific accuracy and cost signals. Its batch and streaming variants allocate a cost budget across requests, and its evaluation includes SWAN value-filling tasks alongside general reasoning and coding tasks. ARoute is useful context for model selection within an execution plan, rather than a complete semantic query engine.
+
 ### Certified semantic views and cross-query oracle-label reuse
 
 A semantic filter result is not merely a transient Boolean mask: it is a potentially reusable **materialized semantic view** of the oracle's decisions. But predicate-text similarity and natural-language entailment do not reliably imply label agreement, especially under stochastic model execution. [SemWeave: Semantic Common Expressions for LLM-powered Query Processing](https://doi.org/10.1145/3788853.3801593) explores reuse by matching previous semantic predicates and inferred entailment relations. It is an instructive optimization but its reused decisions are not intrinsically certified against the current predicate.
@@ -1003,6 +1037,8 @@ A semantic filter result is not merely a transient Boolean mask: it is a potenti
 The paper evaluates four recorded workloads totaling **725,000** oracle labels, replayed in **145,000** queries: **99.63%** of replayed queries met both targets (for the evaluated `delta=0.05` setup), with **28–45%** fewer oracle calls than exact evaluation. Reworded repeats saved a further **27–36%** under the study's settings. These empirical percentages should be read with the formal guarantee's scope: user-specified precision/recall are measured **relative to the configured oracle's reference labels**, not independently verified human truth; the benchmark replays recorded decisions, not live stochastic calls. The guarantee applies to semantic filtering over text, **not** semantic joins, ranking, or arbitrary multioperator plans.
 
 This brings together query-result caching, materialized-view maintenance, statistical AQP, and per-query cascades. It exposes a new access path for SQPE optimizers: **cross-query reuse as a ranking/prior signal plus certified fresh evaluation**, rather than direct semantic-cache substitution. It is complementary to [BARGAIN](https://arxiv.org/abs/2509.02896), embedding proxies, and [JEVDB](https://arxiv.org/abs/2610.02046)'s reusable condition index; the last is a reusable *attribute/decision index*, not the same as a certified reuse of previous predicate labels.
+
+Two additional reuse designs clarify the design space. [SemReuse](https://arxiv.org/abs/2610.16035) uses inferred relationships between predicates to provisionally accept or skip tuples from materialized filter results, then audits each rewritten result with finite-population precision/recall bounds. Additional evaluations repair cases where the requested guarantees cannot yet be established. In contrast, [OCTOPUS](https://arxiv.org/abs/2610.32586) makes persistent semantic tags and tag operators the database representation of reusable judgments. The tag model emphasizes materialization and subsequent relational access; its reported model-call reductions on SemBench's movie scenario should be distinguished from the per-query certification provided by audited reuse methods.
 
 ### Semantic joins: FDJ, SemJoin, ABJ, and BaS
 
@@ -1932,6 +1968,10 @@ Open questions:
 
 ---
 
+[The Value Semantics Layer](https://arxiv.org/abs/2611.23629) proposes persistent, planner-visible assertions about distributional, relational, process, quantitative, and policy semantics of data values. Its Value Semantic Types are intended to help validate analytical operations and select operators. This is adjacent semantic infrastructure for planning, with prototype realizations described in the preprint; it does not by itself supply an execution algorithm or accuracy guarantee for LLM-backed predicates.
+
+---
+
 ## Implications for SQPE system design
 
 A practical SQPE should probably include the following components:
@@ -2002,6 +2042,11 @@ For a concise but deep entry into the area:
 
 ### Core SQPE papers
 
+- [SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators](https://arxiv.org/abs/2610.16035). Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen. arXiv:2610.16035, 2026.
+- [OCTOPUS: Towards A Tag Model for Cross-Query Reuse in Semantic Query Processing](https://arxiv.org/abs/2610.32586). GuangXue Zhang, Nada Lahjouji, Yiming Lin, Ashwin Colaco, Sharad Mehrotra. arXiv:2610.32586, 2026.
+- [Semantic Atoms for Scalable Text Analysis in Data Analytics in the Era of LLM-Based Agents](https://arxiv.org/abs/2610.34860). Jinxiang Xie, Zihao Li, Rui Ding, Bartuer Zhou, Shi Han, Dongmei Zhang. arXiv:2610.34860, 2026.
+- [From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](https://aclanthology.org/2026.findings-aacl.200/). Nima Shahbazi, Seiji Maekawa, Nikita Bhutani, Estevam Hruschka. Findings of IJCNLP-AACL 2026, pp. 3979–4002.
+
 - [NousDB - A Fast Query Engine for Semantic Analytics](https://arxiv.org/abs/2610.28551). Christos Tsapelas, Georgia Koutrika, Yannis Ioannidis. arXiv:2610.28551, 2026. Version 1 requested; v2 was posted October 21, 2026.
 - [Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB](https://arxiv.org/abs/2610.02046). Zhengle Wang, Hanxu Yan, Fuheng Zhao, Chunwei Liu. arXiv:2610.02046, 2026.
 - [Semantic Views: Certified Reuse of LLM Labels Across Semantic Queries](https://arxiv.org/abs/2610.12768). Oktie Hassanzadeh, Dharmashankar Subramanian. arXiv:2610.12768, 2026. [Code/data](https://github.com/semviews/lotus-semviews).
@@ -2026,6 +2071,13 @@ For a concise but deep entry into the area:
 
 
 ### Operator-specific optimizer and query-centric workflow papers
+
+- [CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection](https://arxiv.org/abs/2611.08367). Yanji He, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang. arXiv:2611.08367, 2026.
+- [Towards Online Adaptive LLM-based Semantic Filtering](https://arxiv.org/abs/2611.24518). Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao. arXiv:2611.24518, 2026.
+- [PROBE: Learned Proxy-Based Execution for Highly Selective Multimodal Semantic Queries](https://arxiv.org/abs/2611.01454). Haikai Zhao, Haisheng Fu, Zhengjie Miao, Zhenman Fang. arXiv:2611.01454, 2026.
+- [SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081). Andreas Zimmerer, Claudius Kühn, Yang Li, Mihail Stoian, Renata Borovica-Gajic, Andreas Kipf. arXiv:2606.23081, 2026.
+- [Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering](https://arxiv.org/abs/2611.23898). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. arXiv:2611.23898, 2026.
+- [ARoute: Task-Aligned Batch and Streaming Model Routing](https://arxiv.org/abs/2611.13209). Daofu Zhang, Qingcheng Zeng, Chunwei Liu, Fuheng Zhao. arXiv:2611.13209, 2026.
 
 - [CADENZA: Compiling Natural-Language Intent into Task-Specific Operator DAGs for Semantic Query Processing](https://arxiv.org/abs/2606.29151). Jaehyun Ha, Yongjoo Park, Wook-Shin Han. SIGMOD 2027 / arXiv 2026.
 - [Larch: Learned Query Optimization for Semantic Predicates](https://arxiv.org/abs/2606.07923). Fuheng Zhao, Pawel Liskowski, Zihan Li, Benjamin Han, Puxuan Yu, Varich Boonsanong, Dimitris Tsirogiannis, Anupam Datta. 2026.
@@ -2070,6 +2122,9 @@ For a concise but deep entry into the area:
 
 
 ### Serving-layer, runtime, and adjacent pipeline systems
+
+- [Navigating Runtime Dynamism in Semantic Query Serving](https://arxiv.org/abs/2611.04248). Hengrui Zhang, Xupeng Miao. arXiv:2611.04248, 2026.
+- [The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI](https://arxiv.org/abs/2611.23629). Jalal Mahmud, Eser Kandogan. arXiv:2611.23629, 2026.
 
 - [From Interpretation to Compilation: A Compilation-Based Execution Engine for Semantic Operator Systems (SemBaker)](https://arxiv.org/abs/2608.06677). Wenkai Dong, Yifan Wang. arXiv:2608.06677, 2026. [Code](https://github.com/iDB-Research-Group/SemBaker).
 - [The Design of an LLM-powered Unstructured Analytics System (Aryn/Sycamore)](https://arxiv.org/abs/2409.00847). Eric Anderson et al. CIDR 2025. A closely related declarative-document architecture discussed by NousDB.
@@ -2208,6 +2263,7 @@ This section consolidates the previous update notes into one end-of-document his
 | September 4, 2026 | Serving-layer expansion | Added Kalypso and the relational LLM serving layer, including query-plan-aware pipelining, cross-operator KV-cache reuse, adaptive GPU-memory-aware scheduling, token-bound estimation, virtual/explicit pinning, and related LLM serving/runtime work such as vLLM, SGLang, Orca, Sarathi-Serve, DistServe, Llumnix, Prompt Cache, Continuous Prompts, SemPipes, Task Cascades, and Deep Research runtime. |
 | September 29, 2026 | Recent literature and ranking/top-k sweep | Reviewed recent SQPE-adjacent academic and product work released after the previous update. Added DASE for evidence linking and semantic prefiltering, FFX for factorized/vectorized execution over semantic-query intermediates, The Stochastic Shift for evaluation of AI-operator SQL, HybridDeepResearch as an adjacent SQL-plus-web benchmark, and Snowflake AI_FUNCTION_EVALUATION / AI_FUNCTION_OPTIMIZATION as productized quality/cost evaluation and prompt/model optimization. Screened SAGE but did not rely on it as a stable source because the arXiv record is marked withdrawn with no PDF available. Added ListK for listwise semantic `ORDER BY ... LIMIT K`, Approximating Opaque Top-k Queries as an adjacent AQP/top-k foundation for expensive black-box scoring functions, and RankLLM/RankZephyr as relevant listwise-ranker infrastructure. |
 | October 23, 2026 | Query-engine, reuse, and reliability integration | Read and integrated four October 2026 preprints: NousDB (DataFusion, semantic algebra, token histograms, fidelity-certified batching and token-aware repartitioning), JEVDB (typed non-generative decisions, conditional semantic Bloom Filters, Shelob), SemViews (provenance-rich cross-query label reuse with finite-sample precision/recall certification), and Same Query, Different Answer (run-to-run variability across SemBench, LROBench, UDA-Bench). Followed their cited work to add SemBaker, UDA-Bench, SemWeave, Aryn/Sycamore, and DataFusion. Extended relevant system-family sections, operator/access-path taxonomy, benchmark and guarantee discussions, comparison matrix, Mermaid mindmaps, and references; retained all prior sections. |
+| November 29, 2026 | Adaptive execution, reuse, and evaluation update | Integrated publication-record and abstract findings for SeqoFlow, PROBE, CascadeFilter, OASIS, Cascadeability, ARoute, OmniTQA, TADA semantic atoms, OCTOPUS, SemReuse, SemCEB, and the Value Semantics Layer. Added twelve bibliography entries and connected the work to the existing system-family, serving, benchmark, filtering, reuse, and semantic-layer discussions. SemCEB and SemReuse are older omissions included in this update. Preserved earlier sections, diagrams, tables, references, and changelog history; this update does not claim full-paper review or independent reproduction. |
 
 ### Sources added or elevated in the core SQPE expansion
 

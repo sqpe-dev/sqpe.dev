@@ -1,7 +1,16 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["status", "operation", "date", "summary", "sources", "blockers", "coverage"],
+  "required": [
+    "status",
+    "operation",
+    "date",
+    "summary",
+    "sources",
+    "blockers",
+    "coverage",
+    "survey"
+  ],
   "properties": {
     "status": {
       "type": "string",
@@ -52,6 +61,26 @@
           "uniqueItems": true
         },
         "peoplePendingCatalogIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "survey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "summary", "sources"],
+      "properties": {
+        "status": {
+          "enum": ["updated", "unchanged"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "sources": {
           "type": "array",
           "items": {
             "type": "string"

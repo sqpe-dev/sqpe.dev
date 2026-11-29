@@ -8,6 +8,12 @@ import { validateCatalog } from './validate-catalog.mjs';
 import { validateNewsletter, newestIssues } from './newsletter.mjs';
 import { verifyDeployment } from './verify-deployment.mjs';
 import { auditCoverage } from './coverage.mjs';
+import {
+  surveyPath,
+  syncSurveyReferences,
+  referenceOnlyChange,
+  validateSurveyProposal,
+} from './survey.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = resolve(site, '../catalog');
@@ -49,6 +55,8 @@ export function validateProposal({
   inventory,
   beforePeople,
   people,
+  beforeSurvey,
+  survey,
   report,
   operation,
   date,
@@ -75,6 +83,15 @@ export function validateProposal({
     assert.ok(typeof source.finding === 'string' && source.finding.trim());
     checked.add(source.url);
   }
+  validateSurveyProposal({
+    before: beforeSurvey,
+    after: survey,
+    inventory,
+    report: report.survey,
+    checked,
+    date,
+    operation,
+  });
   assert.deepEqual(
     after.policy,
     before.policy,
@@ -137,7 +154,7 @@ export function validateProposal({
     );
   for (const record of records) {
     const old = oldRecords.find((r) => r.id === record.id);
-    if (!isDeepStrictEqual(old, record)) {
+    if (!isDeepStrictEqual(old, record) && !referenceOnlyChange(old, record, inventory)) {
       assert.ok(
         checked.has(record.url),
         `Changed record needs its primary URL in the source report: ${record.id}`,
@@ -239,6 +256,7 @@ async function accept(proposalDirectory) {
     'catalog/data/reference-inventory.json',
     'report.json',
     'site/data/people.json',
+    'site/' + surveyPath,
   ];
   for (const file of files) {
     const stats = await lstat(resolve(proposal, file));
@@ -247,17 +265,30 @@ async function accept(proposalDirectory) {
       `Invalid proposal file: ${file}`,
     );
   }
-  const [before, after, oldRecords, records, inventory, report, beforePeople, people] =
-    await Promise.all([
-      json(resolve(site, 'data/newsletter.json')),
-      json(resolve(proposal, files[0])),
-      json(resolve(catalog, 'data/records.json')),
-      json(resolve(proposal, files[1])),
-      json(resolve(proposal, files[2])),
-      json(resolve(proposal, files[3])),
-      json(resolve(site, 'data/people.json')),
-      json(resolve(proposal, files[4])),
-    ]);
+  const [
+    before,
+    after,
+    oldRecords,
+    proposedRecords,
+    proposedInventory,
+    report,
+    beforePeople,
+    people,
+    beforeSurvey,
+    survey,
+  ] = await Promise.all([
+    json(resolve(site, 'data/newsletter.json')),
+    json(resolve(proposal, files[0])),
+    json(resolve(catalog, 'data/records.json')),
+    json(resolve(proposal, files[1])),
+    json(resolve(proposal, files[2])),
+    json(resolve(proposal, files[3])),
+    json(resolve(site, 'data/people.json')),
+    json(resolve(proposal, files[4])),
+    readFile(resolve(site, surveyPath), 'utf8'),
+    readFile(resolve(proposal, files[5]), 'utf8'),
+  ]);
+  const { records, inventory } = syncSurveyReferences(survey, proposedRecords, proposedInventory);
   validateProposal({
     before,
     after,
@@ -266,10 +297,13 @@ async function accept(proposalDirectory) {
     inventory,
     beforePeople,
     people,
+    beforeSurvey,
+    survey,
     report,
     operation: process.env.MAINTENANCE_OPERATION,
     date: process.env.MAINTENANCE_DATE,
   });
+  if (beforeSurvey !== survey) await writeFile(resolve(site, surveyPath), survey);
   await save(resolve(site, 'data/newsletter.json'), after);
   if (!isDeepStrictEqual(beforePeople, people))
     await save(resolve(site, 'data/people.json'), people);
@@ -335,6 +369,16 @@ async function main() {
     case 'accept':
       await accept(process.argv[3]);
       break;
+    case 'sync-survey': {
+      const next = syncSurveyReferences(
+        await readFile(resolve(site, surveyPath), 'utf8'),
+        await json(resolve(catalog, 'data/records.json')),
+        await json(resolve(catalog, 'data/reference-inventory.json')),
+      );
+      await save(resolve(catalog, 'data/records.json'), next.records);
+      await save(resolve(catalog, 'data/reference-inventory.json'), next.inventory);
+      break;
+    }
     case 'validate-catalog':
       validateCatalog(
         await json(resolve(catalog, 'data/records.json')),
@@ -361,6 +405,7 @@ async function main() {
             'data/reference-inventory.json',
             'data/catalog.lock.json',
             'data/people.json',
+            surveyPath,
           ],
           'Update research coverage and prepare publication',
         ),

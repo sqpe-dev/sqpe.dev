@@ -12,6 +12,7 @@ const before = JSON.parse(await readFile('data/newsletter.json'));
 const records = JSON.parse(await readFile('data/catalog.json'));
 const inventory = JSON.parse(await readFile('data/reference-inventory.json'));
 const people = JSON.parse(await readFile('data/people.json'));
+const survey = await readFile('references/state-of-the-art.md', 'utf8');
 const date = '2026-12-06';
 const source = {
   url: 'https://arxiv.org/list/cs.DB/recent',
@@ -24,6 +25,8 @@ const fixture = () =>
     oldRecords: records,
     records,
     inventory,
+    beforeSurvey: survey,
+    survey,
     beforePeople: people,
     people,
     operation: 'site',
@@ -33,6 +36,7 @@ const fixture = () =>
       operation: 'site',
       date,
       summary: 'No changes required.',
+      survey: { status: 'unchanged', summary: 'No material survey changes required.', sources: [] },
       sources: [source],
       blockers: [],
       coverage: auditCoverage(before, records, people, { commit: people.catalogCommit }),

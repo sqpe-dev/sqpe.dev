@@ -7,6 +7,7 @@ const read = async (name) => JSON.parse(await readFile('data/' + name + '.json')
 const [newsletter, records, people, lock, inventory] = await Promise.all(
   ['newsletter', 'catalog', 'people', 'catalog.lock', 'reference-inventory'].map(read),
 );
+const survey = await readFile('references/state-of-the-art.md', 'utf8');
 test('every newsletter research item links the paper itself and reviewed contributors', () => {
   const audit = auditCoverage(newsletter, records, people, lock);
   assert.equal(
@@ -40,6 +41,8 @@ test('maintenance accepts sourced contributor updates and rejects unreviewed or 
     records,
     oldRecords: records,
     inventory,
+    beforeSurvey: survey,
+    survey,
     beforePeople: people,
     people: structuredClone(people),
     operation: 'site',
@@ -49,6 +52,7 @@ test('maintenance accepts sourced contributor updates and rejects unreviewed or 
       operation: 'site',
       date: '2026-11-29',
       summary: 'Reviewed contributor metadata.',
+      survey: { status: 'unchanged', summary: 'Contributor-only review.', sources: [] },
       blockers: [],
       sources: [{ url: 'https://arxiv.org/list/cs.DB/recent', finding: 'Discovery review.' }],
       coverage: auditCoverage(newsletter, records, people, lock),

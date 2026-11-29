@@ -1,5 +1,25 @@
 [
   {
+    "line": 2045,
+    "citation": "[SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators](https://arxiv.org/abs/2610.16035). Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen. arXiv:2610.16035, 2026.",
+    "recordId": "semreuse"
+  },
+  {
+    "line": 2046,
+    "citation": "[OCTOPUS: Towards A Tag Model for Cross-Query Reuse in Semantic Query Processing](https://arxiv.org/abs/2610.32586). GuangXue Zhang, Nada Lahjouji, Yiming Lin, Ashwin Colaco, Sharad Mehrotra. arXiv:2610.32586, 2026.",
+    "recordId": "octopus-tag-model"
+  },
+  {
+    "line": 2047,
+    "citation": "[Semantic Atoms for Scalable Text Analysis in Data Analytics in the Era of LLM-Based Agents](https://arxiv.org/abs/2610.34860). Jinxiang Xie, Zihao Li, Rui Ding, Bartuer Zhou, Shi Han, Dongmei Zhang. arXiv:2610.34860, 2026.",
+    "recordId": "tada-semantic-atoms"
+  },
+  {
+    "line": 2048,
+    "citation": "[From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing](https://aclanthology.org/2026.findings-aacl.200/). Nima Shahbazi, Seiji Maekawa, Nikita Bhutani, Estevam Hruschka. Findings of IJCNLP-AACL 2026, pp. 3979–4002.",
+    "recordId": "omnitqa"
+  },
+  {
     "line": 2005,
     "recordId": "nousdb",
     "citation": "[NousDB - A Fast Query Engine for Semantic Analytics](https://arxiv.org/abs/2610.28551). Christos Tsapelas, Georgia Koutrika, Yannis Ioannidis. arXiv:2610.28551, 2026. Version 1 requested; v2 was posted October 21, 2026."
@@ -98,6 +118,36 @@
     "line": 2025,
     "recordId": "arxiv-2602-01701",
     "citation": "[Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems](https://arxiv.org/abs/2602.01701). Ruyu Li et al. 2026."
+  },
+  {
+    "line": 2075,
+    "citation": "[CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection](https://arxiv.org/abs/2611.08367). Yanji He, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang. arXiv:2611.08367, 2026.",
+    "recordId": "cascadefilter"
+  },
+  {
+    "line": 2076,
+    "citation": "[Towards Online Adaptive LLM-based Semantic Filtering](https://arxiv.org/abs/2611.24518). Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao. arXiv:2611.24518, 2026.",
+    "recordId": "oasis"
+  },
+  {
+    "line": 2077,
+    "citation": "[PROBE: Learned Proxy-Based Execution for Highly Selective Multimodal Semantic Queries](https://arxiv.org/abs/2611.01454). Haikai Zhao, Haisheng Fu, Zhengjie Miao, Zhenman Fang. arXiv:2611.01454, 2026.",
+    "recordId": "probe-semantic-queries"
+  },
+  {
+    "line": 2078,
+    "citation": "[SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081). Andreas Zimmerer, Claudius Kühn, Yang Li, Mihail Stoian, Renata Borovica-Gajic, Andreas Kipf. arXiv:2606.23081, 2026.",
+    "recordId": "semceb"
+  },
+  {
+    "line": 2079,
+    "citation": "[Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering](https://arxiv.org/abs/2611.23898). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. arXiv:2611.23898, 2026.",
+    "recordId": "cascadeability"
+  },
+  {
+    "line": 2080,
+    "citation": "[ARoute: Task-Aligned Batch and Streaming Model Routing](https://arxiv.org/abs/2611.13209). Daofu Zhang, Qingcheng Zeng, Chunwei Liu, Fuheng Zhao. arXiv:2611.13209, 2026.",
+    "recordId": "aroute"
   },
   {
     "line": 2030,
@@ -298,6 +348,16 @@
     "line": 2069,
     "recordId": "ref-8891df20ddbe",
     "citation": "[NoScope: Optimizing Neural Network Queries over Video at Scale](http://www.vldb.org/pvldb/vol10/p1586-kang.pdf). Daniel Kang, John Emmons, Firas Abuzaid, Peter Bailis, Matei Zaharia. PVLDB 2017."
+  },
+  {
+    "line": 2126,
+    "citation": "[Navigating Runtime Dynamism in Semantic Query Serving](https://arxiv.org/abs/2611.04248). Hengrui Zhang, Xupeng Miao. arXiv:2611.04248, 2026.",
+    "recordId": "seqoflow"
+  },
+  {
+    "line": 2127,
+    "citation": "[The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI](https://arxiv.org/abs/2611.23629). Jalal Mahmud, Eser Kandogan. arXiv:2611.23629, 2026.",
+    "recordId": "value-semantics-layer"
   },
   {
     "line": 2074,
