@@ -3,10 +3,7 @@ import { validateNewsletter, publicationDecision, newestIssues } from './newslet
 const data = JSON.parse(await readFile('data/newsletter.json'));
 const state = JSON.parse(await readFile('data/newsletter-state.json'));
 validateNewsletter(data, JSON.parse(await readFile('data/catalog.json')));
-const issueDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(
-  new Date(),
-);
-const result = publicationDecision(data, state.pendingItemIds, issueDate);
+const result = publicationDecision(data, state.pendingItemIds);
 console.log(
   JSON.stringify(
     {

@@ -133,15 +133,8 @@ export function validateProposal({
     assert.equal(added.length, 0, 'Site reviews cannot publish newsletter issues');
   else {
     assert.ok(added.length <= 1, 'At most one new issue per review');
-    if (after.policy.weeklyFrom && date >= after.policy.weeklyFrom)
-      assert.ok(
-        after.issues.some((i) => i.id === date),
-        'Weekly review did not prepare its issue',
-      );
     for (const issue of added) {
       assert.equal(issue.id, date);
-      for (const source of issue.checkedSources || [])
-        assert.ok(checked.has(source.url), 'Issue source was not checked');
       for (const id of [...issue.itemIds, ...issue.contextIds]) {
         const item = after.items.find((i) => i.id === id);
         assert.ok(

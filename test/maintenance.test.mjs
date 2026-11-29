@@ -5,11 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { preflight, validateProposal, deployedState } from '../scripts/maintenance.mjs';
 import { productionPath, verifyDeployment } from '../scripts/verify-deployment.mjs';
-import {
-  validateNewsletter,
-  publicationDecision,
-  newsletterIssue,
-} from '../scripts/newsletter.mjs';
+import { validateNewsletter, publicationDecision } from '../scripts/newsletter.mjs';
 
 const before = JSON.parse(await readFile('data/newsletter.json'));
 const records = JSON.parse(await readFile('data/catalog.json'));
@@ -37,19 +33,31 @@ const fixture = () =>
       blockers: [],
     },
   });
-const quietIssue = () => ({
+const newIssue = () => ({
   id: date,
   date,
   windowStart: '2026-11-30',
   windowEnd: date,
-  title: 'Weekly research review',
-  summary: 'A brief report of the sources checked.',
-  introduction:
-    'The sources checked in this review yielded no verified developments for inclusion.',
+  title: 'Verified research developments',
+  summary: 'A report of the verified developments.',
+  introduction: 'This issue covers the verified developments accumulated since the previous issue.',
   itemIds: [],
   contextIds: [],
-  checkedSources: [{ label: 'Database research records', url: source.url }],
 });
+const withDevelopments = (count) => {
+  const proposal = fixture();
+  proposal.after = structuredClone(before);
+  proposal.operation = proposal.report.operation = 'newsletter';
+  for (let n = 0; n < count; n++)
+    proposal.after.items.push({
+      ...structuredClone(before.items[0]),
+      id: `pending-${n}`,
+      date,
+      scope: n === 0 ? 'direct' : 'adjacent',
+      sources: [{ label: 'Primary record', url: source.url }],
+    });
+  return proposal;
+};
 
 test('missing hosted credentials fail before research or publication', () => {
   assert.throws(() => preflight({}), /OPENAI_API_KEY.*CLOUDFLARE_API_TOKEN.*CATALOG_PUSH_TOKEN/);
@@ -100,31 +108,37 @@ test('incomplete or unsupported research cannot be published', () => {
   }
 });
 
-test('weekly issues can be brief but require checked sources and retain legacy thresholds', () => {
-  const next = structuredClone(before);
-  next.issues.push(quietIssue());
-  validateNewsletter(next, records);
-  assert.equal(publicationDecision(before, [], date).ready, true);
-  assert.equal(publicationDecision(next, [], date).ready, false);
-  next.issues.at(-1).checkedSources = [];
-  assert.throws(() => validateNewsletter(next, records), /checked sources/);
-  const legacy = structuredClone(before);
-  legacy.issues[0].itemIds = [];
-  assert.throws(() => validateNewsletter(legacy, records));
-  const html = newsletterIssue(quietIssue(), before, records, (value) => value);
-  assert.ok(html.includes('id="checked-sources"'));
-  assert.ok(!html.includes('href="#research"') && !html.includes('href="#products"'));
+test('weekly reviews retain smaller batches without publishing a short issue', () => {
+  for (const count of [0, 1, 2]) {
+    const proposal = withDevelopments(count);
+    const pending = Array.from({ length: count }, (_, n) => `pending-${n}`);
+    validateProposal(proposal);
+    const decision = publicationDecision(proposal.after, pending);
+    assert.equal(decision.ready, false);
+    assert.deepEqual(
+      decision.candidates.map((item) => item.id),
+      pending,
+    );
+    proposal.after.issues.push({ ...newIssue(), itemIds: pending });
+    assert.throws(() => validateNewsletter(proposal.after, records));
+    assert.throws(() => validateProposal(proposal));
+  }
 });
 
-test('site reviews cannot create issues; newsletter reviews must provide their weekly issue', () => {
-  const proposal = fixture();
-  proposal.after = structuredClone(before);
-  proposal.after.issues.push(quietIssue());
+test('newsletter publication requires three developments including one directly relevant item', () => {
+  const proposal = withDevelopments(3);
+  const pending = ['pending-0', 'pending-1', 'pending-2'];
+  assert.equal(publicationDecision(proposal.after, pending).ready, true);
+  proposal.after.issues.push({ ...newIssue(), itemIds: pending });
+  validateProposal(proposal);
+  proposal.operation = proposal.report.operation = 'site';
   assert.throws(() => validateProposal(proposal), /Site reviews/);
   proposal.operation = proposal.report.operation = 'newsletter';
-  validateProposal(proposal);
+  proposal.after.items.find((item) => item.id === 'pending-0').scope = 'adjacent';
+  assert.throws(() => validateProposal(proposal));
   proposal.after.issues.pop();
-  assert.throws(() => validateProposal(proposal), /did not prepare/);
+  assert.equal(publicationDecision(proposal.after, pending).ready, false);
+  validateProposal(proposal);
 });
 
 test('deployment completion removes only covered pending developments', () => {

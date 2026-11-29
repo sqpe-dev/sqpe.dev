@@ -4,14 +4,14 @@
 
 ## Schedule and scope
 
-| Task        | Schedule                      | Content                                                                                              |
-| ----------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Site review | Tuesday and Friday, 15:17 UTC | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments |
-| Newsletter  | Sunday, 15:17 UTC             | Weekly issue, website archive and Atom feeds                                                         |
+| Task             | Schedule                      | Content                                                                                                                      |
+| ---------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Site review      | Tuesday and Friday, 15:17 UTC | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments                         |
+| Newsletter check | Sunday, 15:17 UTC             | Publish to the website and Atom feeds only after three substantive developments, including one directly relevant development |
 
 These correspond to 10:17 a.m. Eastern Standard Time and 11:17 a.m. Eastern Daylight Time. GitHub may delay scheduled jobs during periods of load; these are intended run times, not publication deadlines. Manual runs are available under **Actions → Maintain and publish → Run workflow**.
 
-The newsletter is published on the website and Atom feed. Email delivery is not configured. Scheduled site reviews update research data and the profiles rendered from it. Changes to layouts, executable code, editorial policy or previously published newsletter claims require separate maintenance.
+The newsletter is checked weekly and published on the website and Atom feed when its threshold is met. Quiet weeks retain verified developments in the pending queue without creating an issue. Email delivery is not configured. Scheduled site reviews update research data and the profiles rendered from it. Changes to layouts, executable code, editorial policy or previously published newsletter claims require separate maintenance.
 
 ## Required settings
 
@@ -33,7 +33,7 @@ The website uses the job's temporary repository token for its own commits. The c
 1. Merge the workflow and supporting scripts onto `main` and configure the settings above, leaving `AUTOPILOT_ENABLED` unset or `false`.
 2. Run operation **preflight**. It checks that all required settings are present without printing values. Presence alone does not establish that the credentials work.
 3. Run operation **site**. It must complete research, upstream catalog publication if changed, website validation, deployment and production verification. Read its source report and diff.
-4. Run **newsletter** on the intended issue date to verify the newsletter path. Existing issues for that date are preserved. Confirm the issue and feed on production.
+4. Run **newsletter** to verify the weekly review. Below the publication threshold, confirm that the completed check and pending developments are retained without a new issue. If the threshold is met, confirm the issue and feed on production. Existing issues for that date are preserved.
 5. Enable `AUTOPILOT_ENABLED=true` and pause the previous desktop newsletter schedule. Retain the desktop schedule until the hosted replacement has passed its live checks; do not allow both to publish concurrently.
 
 The workflow only runs against `sqpe-dev/sqpe.dev` on `main`. It has no pull-request, issue-comment or other public trigger. Repository write access is required for manual runs. No deployment approval gate is configured; passing checks proceeds to publication under the standing maintenance authorization.

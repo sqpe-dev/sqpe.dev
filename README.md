@@ -4,7 +4,7 @@
 
 A reference site for semantic query processing: research engines, semantic operators, optimization methods, and evaluation. The site combines explanatory articles with source-linked profiles and a searchable bibliography.
 
-The [newsletter](https://sqpe.dev/newsletter/) provides weekly research and industry reports with an [Atom feed](https://sqpe.dev/newsletter/feed.xml). Reports may be brief when few verified developments are found. See [newsletter maintenance](docs/NEWSLETTER.md) for source verification and publication, and [hosted maintenance](docs/AUTOMATION.md) for the twice-weekly site review and weekly newsletter schedules, credentials and activation checks.
+The [newsletter](https://sqpe.dev/newsletter/) provides dated research and industry reports with an [Atom feed](https://sqpe.dev/newsletter/feed.xml). Sources are checked weekly; issues are published when at least three substantive developments, including one directly relevant to semantic query processing, have accumulated. See [newsletter maintenance](docs/NEWSLETTER.md) for source verification and publication, and [hosted maintenance](docs/AUTOMATION.md) for the twice-weekly site review and weekly newsletter checks, credentials and activation checks.
 
 **[Read the field guide](https://sqpe.dev)** · **[Browse the catalog](https://sqpe.dev/catalog/)** · **[Suggest a source](https://github.com/sqpe-dev/catalog/issues/new/choose)**
 
