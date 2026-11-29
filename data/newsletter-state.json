@@ -1,41 +1,11 @@
 {
   "lastChecked": "2026-11-08",
-  "lastDeployedIssue": "2026-11-08",
-  "pendingItemIds": [
-    "snowflake-page-filtering-2026-11-10",
-    "databricks-ai-task-bundles-beta",
-    "snowflake-extract-citations-preview",
-    "snowflake-prompt-caching-ga"
-  ],
+  "lastDeployedIssue": "2026-11-29",
+  "pendingItemIds": [],
   "incompleteCheck": {
     "date": "2026-11-29",
-    "reason": "Prepared verified product batch as November 29 issue. Publication blocked: Wrangler unauthenticated and in-app browser unavailable. Broader discovery review remains incomplete.",
-    "verifiedCandidates": [
-      {
-        "id": "snowflake-page-filtering-2026-11-10",
-        "date": "2026-11-10",
-        "source": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-10-fl-filter-pages",
-        "finding": "AI_EXTRACT and AI_PARSE_DOCUMENT accept FL_FILTER_PAGES for individual pages, ranges and per-document page selection."
-      },
-      {
-        "id": "databricks-ai-task-bundles-beta",
-        "date": "2026-11-13",
-        "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-        "finding": "Declarative Automation Bundles support AI Function tasks in Beta; distinct from November 4 task introduction."
-      },
-      {
-        "id": "snowflake-extract-citations-preview",
-        "date": "2026-11-18",
-        "source": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations",
-        "finding": "Preview citations provide page numbers and bounding boxes or text offsets for extracted fields, optionally alongside extraction scores."
-      },
-      {
-        "id": "snowflake-prompt-caching-ga",
-        "date": "2026-11-18",
-        "source": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching",
-        "finding": "Automatic shared-prefix caching generally available for AI_COMPLETE; distinct from September response caching. Vendor cost and latency claims not independently reproduced."
-      }
-    ],
+    "reason": "November 29 verified product batch deployed and production verified November 29. Broader discovery review remains incomplete.",
+    "verifiedCandidates": [],
     "correction": {
       "itemId": "databricks-runtime-support-announcement",
       "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
@@ -49,6 +19,6 @@
       "finding": "CascadeFilter v1 submitted November 5; absent from pinned catalog. Older background, not a new event for this window."
     },
     "upstreamCommit": "3b596c1858998e63ffaa592b9c7478548a4d535e",
-    "productionVerification": "Existing November 8 issue, archive, both feeds and catalog matched checked build on November 29, before preparing the new issue."
+    "productionVerification": "November 29 issue, archive, both feeds and catalog matched checked build on November 29."
   }
 }
