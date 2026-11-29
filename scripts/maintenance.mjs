@@ -1,0 +1,357 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFile, writeFile, appendFile, lstat } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { validateCatalog } from './validate-catalog.mjs';
+import { validateNewsletter, newestIssues } from './newsletter.mjs';
+import { verifyDeployment } from './verify-deployment.mjs';
+
+const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const catalog = resolve(site, '../catalog');
+const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
+const save = (path, data) => writeFile(path, JSON.stringify(data, null, 2) + '\n');
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+const head = (cwd) => git(cwd, 'rev-parse', 'HEAD');
+const remoteHead = (cwd) => git(cwd, 'ls-remote', 'origin', 'refs/heads/main').split(/\s/)[0];
+const checkHead = (cwd) =>
+  assert.equal(head(cwd), remoteHead(cwd), 'Remote main changed; rerun on the current revision');
+const output = async (key, value) => {
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
+};
+const readState = async () => {
+  try {
+    return await json(resolve(site, 'data/maintenance-state.json'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return {};
+  }
+};
+
+export function preflight(env) {
+  const required = {
+    HAS_RESEARCH_KEY: 'secret OPENAI_API_KEY',
+    HAS_DEPLOY_TOKEN: 'secret CLOUDFLARE_API_TOKEN',
+    HAS_CATALOG_TOKEN: 'secret CATALOG_PUSH_TOKEN',
+    HAS_ACCOUNT: 'variable CLOUDFLARE_ACCOUNT_ID',
+    HAS_MODEL: 'variable RESEARCH_MODEL',
+  };
+  const missing = Object.entries(required)
+    .filter(([key]) => env[key] !== 'true')
+    .map(([, name]) => name);
+  assert.equal(missing.length, 0, `Missing hosted configuration: ${missing.join(', ')}`);
+}
+
+export function validateProposal({
+  before,
+  after,
+  records,
+  oldRecords,
+  inventory,
+  report,
+  operation,
+  date,
+}) {
+  assert.ok(['site', 'newsletter'].includes(operation));
+  assert.equal(
+    report.status,
+    'completed',
+    `Incomplete review: ${(report.blockers || []).join('; ')}`,
+  );
+  assert.deepEqual(report.blockers, []);
+  assert.equal(report.operation, operation);
+  assert.equal(report.date, date);
+  assert.ok(typeof report.summary === 'string' && report.summary.trim());
+  assert.ok(
+    Array.isArray(report.sources) && report.sources.length,
+    'A completed review needs primary-source evidence',
+  );
+  const checked = new Set();
+  for (const source of report.sources) {
+    const url = new URL(source.url);
+    assert.equal(url.protocol, 'https:');
+    assert.ok(!url.username && !url.password);
+    assert.ok(typeof source.finding === 'string' && source.finding.trim());
+    checked.add(source.url);
+  }
+  assert.deepEqual(
+    after.policy,
+    before.policy,
+    'Publication policy cannot change during maintenance',
+  );
+  validateCatalog(records, inventory);
+  validateNewsletter(after, records);
+  for (const record of oldRecords)
+    assert.ok(
+      records.some((r) => r.id === record.id),
+      `Record removed: ${record.id}`,
+    );
+  for (const record of records) {
+    const old = oldRecords.find((r) => r.id === record.id);
+    if (!isDeepStrictEqual(old, record)) {
+      assert.ok(
+        checked.has(record.url),
+        `Changed record needs its primary URL in the source report: ${record.id}`,
+      );
+      assert.equal(
+        record.verifiedDate,
+        date,
+        `Changed record needs today's verification: ${record.id}`,
+      );
+    }
+  }
+  for (const issue of before.issues)
+    assert.deepEqual(
+      after.issues.find((i) => i.id === issue.id),
+      issue,
+      `Published issue changed: ${issue.id}`,
+    );
+  const covered = new Set(before.issues.flatMap((i) => [...i.itemIds, ...i.contextIds]));
+  for (const item of before.items) {
+    const updated = after.items.find((i) => i.id === item.id);
+    assert.ok(updated, `Development removed: ${item.id}`);
+    if (covered.has(item.id))
+      assert.deepEqual(updated, item, `Published development changed: ${item.id}`);
+  }
+  for (const item of after.items) {
+    if (
+      !isDeepStrictEqual(
+        before.items.find((i) => i.id === item.id),
+        item,
+      )
+    ) {
+      assert.ok(item.date <= date, `Future development: ${item.id}`);
+      assert.ok(
+        item.sources.some((s) => checked.has(s.url)),
+        `Development lacks checked source: ${item.id}`,
+      );
+    }
+  }
+  const added = after.issues.filter((i) => !before.issues.some((old) => old.id === i.id));
+  if (operation === 'site')
+    assert.equal(added.length, 0, 'Site reviews cannot publish newsletter issues');
+  else {
+    assert.ok(added.length <= 1, 'At most one new issue per review');
+    if (after.policy.weeklyFrom && date >= after.policy.weeklyFrom)
+      assert.ok(
+        after.issues.some((i) => i.id === date),
+        'Weekly review did not prepare its issue',
+      );
+    for (const issue of added) {
+      assert.equal(issue.id, date);
+      for (const source of issue.checkedSources || [])
+        assert.ok(checked.has(source.url), 'Issue source was not checked');
+      for (const id of [...issue.itemIds, ...issue.contextIds]) {
+        const item = after.items.find((i) => i.id === id);
+        assert.ok(
+          item.sources.some((s) => checked.has(s.url)),
+          `Covered development was not rechecked: ${id}`,
+        );
+      }
+    }
+  }
+}
+
+export function deployedState(newsletter, state) {
+  const covered = new Set(newsletter.issues.flatMap((i) => [...i.itemIds, ...i.contextIds]));
+  return {
+    ...state,
+    lastDeployedIssue: newestIssues(newsletter)[0].id,
+    pendingItemIds: state.pendingItemIds.filter((id) => !covered.has(id)),
+  };
+}
+
+function commitAndPush(cwd, files, message) {
+  checkHead(cwd);
+  git(cwd, 'add', '--', ...files);
+  if (git(cwd, 'diff', '--cached', '--name-only')) {
+    git(
+      cwd,
+      '-c',
+      'user.name=github-actions[bot]',
+      '-c',
+      'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+      'commit',
+      '-m',
+      message,
+    );
+    git(
+      cwd,
+      '-c',
+      'credential.helper=',
+      '-c',
+      'credential.helper=!gh auth git-credential',
+      'push',
+      'origin',
+      'HEAD:main',
+    );
+  }
+  return head(cwd);
+}
+
+async function accept(proposalDirectory) {
+  const proposal = resolve(proposalDirectory);
+  const files = [
+    'site/data/newsletter.json',
+    'catalog/data/records.json',
+    'catalog/data/reference-inventory.json',
+    'report.json',
+  ];
+  for (const file of files) {
+    const stats = await lstat(resolve(proposal, file));
+    assert.ok(
+      stats.isFile() && !stats.isSymbolicLink() && stats.size < 10_000_000,
+      `Invalid proposal file: ${file}`,
+    );
+  }
+  const [before, after, oldRecords, records, inventory, report] = await Promise.all([
+    json(resolve(site, 'data/newsletter.json')),
+    json(resolve(proposal, files[0])),
+    json(resolve(catalog, 'data/records.json')),
+    json(resolve(proposal, files[1])),
+    json(resolve(proposal, files[2])),
+    json(resolve(proposal, files[3])),
+  ]);
+  validateProposal({
+    before,
+    after,
+    oldRecords,
+    records,
+    inventory,
+    report,
+    operation: process.env.MAINTENANCE_OPERATION,
+    date: process.env.MAINTENANCE_DATE,
+  });
+  await save(resolve(site, 'data/newsletter.json'), after);
+  // Preserve original upstream bytes when unchanged, avoiding formatting-only commits.
+  if (!isDeepStrictEqual(oldRecords, records))
+    await save(resolve(catalog, 'data/records.json'), records);
+  if (!isDeepStrictEqual(await json(resolve(catalog, 'data/reference-inventory.json')), inventory))
+    await save(resolve(catalog, 'data/reference-inventory.json'), inventory);
+  const state = await json(resolve(site, 'data/newsletter-state.json'));
+  const covered = new Set(before.issues.flatMap((i) => [...i.itemIds, ...i.contextIds]));
+  state.pendingItemIds = [
+    ...new Set([
+      ...state.pendingItemIds,
+      ...after.items.filter((i) => !covered.has(i.id)).map((i) => i.id),
+    ]),
+  ];
+  if (report.operation === 'newsletter') {
+    state.lastChecked = report.date;
+    delete state.incompleteCheck;
+  }
+  await save(resolve(site, 'data/newsletter-state.json'), state);
+  const maintenance = await readState();
+  maintenance[report.operation] = report;
+  maintenance.pendingPublication = { operation: report.operation, date: report.date };
+  await save(resolve(site, 'data/maintenance-state.json'), maintenance);
+}
+
+async function main() {
+  switch (process.argv[2]) {
+    case 'preflight':
+      preflight(process.env);
+      console.log(
+        'Required hosted settings are present. A live run is still required to validate access.',
+      );
+      break;
+    case 'plan': {
+      const operation =
+        process.env.REQUESTED_OPERATION ||
+        (process.env.SCHEDULE === '17 15 * * 0' ? 'newsletter' : 'site');
+      assert.ok(['preflight', 'site', 'newsletter', 'deploy'].includes(operation));
+      const state = await readState();
+      const newsletter = await json(resolve(site, 'data/newsletter.json'));
+      const newsletterState = await json(resolve(site, 'data/newsletter-state.json'));
+      const recover = Boolean(
+        state.pendingPublication ||
+        newestIssues(newsletter)[0].id !== newsletterState.lastDeployedIssue,
+      );
+      await output('operation', operation);
+      await output(
+        'date',
+        new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()),
+      );
+      await output('site_sha', head(site));
+      await output(
+        'catalog_sha',
+        git(site, 'ls-remote', 'https://github.com/sqpe-dev/catalog.git', 'refs/heads/main').split(
+          /\s/,
+        )[0],
+      );
+      await output('recover', recover);
+      break;
+    }
+    case 'accept':
+      await accept(process.argv[3]);
+      break;
+    case 'validate-catalog':
+      validateCatalog(
+        await json(resolve(catalog, 'data/records.json')),
+        await json(resolve(catalog, 'data/reference-inventory.json')),
+      );
+      break;
+    case 'push-catalog':
+      commitAndPush(
+        catalog,
+        ['data/records.json', 'data/reference-inventory.json'],
+        'Update verified research records',
+      );
+      break;
+    case 'push-site':
+      await output(
+        'site_sha',
+        commitAndPush(
+          site,
+          [
+            'data/newsletter.json',
+            'data/newsletter-state.json',
+            'data/maintenance-state.json',
+            'data/catalog.json',
+            'data/reference-inventory.json',
+            'data/catalog.lock.json',
+          ],
+          'Update research coverage and prepare publication',
+        ),
+      );
+      break;
+    case 'check-head':
+      checkHead(site);
+      break;
+    case 'complete': {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await verifyDeployment(resolve(site, 'dist'));
+          break;
+        } catch (error) {
+          if (attempt === 3) throw error;
+          console.warn(`Production verification attempt ${attempt} failed: ${error.message}`);
+          await new Promise((done) => setTimeout(done, 15_000));
+        }
+      }
+      const newsletter = await json(resolve(site, 'data/newsletter.json'));
+      const state = await json(resolve(site, 'data/newsletter-state.json'));
+      await save(resolve(site, 'data/newsletter-state.json'), deployedState(newsletter, state));
+      const maintenance = await readState();
+      delete maintenance.pendingPublication;
+      maintenance.lastVerifiedAt = new Date().toISOString();
+      maintenance.lastVerifiedCommit = head(site);
+      await save(resolve(site, 'data/maintenance-state.json'), maintenance);
+      commitAndPush(
+        site,
+        ['data/newsletter-state.json', 'data/maintenance-state.json'],
+        'Record verified production publication',
+      );
+      console.log('Production matches the checked build; publication state persisted.');
+      break;
+    }
+    default:
+      throw new Error(
+        'Expected preflight, plan, accept, validate-catalog, push-catalog, push-site, check-head or complete',
+      );
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
+  await main();

@@ -6,6 +6,7 @@ const date = (value) => {
   assert.equal(new Date(value).toISOString().slice(0, 10), value);
 };
 export function validateNewsletter(data, catalog) {
+  if (data.policy.weeklyFrom) date(data.policy.weeklyFrom);
   const records = new Set(catalog.map((r) => r.id));
   const ids = new Set();
   for (const key of ['minimumUpdates', 'minimumDirectUpdates'])
@@ -38,7 +39,16 @@ export function validateNewsletter(data, catalog) {
     assert.equal(issue.id, issue.date);
     assert.ok(issue.windowStart <= issue.windowEnd && issue.windowEnd <= issue.date);
     for (const key of ['title', 'summary', 'introduction']) text(issue[key]);
-    assert.ok(issue.itemIds.length >= data.policy.minimumUpdates);
+    const weekly = data.policy.weeklyFrom && issue.date >= data.policy.weeklyFrom;
+    if (weekly) {
+      assert.ok(issue.checkedSources?.length, 'Weekly issue needs checked sources');
+      for (const source of issue.checkedSources) {
+        text(source.label);
+        const url = new URL(source.url);
+        assert.equal(url.protocol, 'https:');
+        assert.ok(!url.username && !url.password);
+      }
+    } else assert.ok(issue.itemIds.length >= data.policy.minimumUpdates);
     const members = [...issue.itemIds, ...issue.contextIds];
     assert.equal(new Set(members).size, members.length);
     for (const id of members) assert.ok(ids.has(id), `Unknown update: ${id}`);
@@ -55,15 +65,16 @@ export function validateNewsletter(data, catalog) {
         data.items.find((i) => i.id === id).date < issue.windowStart,
         `Context is not older: ${id}`,
       );
-    assert.ok(
-      issue.itemIds.filter((id) => data.items.find((i) => i.id === id).scope === 'direct').length >=
-        data.policy.minimumDirectUpdates,
-    );
+    if (!weekly)
+      assert.ok(
+        issue.itemIds.filter((id) => data.items.find((i) => i.id === id).scope === 'direct')
+          .length >= data.policy.minimumDirectUpdates,
+      );
     members.forEach((id) => covered.add(id));
   }
 }
 
-export function publicationDecision(data, pendingItemIds) {
+export function publicationDecision(data, pendingItemIds, issueDate) {
   const covered = new Set(data.issues.flatMap((i) => [...i.itemIds, ...i.contextIds]));
   const candidates = [...new Set(pendingItemIds)]
     .map((id) => {
@@ -75,8 +86,10 @@ export function publicationDecision(data, pendingItemIds) {
   return {
     candidates,
     ready:
-      candidates.length >= data.policy.minimumUpdates &&
-      candidates.filter((i) => i.scope === 'direct').length >= data.policy.minimumDirectUpdates,
+      issueDate && data.policy.weeklyFrom && issueDate >= data.policy.weeklyFrom
+        ? !data.issues.some((issue) => issue.date === issueDate)
+        : candidates.length >= data.policy.minimumUpdates &&
+          candidates.filter((i) => i.scope === 'direct').length >= data.policy.minimumDirectUpdates,
   };
 }
 
@@ -92,7 +105,7 @@ export const displayDate = (date) =>
 
 export function newsletterIndex(data, esc) {
   return `<div class="wrap newsletter-index"><div class="page-head"><span class="eyebrow">RESEARCH &amp; INDUSTRY</span><h1>SQPE newsletter</h1><p>Dated reports on semantic query processing research, systems and product developments.</p></div>
-  <div class="newsletter-intro"><p>Sources are checked weekly. Issues appear when at least ${data.policy.minimumUpdates} substantive updates have accumulated, including at least ${data.policy.minimumDirectUpdates} directly relevant to semantic query processing. Each issue distinguishes new developments from older background reading.</p><a class="text-link" href="/newsletter/feed.xml">Subscribe via Atom →</a></div>
+  <div class="newsletter-intro"><p>${data.policy.weeklyFrom ? 'Weekly issues report verified developments and identify the sources checked. Reports may be brief when few relevant developments are found.' : `Sources are checked weekly. Issues appear when at least ${data.policy.minimumUpdates} substantive updates have accumulated, including at least ${data.policy.minimumDirectUpdates} directly relevant to semantic query processing.`} Each issue distinguishes new developments from older background reading.</p><a class="text-link" href="/newsletter/feed.xml">Subscribe via Atom →</a></div>
   <div class="newsletter-archive">${newestIssues(data)
     .map(
       (i) =>
@@ -102,6 +115,17 @@ export function newsletterIndex(data, esc) {
 }
 
 export function newsletterIssue(issue, data, catalog, esc) {
+  const sections = [
+    ['Research', 'research', 'Research'],
+    ['Product', 'products', 'Product developments'],
+  ].filter(
+    ([kind]) =>
+      !issue.checkedSources ||
+      issue.itemIds.some((id) => data.items.find((item) => item.id === id).kind === kind),
+  );
+  const sectionLinks = sections
+    .map(([kind, id]) => `<a href="#${id}">${kind === 'Product' ? 'Products' : kind}</a>`)
+    .join('');
   const renderItems = (ids) =>
     ids
       .map((id) => {
@@ -114,17 +138,14 @@ export function newsletterIssue(issue, data, catalog, esc) {
           .join('')}</div></article>`;
       })
       .join('');
-  return `<div class="wrap"><div class="page-head newsletter-title"><a class="eyebrow" href="/newsletter/">SQPE NEWSLETTER</a><h1>${esc(issue.title)}</h1><p><time datetime="${issue.date}">${esc(displayDate(issue.date))}</time> · ${issue.itemIds.length} updates<br>Coverage: ${esc(displayDate(issue.windowStart))}–${esc(displayDate(issue.windowEnd))}</p></div><div class="article-layout"><aside class="toc"><a href="#research">Research</a><a href="#products">Products</a>${issue.contextIds.length ? '<a href="#background">Earlier work &amp; context</a>' : ''}<a href="/newsletter/feed.xml">Atom feed ↗</a></aside><div class="prose newsletter-body"><p class="newsletter-lead">${esc(issue.introduction)}</p><p class="caption">Research summaries are based on publication records and abstracts; product summaries are based on official announcements. Reported performance is attributed to the source. These checks do not constitute full-paper review, implementation inspection or independent reproduction.</p>${[
-    ['Research', 'research', 'Research'],
-    ['Product', 'products', 'Product developments'],
-  ]
+  return `<div class="wrap"><div class="page-head newsletter-title"><a class="eyebrow" href="/newsletter/">SQPE NEWSLETTER</a><h1>${esc(issue.title)}</h1><p><time datetime="${issue.date}">${esc(displayDate(issue.date))}</time> · ${issue.itemIds.length} updates<br>Coverage: ${esc(displayDate(issue.windowStart))}–${esc(displayDate(issue.windowEnd))}</p></div><div class="article-layout"><aside class="toc">${sectionLinks}${issue.contextIds.length ? '<a href="#background">Earlier work &amp; context</a>' : ''}${issue.checkedSources?.length ? '<a href="#checked-sources">Sources checked</a>' : ''}<a href="/newsletter/feed.xml">Atom feed ↗</a></aside><div class="prose newsletter-body"><p class="newsletter-lead">${esc(issue.introduction)}</p><p class="caption">Research summaries are based on publication records and abstracts; product summaries are based on official announcements. Reported performance is attributed to the source. These checks do not constitute full-paper review, implementation inspection or independent reproduction.</p>${sections
     .map(
       ([kind, id, title]) =>
         `<section id="${id}"><h2>${title}</h2>${renderItems(issue.itemIds.filter((id) => data.items.find((i) => i.id === id).kind === kind))}</section>`,
     )
     .join(
       '',
-    )}${issue.contextIds.length ? `<section id="background"><h2>Earlier work &amp; context</h2><p>These sources extend the site’s coverage but precede this issue’s reporting window. They are not counted among its new developments.</p>${renderItems(issue.contextIds)}</section>` : ''}<p><a href="/newsletter/">All newsletter issues →</a></p></div></div></div>`;
+    )}${issue.contextIds.length ? `<section id="background"><h2>Earlier work &amp; context</h2><p>These sources extend the site’s coverage but precede this issue’s reporting window. They are not counted among its new developments.</p>${renderItems(issue.contextIds)}</section>` : ''}${issue.checkedSources?.length ? `<section id="checked-sources"><h2>Sources checked</h2><ul>${issue.checkedSources.map((source) => `<li><a href="${esc(source.url)}">${esc(source.label)}</a></li>`).join('')}</ul></section>` : ''}<p><a href="/newsletter/">All newsletter issues →</a></p></div></div></div>`;
 }
 
 export function newsletterFeed(data, esc) {

@@ -4,7 +4,7 @@
 
 A reference site for semantic query processing: research engines, semantic operators, optimization methods, and evaluation. The site combines explanatory articles with source-linked profiles and a searchable bibliography.
 
-The [newsletter](https://sqpe.dev/newsletter/) provides dated research and industry reports with an [Atom feed](https://sqpe.dev/newsletter/feed.xml). Sources are checked weekly; issues are published when at least three substantive developments, including one directly relevant to semantic query processing, have accumulated. See [newsletter maintenance](docs/NEWSLETTER.md) for source verification, pending updates and production publication.
+The [newsletter](https://sqpe.dev/newsletter/) provides weekly research and industry reports with an [Atom feed](https://sqpe.dev/newsletter/feed.xml). Reports may be brief when few verified developments are found. See [newsletter maintenance](docs/NEWSLETTER.md) for source verification and publication, and [hosted maintenance](docs/AUTOMATION.md) for the twice-weekly site review and weekly newsletter schedules, credentials and activation checks.
 
 **[Read the field guide](https://sqpe.dev)** · **[Browse the catalog](https://sqpe.dev/catalog/)** · **[Suggest a source](https://github.com/sqpe-dev/catalog/issues/new/choose)**
 
@@ -64,7 +64,7 @@ The updater validates both downloaded files before replacing the snapshot. Commi
 
 Production uses **Cloudflare Workers Static Assets**, with `sqpe.dev` as its custom domain. The configuration is in `wrangler.jsonc`; the build output is `dist/`.
 
-GitHub Actions checks changes and saves the static build artifact. Production deployment currently uses the Cloudflare dashboard: open the existing `sqpe-dev` Worker, choose **New deployment**, and upload the contents of the checked `dist/` directory. An authenticated Wrangler installation can also deploy using the repository configuration.
+GitHub Actions checks changes and saves the static build artifact. The hosted maintenance workflow can publish checked content directly to the existing Worker once its credentials and activation checks are complete. Its **deploy** operation retries a prepared publication. See [hosted maintenance](docs/AUTOMATION.md) for setup and recovery. The Cloudflare dashboard remains available for manual recovery: open the existing `sqpe-dev` Worker, choose **New deployment**, and upload the contents of the checked `dist/` directory.
 
 After deployment, verify the live page and exported catalog against the checked build. A successful CI run alone does not establish that production has changed. See [search and production verification](docs/SEARCH.md) for the broader checks.
 

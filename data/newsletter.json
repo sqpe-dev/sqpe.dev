@@ -1,5 +1,6 @@
 {
   "policy": {
+    "weeklyFrom": "2026-11-30",
     "minimumUpdates": 3,
     "minimumDirectUpdates": 1
   },
