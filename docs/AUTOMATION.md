@@ -40,7 +40,7 @@ The workflow only runs against `sqpe-dev/sqpe.dev` on `main`. It has no pull-req
 
 ## Publication and recovery
 
-Research produces a bounded set of JSON data files and a structured primary-source report. A fresh publishing runner imports only those data files. The workflow's executable code and validation rules come from the checked repository revision. Incomplete reviews, missing evidence, policy changes, removed records, changes to previously published newsletter content and unsupported new claims fail validation. Source reports document what was checked; they do not establish full-paper review or independent reproduction.
+Research produces a bounded set of JSON data files and a structured primary-source report. A fresh publishing runner imports only those data files. The workflow's executable code and validation rules come from the checked repository revision. Incomplete reviews, missing source reports, policy changes, removed records and changes to previously published newsletter content fail validation. Changed records and developments must link to sources listed in the review report. These structural checks do not independently verify the truth of the summaries or establish full-paper review or reproduction.
 
 Catalog validation runs before publishing its commit. The website pins that exact upstream commit, verifies the rendering contract, runs formatting checks, builds and tests, and commits the prepared publication before deployment. It never force-pushes. If either remote branch changes during a run, publication fails instead of overwriting concurrent edits. The workflow serializes its own runs.
 
