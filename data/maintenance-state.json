@@ -1,4 +1,33 @@
 {
   "lastVerifiedAt": "2026-11-29T18:50:33.273Z",
-  "lastVerifiedCommit": "bfa265a09bcc5d30811cb2f989b6803ef0630d48"
+  "lastVerifiedCommit": "bfa265a09bcc5d30811cb2f989b6803ef0630d48",
+  "site": {
+    "status": "completed",
+    "operation": "site",
+    "date": "2026-11-29",
+    "summary": "Added publication records for CascadeFilter and the Value Semantics Layer. Both preprints fall within or before the latest issue’s coverage window and were excluded from the pending development queue.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2611.08367",
+        "finding": "CascadeFilter jointly selects thresholds for a small model that processes extracted evidence and then the full document. Records still unresolved go to an oracle. The preprint optimizes token-aware cost over a fixed grid subject to an error bound measured against the oracle."
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.23629",
+        "finding": "The preprint proposes persistent assertions about data values that a planner can use to validate analytical operations and select operators. It describes prototype realizations of the architecture."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations",
+        "finding": "The official release note describes source citations for AI_EXTRACT in preview, already covered in the November 29 issue."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+        "finding": "The November release notes confirm February 1, 2027 as the date for SQL AI Functions runtime support removal, consistent with the catalog correction."
+      }
+    ],
+    "blockers": []
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-11-29"
+  }
 }

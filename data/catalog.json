@@ -3907,5 +3907,62 @@
         "url": "https://arxiv.org/abs/2611.01454"
       }
     ]
+  },
+  {
+    "id": "cascadefilter",
+    "name": "CascadeFilter",
+    "title": "CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection",
+    "url": "https://arxiv.org/abs/2611.08367",
+    "year": 2026,
+    "category": "Research paper",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked.",
+    "summary": "CascadeFilter jointly selects thresholds for a small model that processes extracted evidence and then the full document. Records still unresolved go to an oracle. The preprint optimizes token-aware cost over a fixed grid subject to an error bound measured against the oracle.",
+    "tags": [
+      "Semantic operators",
+      "Cascades",
+      "Quality constraints"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection. https://arxiv.org/abs/2611.08367",
+        "discoveredDate": "2026-11-29",
+        "eventDate": "2026-11-05",
+        "url": "https://arxiv.org/abs/2611.08367"
+      }
+    ]
+  },
+  {
+    "id": "value-semantics-layer",
+    "name": "Value Semantics Layer",
+    "title": "The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI",
+    "url": "https://arxiv.org/abs/2611.23629",
+    "year": 2026,
+    "category": "Research paper",
+    "sourceType": "Research paper",
+    "relevance": "Adjacent research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked.",
+    "summary": "The preprint proposes persistent assertions about data values that a planner can use to validate analytical operations and select operators. It describes prototype realizations of the architecture.",
+    "tags": [
+      "Query planning",
+      "Data semantics"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI. https://arxiv.org/abs/2611.23629",
+        "discoveredDate": "2026-11-29",
+        "eventDate": "2026-11-17",
+        "url": "https://arxiv.org/abs/2611.23629"
+      }
+    ]
   }
 ]
