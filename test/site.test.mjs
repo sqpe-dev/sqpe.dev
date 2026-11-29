@@ -57,7 +57,7 @@ test('every page has one h1, a unique title, description and main landmark', asy
     assert.match(c, /<html lang="en">/);
   }
 });
-test('no external runtime scripts, tracking or placeholder links', async () => {
+test('generated pages use local assets and contain no placeholder links', async () => {
   for (const f of html) {
     const c = await readFile(f, 'utf8');
     assert.ok(!/src="https?:/.test(c), f);

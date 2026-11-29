@@ -12,7 +12,7 @@ Run `npm run check` before publishing. Checks cover sitemap completeness, canoni
 
 ## Production and measurement
 
-Production uses Cloudflare Workers Static Assets, as configured in `wrangler.jsonc`; deployment currently uses the Cloudflare dashboard. After deploying the checked `dist/` directory:
+Production uses Cloudflare Workers Static Assets, as configured in `wrangler.jsonc`. The [hosted maintenance workflow](AUTOMATION.md) deploys the checked build and verifies production; the Cloudflare dashboard remains available for manual recovery. After deploying the checked `dist/` directory:
 
 1. Verify HTTPS responses for the home page, a profile, robots.txt, and sitemap.xml. Confirm that an unknown path returns HTTP 404. Check that the deployed HTML contains the updated titles and JSON-LD.
 2. Verify ownership of `sqpe.dev` in Google Search Console and Bing Webmaster Tools using the actual verification record supplied by those services. Do not add placeholder verification tokens.
@@ -21,6 +21,12 @@ Production uses Cloudflare Workers Static Assets, as configured in `wrangler.jso
 5. Record a baseline of impressions, clicks, query terms, and indexed pages. Track “semantic query processing,” “semantic query processing engines,” and relevant system/operator queries. Compare performance after enough impressions accumulate; avoid interpreting daily ranking fluctuations as causal evidence.
 
 Search Console access and sitemap submission are account operations, not build features. A successful build does not mean the production site has been deployed, crawled, or indexed.
+
+### Browser traffic measurement
+
+Cloudflare Web Analytics uses automatic script injection for `sqpe.dev`. The production response includes the beacon from `https://static.cloudflareinsights.com`; it sends measurements to the same-origin `/cdn-cgi/rum` endpoint. The generated HTML does not embed a second beacon. In `public/_headers`, `script-src` permits that script host, including Cloudflare's versioned beacon paths, while `connect-src 'self'` permits the collection endpoint. See [Cloudflare's CSP requirements](https://developers.cloudflare.com/web-analytics/faq/#what-do-i-need-to-add-to-my-content-security-policy-csp).
+
+After changing this policy, check the live response header, load the site in a browser, confirm that the beacon loads without a CSP error, and confirm new page views in Cloudflare Web Analytics for the same time window and paths. Distinguish those test visits from ordinary readership. Edge requests, browser page views and search clicks measure different activity; an empty browser dashboard is not evidence of no human traffic.
 
 ## Editorial priorities
 
