@@ -974,9 +974,10 @@ await page(
           </p>
           <h2>Privacy</h2>
           <p>
-            The site has no accounts, advertising, analytics scripts, model calls, or tracking
-            cookies. Search and comparison run in your browser. The hosting provider may process
-            ordinary request logs. Following an external source takes you to that provider's site.
+            The site uses Cloudflare Web Analytics to measure page views and browser performance.
+            Search and comparison run in your browser. The site has no accounts, advertising, or
+            model calls. The hosting provider may also process ordinary request logs. Following an
+            external source takes you to that provider's site.
           </p>
         </section>
         <section id="contribute">
