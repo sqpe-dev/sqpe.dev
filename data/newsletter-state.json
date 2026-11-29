@@ -1,24 +1,9 @@
 {
-  "lastChecked": "2026-11-08",
+  "lastChecked": "2026-11-29",
   "lastDeployedIssue": "2026-11-29",
-  "pendingItemIds": [],
-  "incompleteCheck": {
-    "date": "2026-11-29",
-    "reason": "November 29 verified product batch deployed and production verified November 29. Broader discovery review remains incomplete.",
-    "verifiedCandidates": [],
-    "correction": {
-      "itemId": "databricks-runtime-support-announcement",
-      "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-      "finding": "Current official November 5 announcement states February 1, 2027, rather than January 2027. Reconcile and explicitly date correction before redeployment.",
-      "status": "deployed-and-verified",
-      "verifiedDate": "2026-11-15",
-      "catalogCommit": "3b596c1858998e63ffaa592b9c7478548a4d535e"
-    },
-    "backgroundCandidate": {
-      "source": "https://arxiv.org/abs/2611.08367",
-      "finding": "CascadeFilter v1 submitted November 5; absent from pinned catalog. Older background, not a new event for this window."
-    },
-    "upstreamCommit": "3b596c1858998e63ffaa592b9c7478548a4d535e",
-    "productionVerification": "November 29 issue, archive, both feeds and catalog matched checked build on November 29."
-  }
+  "pendingItemIds": [
+    "bigquery-ai-index-preview",
+    "snowflake-ai-extract-accuracy-preview",
+    "databricks-ai-mask-v2-beta"
+  ]
 }

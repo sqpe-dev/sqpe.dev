@@ -25,5 +25,30 @@
       }
     ],
     "blockers": []
+  },
+  "newsletter": {
+    "status": "completed",
+    "operation": "newsletter",
+    "date": "2026-11-29",
+    "summary": "Verified three developments after the November 18 coverage cutoff and queued them for the next issue. Preserved the existing November 29 issue.",
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
+        "finding": "BigQuery added preview support for creating AI indexes over table columns and querying them with AI.SEARCH. BigQuery handles embedding generation and model management for the indexed search workflow."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
+        "finding": "Snowflake reports improved extraction of fields, lists and tables, including documents with complex layouts. The preview applies automatically with cross-region inference enabled. Extraction accuracy was not independently evaluated."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+        "finding": "Databricks introduced a beta ai_mask signature that takes a list of system-defined classifiers and uses a Databricks detection model. SQL callers opt in to version 2.0 explicitly. Version 1.0 remains the default."
+      }
+    ],
+    "blockers": []
+  },
+  "pendingPublication": {
+    "operation": "newsletter",
+    "date": "2026-11-29"
   }
 }

@@ -455,6 +455,54 @@
           "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching"
         }
       ]
+    },
+    {
+      "id": "bigquery-ai-index-preview",
+      "title": "BigQuery AI indexes for natural-language search",
+      "date": "2026-11-19",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "BigQuery added preview support for creating AI indexes over table columns and querying them with AI.SEARCH.",
+      "implication": "BigQuery handles embedding generation and model management for the indexed search workflow.",
+      "recordIds": ["bigquery"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-ai-extract-accuracy-preview",
+      "title": "Snowflake previews updated AI_EXTRACT behavior",
+      "date": "2026-11-20",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Snowflake reports improved extraction of fields, lists and tables, including documents with complex layouts.",
+      "implication": "The preview applies automatically with cross-region inference enabled. Extraction accuracy was not independently evaluated.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-mask-v2-beta",
+      "title": "Databricks adds an opt-in ai_mask signature",
+      "date": "2026-11-23",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Databricks introduced a beta ai_mask signature that takes a list of system-defined classifiers and uses a Databricks detection model.",
+      "implication": "SQL callers opt in to version 2.0 explicitly. Version 1.0 remains the default.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+        }
+      ]
     }
   ],
   "issues": [
