@@ -391,6 +391,70 @@
           "url": "https://arxiv.org/html/2611.01454v1"
         }
       ]
+    },
+    {
+      "id": "snowflake-page-filtering-2026-11-10",
+      "title": "Page selection before document extraction",
+      "date": "2026-11-10",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "AI_EXTRACT and AI_PARSE_DOCUMENT accept FL_FILTER_PAGES for individual pages, ranges and per-document page selection.",
+      "implication": "Selecting pages can reduce the evidence passed to extraction; the application must still identify the relevant pages.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-10-fl-filter-pages"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-task-bundles-beta",
+      "title": "AI Function tasks in deployment bundles (Beta)",
+      "date": "2026-11-13",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Declarative Automation Bundles support AI Function tasks in Beta; distinct from November 4 task introduction.",
+      "implication": "This extends task deployment rather than introducing a new semantic operator or optimizer.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-extract-citations-preview",
+      "title": "Source citations for extraction (Preview)",
+      "date": "2026-11-18",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Preview citations provide page numbers and bounding boxes or text offsets for extracted fields, optionally alongside extraction scores.",
+      "implication": "Source locations support review of extracted fields; citations alone do not certify that a result is correct.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-prompt-caching-ga",
+      "title": "Automatic prompt-prefix caching for AI_COMPLETE",
+      "date": "2026-11-18",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Automatic shared-prefix caching generally available for AI_COMPLETE; distinct from September response caching. Vendor cost and latency claims not independently reproduced.",
+      "implication": "Prefix reuse is distinct from the response caching covered in September. Cost and latency benefits are vendor claims, not independently reproduced measurements.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching"
+        }
+      ]
     }
   ],
   "issues": [
@@ -450,6 +514,22 @@
         "databricks-runtime-support-announcement"
       ],
       "contextIds": ["probe-v1-background"]
+    },
+    {
+      "id": "2026-11-29",
+      "date": "2026-11-29",
+      "windowStart": "2026-11-09",
+      "windowEnd": "2026-11-18",
+      "title": "Document evidence and prompt reuse",
+      "summary": "Page selection, extraction citations, prompt-prefix caching and declarative AI task deployment.",
+      "introduction": "This issue brings together four product developments announced November 10–18 and retained during interrupted maintenance checks. Snowflake adds page selection and citations for extraction, and automatic prompt-prefix caching for AI_COMPLETE. Databricks adds declarative deployment support for AI Function tasks. The reporting window covers this verified batch; it is not a claim of exhaustive research coverage through the issue date.",
+      "itemIds": [
+        "snowflake-page-filtering-2026-11-10",
+        "databricks-ai-task-bundles-beta",
+        "snowflake-extract-citations-preview",
+        "snowflake-prompt-caching-ga"
+      ],
+      "contextIds": []
     }
   ]
 }

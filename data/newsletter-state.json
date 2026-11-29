@@ -1,10 +1,15 @@
 {
   "lastChecked": "2026-11-08",
   "lastDeployedIssue": "2026-11-08",
-  "pendingItemIds": [],
+  "pendingItemIds": [
+    "snowflake-page-filtering-2026-11-10",
+    "databricks-ai-task-bundles-beta",
+    "snowflake-extract-citations-preview",
+    "snowflake-prompt-caching-ga"
+  ],
   "incompleteCheck": {
-    "date": "2026-11-22",
-    "reason": "Publication blocked: Wrangler unauthenticated, no in-app browser available, and automatic approval for saving project changes timed out. Existing production issue and feeds verified. No new issue prepared.",
+    "date": "2026-11-29",
+    "reason": "Prepared verified product batch as November 29 issue. Publication blocked: Wrangler unauthenticated and in-app browser unavailable. Broader discovery review remains incomplete.",
     "verifiedCandidates": [
       {
         "id": "snowflake-page-filtering-2026-11-10",
@@ -43,7 +48,7 @@
       "source": "https://arxiv.org/abs/2611.08367",
       "finding": "CascadeFilter v1 submitted November 5; absent from pinned catalog. Older background, not a new event for this window."
     },
-    "upstreamCommit": "4931c449b6b4a484504a6f26a1b57db0e4b3c2f5",
-    "productionVerification": "November 8 issue, archive, both feeds and catalog matched checked build on November 15."
+    "upstreamCommit": "3b596c1858998e63ffaa592b9c7478548a4d535e",
+    "productionVerification": "Existing November 8 issue, archive, both feeds and catalog matched checked build on November 29, before preparing the new issue."
   }
 }
