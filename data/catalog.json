@@ -28,7 +28,9 @@
         "section": "Core SQPE papers",
         "citation": "[Semantic Operators: A Declarative Model for Rich, AI-based Analytics Over Text Data](https://arxiv.org/abs/2407.11418). Liana Patel, Siddharth Jha, Parth Asawa, Melissa Pan, Carlos Guestrin, Matei Zaharia. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-07-16",
+    "publicationDateSource": "https://arxiv.org/abs/2407.11418"
   },
   {
     "id": "uqe",
@@ -59,7 +61,9 @@
         "section": "Core SQPE papers",
         "citation": "[UQE: A Query Engine for Unstructured Databases](https://arxiv.org/abs/2407.09522). Hanjun Dai, Bethany Yixin Wang, Xingchen Wan, Bo Dai, Sherry Yang, Azade Nova, Pengcheng Yin, Phitchaya Mangpo Phothilimthana, Charles Sutton, Dale Schuurmans. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-06-23",
+    "publicationDateSource": "https://arxiv.org/abs/2407.09522"
   },
   {
     "id": "palimpzest",
@@ -90,7 +94,9 @@
         "section": "Core SQPE papers",
         "citation": "[A Declarative System for Optimizing AI Workloads](https://arxiv.org/abs/2405.14696). Chunwei Liu, Matthew Russo, Michael Cafarella, Lei Cao, Peter Baille Chen, Zui Chen, Michael Franklin, Tim Kraska, Samuel Madden, Gerardo Vitagliano. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-05-23",
+    "publicationDateSource": "https://arxiv.org/abs/2405.14696"
   },
   {
     "id": "docetl",
@@ -121,7 +127,9 @@
         "section": "Core SQPE papers",
         "citation": "[DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing](https://arxiv.org/abs/2410.12189). Shreya Shankar, Tristan Chambers, Tarak Shah, Aditya G. Parameswaran, Eugene Wu. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-10-16",
+    "publicationDateSource": "https://arxiv.org/abs/2410.12189"
   },
   {
     "id": "suql",
@@ -152,7 +160,9 @@
         "section": "Hybrid query and neural-symbolic systems",
         "citation": "[SUQL: Conversational Search over Structured and Unstructured Data with Large Language Models](https://arxiv.org/abs/2311.09818). Shicheng Liu et al. 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-11-16",
+    "publicationDateSource": "https://arxiv.org/abs/2311.09818"
   },
   {
     "id": "sembench",
@@ -184,7 +194,9 @@
         "section": "Core SQPE papers",
         "citation": "[SemBench: A Benchmark for Semantic Query Processing Engines](https://arxiv.org/abs/2511.01716). Jiale Lao et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-11-03",
+    "publicationDateSource": "https://arxiv.org/abs/2511.01716"
   },
   {
     "id": "lrobench",
@@ -216,7 +228,9 @@
         "section": "Core SQPE papers",
         "citation": "[Large Language Model-Enhanced Relational Operators: Taxonomy, Benchmark, and Analysis / LROBench](https://arxiv.org/abs/2603.02537). Yunxiang Su, Tianjing Zeng, Zhongjun Ding, Yin Lin, Rong Zhu, Zhewei Wei, Bolin Ding, Jingren Zhou. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-03-03",
+    "publicationDateSource": "https://arxiv.org/abs/2603.02537"
   },
   {
     "id": "sema",
@@ -247,7 +261,9 @@
         "section": "Core SQPE papers",
         "citation": "[Sema: A High-performance System for LLM-based Semantic Query Processing](https://arxiv.org/abs/2603.11622). Kangkang Qi et al. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-03-12",
+    "publicationDateSource": "https://arxiv.org/abs/2603.11622"
   },
   {
     "id": "nousdb",
@@ -278,7 +294,9 @@
         "section": "Core SQPE papers",
         "citation": "[NousDB - A Fast Query Engine for Semantic Analytics](https://arxiv.org/abs/2610.28551). Christos Tsapelas, Georgia Koutrika, Yannis Ioannidis. arXiv:2610.28551, 2026. Version 1 requested; v2 was posted October 21, 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-10-20",
+    "publicationDateSource": "https://arxiv.org/abs/2610.28551"
   },
   {
     "id": "jevdb",
@@ -309,7 +327,9 @@
         "section": "Core SQPE papers",
         "citation": "[Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB](https://arxiv.org/abs/2610.02046). Zhengle Wang, Hanxu Yan, Fuheng Zhao, Chunwei Liu. arXiv:2610.02046, 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-10-01",
+    "publicationDateSource": "https://arxiv.org/abs/2610.02046"
   },
   {
     "id": "semviews",
@@ -340,7 +360,9 @@
         "section": "Core SQPE papers",
         "citation": "[Semantic Views: Certified Reuse of LLM Labels Across Semantic Queries](https://arxiv.org/abs/2610.12768). Oktie Hassanzadeh, Dharmashankar Subramanian. arXiv:2610.12768, 2026. [Code/data](https://github.com/semviews/lotus-semviews)."
       }
-    ]
+    ],
+    "publicationDate": "2026-10-08",
+    "publicationDateSource": "https://arxiv.org/abs/2610.12768"
   },
   {
     "id": "run-to-run-variance",
@@ -372,7 +394,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing](https://arxiv.org/abs/2610.13823). Oktie Hassanzadeh, Dharmashankar Subramanian. arXiv:2610.13823, 2026. [Code/data](https://github.com/semviews/sqp-variance-study)."
       }
-    ]
+    ],
+    "publicationDate": "2026-10-09",
+    "publicationDateSource": "https://arxiv.org/abs/2610.13823"
   },
   {
     "id": "sembaker",
@@ -403,7 +427,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[From Interpretation to Compilation: A Compilation-Based Execution Engine for Semantic Operator Systems (SemBaker)](https://arxiv.org/abs/2608.06677). Wenkai Dong, Yifan Wang. arXiv:2608.06677, 2026. [Code](https://github.com/iDB-Research-Group/SemBaker)."
       }
-    ]
+    ],
+    "publicationDate": "2026-08-07",
+    "publicationDateSource": "https://arxiv.org/abs/2608.06677"
   },
   {
     "id": "kalypso",
@@ -434,7 +460,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Kalypso: Relational LLM Serving](https://arxiv.org/abs/2607.23815). Hojae Son, Md Ashraful Islam, Huy Gia Cao, Hui Guan, Marco Serafini. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-07-26",
+    "publicationDateSource": "https://arxiv.org/abs/2607.23815"
   },
   {
     "id": "flockmtl",
@@ -465,7 +493,9 @@
         "section": "Core SQPE papers",
         "citation": "[Beyond Quacking: Deep Integration of Language Models and RAG into DuckDB](https://arxiv.org/abs/2504.01157). Anas Dorbani, Sunny Yasser, Jimmy Lin, Amine Mhedhbi. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-04-01",
+    "publicationDateSource": "https://arxiv.org/abs/2504.01157"
   },
   {
     "id": "ipdb",
@@ -496,7 +526,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[iPDB: Optimizing SQL Queries with ML and LLM Predicates](https://arxiv.org/abs/2601.16432). Udesh Kumarasinghe, Tyler Liu, Chunwei Liu, Walid G. Aref. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-01-23",
+    "publicationDateSource": "https://arxiv.org/abs/2601.16432"
   },
   {
     "id": "plop",
@@ -527,7 +559,9 @@
         "section": "Core SQPE papers",
         "citation": "[Horrila: Cost-Based Placement of Semantic Operators in Hybrid Query Plans](https://arxiv.org/abs/2604.09944). Qiuyang Mang et al. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-04-10",
+    "publicationDateSource": "https://arxiv.org/abs/2604.09944"
   },
   {
     "id": "relational-llm-optimization",
@@ -558,7 +592,9 @@
         "section": "Core SQPE papers",
         "citation": "[Optimizing LLM Queries in Relational Workloads](https://arxiv.org/abs/2403.05821). Shu Liu et al. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-03-09",
+    "publicationDateSource": "https://arxiv.org/abs/2403.05821"
   },
   {
     "id": "llm-order-by",
@@ -589,7 +625,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Access Paths for Efficient Ordering with Large Language Models](https://arxiv.org/abs/2509.00303). Fuheng Zhao, Jiayue Chen, Yiming Pan, Tahseen Rabbani, Sohaib, Divyakant Agrawal, Amr El Abbadi, Paritosh Aggarwal, Anupam Datta, Dimitris Tsirogiannis. 2025/2026."
       }
-    ]
+    ],
+    "publicationDate": "2025-08-30",
+    "publicationDateSource": "https://arxiv.org/abs/2509.00303"
   },
   {
     "id": "larch",
@@ -620,7 +658,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Larch: Learned Query Optimization for Semantic Predicates](https://arxiv.org/abs/2606.07923). Fuheng Zhao, Pawel Liskowski, Zihan Li, Benjamin Han, Puxuan Yu, Varich Boonsanong, Dimitris Tsirogiannis, Anupam Datta. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-06-06",
+    "publicationDateSource": "https://arxiv.org/abs/2606.07923"
   },
   {
     "id": "fast-semantic-filtering",
@@ -651,7 +691,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Fast LLM-Based Semantic Filtering: From a Unified Framework to an Adaptive Two-Phase Method](https://arxiv.org/abs/2606.08090). Kyoungmin Kim, Martin Catheland, Anastasia Ailamaki. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-06-06",
+    "publicationDateSource": "https://arxiv.org/abs/2606.08090"
   },
   {
     "id": "semjoin",
@@ -682,7 +724,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[SemJoin: Semantic Join Optimization](https://arxiv.org/abs/2606.29532). Christopher Gou, Aditya Banerjee, Jiaxuan Wang, Chunwei Liu. VLDB 2026 Workshop: NOVAS / arXiv 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-06-28",
+    "publicationDateSource": "https://arxiv.org/abs/2606.29532"
   },
   {
     "id": "uda-bench",
@@ -725,7 +769,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Unstructured Data Analysis using LLMs: A Comprehensive Benchmark (UDA-Bench)](https://arxiv.org/abs/2510.27119). Qiyan Deng et al. PVLDB 2026; preprint arXiv:2510.27119. [Code](https://github.com/Chandrika2527/UDA-Bench)."
       }
-    ]
+    ],
+    "publicationDate": "2025-10-31",
+    "publicationDateSource": "https://arxiv.org/abs/2510.27119"
   },
   {
     "id": "shelob",
@@ -808,7 +854,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows](https://arxiv.org/abs/2607.06229). Tianyang Liu, Canwen Xu, Fangyu Lei, Nikki Lijing Kuang, Jixuan Chen, Tao Yu, Julian McAuley, Zhewei Yao, Yuxiong He. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-07-07",
+    "publicationDateSource": "https://arxiv.org/abs/2607.06229"
   },
   {
     "id": "vectorsqlbench",
@@ -833,7 +881,9 @@
     "relevance": "Core SQPE research",
     "reviewStatus": "Publication record checked",
     "aliases": [],
-    "provenance": []
+    "provenance": [],
+    "publicationDate": "2025-06-29",
+    "publicationDateSource": "https://arxiv.org/abs/2506.23071"
   },
   {
     "id": "hybrid-deep-research",
@@ -871,7 +921,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Benchmarking Hybrid Deep Research Across Database Querying and Web Search](https://arxiv.org/abs/2609.09410). Ruofan Wu, Peiran Xu, Xiaolong Li, Fan Shu, Soyoung Yoon, Yite Wang, Xiaodong Yu, Boyi Liu, Feng Yan, Debiao Li, Yuxiong He, Zhewei Yao. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-09-08",
+    "publicationDateSource": "https://arxiv.org/abs/2609.09410"
   },
   {
     "id": "stochastic-shift",
@@ -909,7 +961,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[The Stochastic Shift: A New Evaluation Paradigm for Text-to-SQL with AI Operators](https://arxiv.org/abs/2609.21133). Tarfah Alrashed, Fatma Ozcan, Per Jacobsson, Tal Neiman, Xianshun Chen. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-09-17",
+    "publicationDateSource": "https://arxiv.org/abs/2609.21133"
   },
   {
     "id": "bigquery",
@@ -1038,7 +1092,9 @@
         "section": "Core SQPE papers",
         "citation": "[Demo of SemWeave: Semantic Common Expressions for LLM-powered Query Processing](https://doi.org/10.1145/3788853.3801593). Md. Tareq Mahmood, Venkatesh Emani, Hangdong Zhao, Shivaram Venkataraman. SIGMOD Companion, 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-05-30",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3788853.3801593"
   },
   {
     "id": "ref-0dd51ec5b206",
@@ -1064,7 +1120,9 @@
         "section": "Core SQPE papers",
         "citation": "[100x Cost & Latency Reduction: Performance Analysis of AI Query Approximation using Lightweight Proxy Models](https://doi.org/10.1145/3802002). Yeounoh Chung, Rushabh Desai, Jian He, Yu Xiao, Thibaud Hottelier, Yves-Laurent Kom Samo, Pushkar Khadilkar, Xianshun Chen, Sam Idicula, Fatma Özcan, Alon Halevy, Yannis Papakonstantinou. Proc. ACM Manag. Data / SIGMOD 2026. See also [arXiv:2603.15970](https://arxiv.org/abs/2603.15970)."
       }
-    ]
+    ],
+    "publicationDate": "2026-05-18",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3802002"
   },
   {
     "id": "arxiv-2511-07663",
@@ -1088,7 +1146,9 @@
         "section": "Core SQPE papers",
         "citation": "[Cortex AISQL: A Production SQL Engine for Unstructured Data](https://arxiv.org/abs/2511.07663). Paritosh Aggarwal et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-11-10",
+    "publicationDateSource": "https://arxiv.org/abs/2511.07663"
   },
   {
     "id": "arxiv-2602-01701",
@@ -1112,7 +1172,9 @@
         "section": "Core SQPE papers",
         "citation": "[Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems](https://arxiv.org/abs/2602.01701). Ruyu Li et al. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-02-02",
+    "publicationDateSource": "https://arxiv.org/abs/2602.01701"
   },
   {
     "id": "arxiv-2606-29151",
@@ -1145,7 +1207,9 @@
     ],
     "summary": "Compiles a semantic operator’s natural-language intent into typed task DAGs. Task-extended relational algebra exposes intermediate outputs for rewrites, while physical planning jointly tunes backend routing and execution parameters.",
     "interface": "Task-extended relational algebra (TxRA)",
-    "caveat": "Alternative task decompositions can change quality. Reported trade-offs depend on validation workloads, candidate plans and optimization overhead; they are not universal semantic equivalences."
+    "caveat": "Alternative task decompositions can change quality. Reported trade-offs depend on validation workloads, candidate plans and optimization overhead; they are not universal semantic equivalences.",
+    "publicationDate": "2026-06-28",
+    "publicationDateSource": "https://arxiv.org/abs/2606.29151"
   },
   {
     "id": "arxiv-2512-05399",
@@ -1176,7 +1240,9 @@
     ],
     "summary": "Extracts features from text and composes inexpensive comparisons into a conjunctive-normal-form decomposition that prunes semantic-join candidate pairs before costly model evaluation.",
     "interface": "Semantic joins",
-    "caveat": "The statistical quality claims depend on the decomposition and calibration procedure, including dependencies among extracted features. This profile does not establish comparable gains on other joins."
+    "caveat": "The statistical quality claims depend on the decomposition and calibration procedure, including dependencies among extracted features. This profile does not establish comparable gains on other joins.",
+    "publicationDate": "2025-12-05",
+    "publicationDateSource": "https://arxiv.org/abs/2512.05399"
   },
   {
     "id": "ref-43d0f45c6e32",
@@ -1200,7 +1266,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Accelerating Approximate Analytical Join Queries over Unstructured Data with Statistical Guarantees](https://doi.org/10.1145/3802004). Yuxuan Zhu, Tengjun Jin, Chenghao Mo, Daniel Kang. Proc. ACM Manag. Data / SIGMOD 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-05-18",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3802004"
   },
   {
     "id": "arxiv-2603-17223",
@@ -1224,7 +1292,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[ListK: Semantic ORDER BY and LIMIT K with Listwise Prompting](https://arxiv.org/abs/2603.17223). Jason Shin, Jiwon Chang, Fatemeh Nargesian. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-03-18",
+    "publicationDateSource": "https://arxiv.org/abs/2603.17223"
   },
   {
     "id": "arxiv-2503-20119",
@@ -1248,7 +1318,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Approximating Opaque Top-k Queries](https://arxiv.org/abs/2503.20119). Jiwon Chang, Fatemeh Nargesian. Proc. ACM Manag. Data 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-03-25",
+    "publicationDateSource": "https://arxiv.org/abs/2503.20119"
   },
   {
     "id": "arxiv-2502-18470",
@@ -1272,7 +1344,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[RankLLM: A Framework for Ranking with Large Language Models](https://arxiv.org/abs/2502.18470). Shervin Sharifymoghaddam et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-05-25",
+    "publicationDateSource": "https://arxiv.org/abs/2505.19284"
   },
   {
     "id": "arxiv-2312-02724",
@@ -1296,7 +1370,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze!](https://arxiv.org/abs/2312.02724). Ronak Pradeep, Sahel Sharifymoghaddam, Jimmy Lin. 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-12-05",
+    "publicationDateSource": "https://arxiv.org/abs/2312.02724"
   },
   {
     "id": "arxiv-2607-00254",
@@ -1320,7 +1396,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Query-Centric Optimization of AI Workflows via Approximate Query Processing and Proxy Models](https://arxiv.org/abs/2607.00254). Huayi Wang, Jun Xu, Gromit Yeuk-Yin Chan. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-06-30",
+    "publicationDateSource": "https://arxiv.org/abs/2607.00254"
   },
   {
     "id": "arxiv-2403-14902",
@@ -1344,7 +1422,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Aero/Hydro: Adaptive Query Processing of ML Queries](https://arxiv.org/abs/2403.14902). Gaurav Tarlok Kakkar, Jiashen Cao, Aubhro Sengupta, Joy Arulraj, Hyesoon Kim. 2024/2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-03-22",
+    "publicationDateSource": "https://arxiv.org/abs/2403.14902"
   },
   {
     "id": "arxiv-1911-00231",
@@ -1368,7 +1448,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Extending Relational Query Processing with ML Inference](https://arxiv.org/abs/1911.00231). Konstantinos Karanasos, Matteo Interlandi, Doris Xin, Fotis Psallidas, Rathijit Sen, Kwanghyun Park, Ivan Popivanov, Supun Nakandal, Subru Krishnan, Markus Weimer, Yuan Yu, Raghu Ramakrishnan, Carlo Curino. CIDR 2020."
       }
-    ]
+    ],
+    "publicationDate": "2019-11-01",
+    "publicationDateSource": "https://arxiv.org/abs/1911.00231"
   },
   {
     "id": "arxiv-2312-17355",
@@ -1392,7 +1474,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[The Duck's Brain: Training and Inference of Neural Networks in Modern Database Engines](https://arxiv.org/abs/2312.17355). Maximilian E. Schule, Thomas Neumann, Alfons Kemper. 2023/2024."
       }
-    ]
+    ],
+    "publicationDate": "2023-12-28",
+    "publicationDateSource": "https://arxiv.org/abs/2312.17355"
   },
   {
     "id": "ref-a7c381b5e4ce",
@@ -1416,7 +1500,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[MADlib: The MADlib Analytics Library, or MAD Skills, the SQL](https://doi.org/10.14778/2367502.2367510). Joseph M. Hellerstein, Christopher Re, Florian Schoppmann, Daisy Zhe Wang, Eugene Fratkin, Aleksander Gorajek, Kee Siong Ng, Caleb Welton, Xixuan Feng, Kun Li, Arun Kumar. PVLDB 2012."
       }
-    ]
+    ],
+    "publicationDate": "2012-08",
+    "publicationDateSource": "https://api.crossref.org/works/10.14778%2F2367502.2367510"
   },
   {
     "id": "ref-3e4a67ac6d74",
@@ -1440,7 +1526,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[DuckDB: an Embeddable Analytical Database](https://doi.org/10.1145/3299869.3320212). Mark Raasveldt, Hannes Mühleisen. SIGMOD 2019."
       }
-    ]
+    ],
+    "publicationDate": "2019-06-25",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3299869.3320212"
   },
   {
     "id": "ref-84654a2d3434",
@@ -1464,7 +1552,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[MonetDB/X100: Hyper-Pipelining Query Execution](https://www.cidrdb.org/cidr2005/papers/P19.pdf). Peter Boncz, Marcin Zukowski, Niels Nes. CIDR 2005."
       }
-    ]
+    ],
+    "publicationDate": "2005",
+    "publicationDateSource": "https://www.cidrdb.org/cidr2005/papers/P19.pdf"
   },
   {
     "id": "ref-3dff26b27bff",
@@ -1488,7 +1578,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance](https://doi.org/10.18653/v1/2023.findings-emnlp.896). Karel D'Oosterlinck et al. Findings of EMNLP 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023",
+    "publicationDateSource": "https://api.crossref.org/works/10.18653%2Fv1%2F2023.findings-emnlp.896"
   },
   {
     "id": "arxiv-2510-08489",
@@ -1512,7 +1604,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Implementing Semantic Join Operators Efficiently](https://arxiv.org/abs/2510.08489). Immanuel Trummer. 2025. Also referred to above as the Adaptive Block Join / ABJ line of work."
       }
-    ]
+    ],
+    "publicationDate": "2025-10-09",
+    "publicationDateSource": "https://arxiv.org/abs/2510.08489"
   },
   {
     "id": "arxiv-2505-14661",
@@ -1536,7 +1630,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Abacus: A Cost-Based Optimizer for Semantic Operator Systems](https://arxiv.org/abs/2505.14661). Konstantinos Chasialis, Yannis Foufoulas, Alkis Simitsis, Yannis Ioannidis, Samuel Madden, Michael Cafarella. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-05-20",
+    "publicationDateSource": "https://arxiv.org/abs/2505.14661"
   },
   {
     "id": "arxiv-2507-06515",
@@ -1560,7 +1656,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Quest: Query Optimization in Unstructured Document Analysis](https://arxiv.org/abs/2507.06515). Zhaoze Sun, Qiyan Deng, Chengliang Chai, Kaisen Jin, Xinyu Guo, Han Han, Ye Yuan, Guoren Wang, Lei Cao. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-07-09",
+    "publicationDateSource": "https://arxiv.org/abs/2507.06515"
   },
   {
     "id": "arxiv-2509-12610",
@@ -1584,7 +1682,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[ScaleDoc: Scaling LLM-based Predicates over Large Document Collections](https://arxiv.org/abs/2509.12610). Hengrui Zhang, Yulong Hui, Yihao Liu, Huanchen Zhang. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-09-16",
+    "publicationDateSource": "https://arxiv.org/abs/2509.12610"
   },
   {
     "id": "arxiv-2603-04799",
@@ -1608,7 +1708,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Beyond Linear LLM Invocation: An Efficient and Effective Semantic Filter Paradigm](https://arxiv.org/abs/2603.04799). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-03-05",
+    "publicationDateSource": "https://arxiv.org/abs/2603.04799"
   },
   {
     "id": "ref-21402d1d1aea",
@@ -1637,7 +1739,9 @@
         "citation": "[BARGAIN](https://arxiv.org/abs/2509.02896)"
       }
     ],
-    "metadataNote": "Primary record identity checked during deduplication; remaining imported metadata awaits verification."
+    "metadataNote": "Primary record identity checked during deduplication; remaining imported metadata awaits verification.",
+    "publicationDate": "2025-09-02",
+    "publicationDateSource": "https://arxiv.org/abs/2509.02896"
   },
   {
     "id": "ref-92c7cd3291ab",
@@ -1661,7 +1765,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[KEN: An Execution Engine for Unstructured Database Systems](https://www.vldb.org/pvldb/vol19/p902-kossmann.pdf). Ferdinand Kossmann, Ziniu Wu, Alex Turk, Nesime Tatbul, Lei Cao, Samuel Madden. PVLDB 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026",
+    "publicationDateSource": "https://www.vldb.org/pvldb/vol19/p902-kossmann.pdf"
   },
   {
     "id": "arxiv-2508-05012",
@@ -1685,7 +1791,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Making Prompts First-Class Citizens for Adaptive LLM Pipelines](https://arxiv.org/abs/2508.05012). Ugur Cetintemel, Shu Chen, Alexander W. Lee, Deepti Raghavan. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-08-07",
+    "publicationDateSource": "https://arxiv.org/abs/2508.05012"
   },
   {
     "id": "arxiv-2604-00660",
@@ -1709,7 +1817,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Streaming Model Cascades for Semantic SQL](https://arxiv.org/abs/2604.00660). Pawel Liskowski, Kyle Schmaus. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-04-01",
+    "publicationDateSource": "https://arxiv.org/abs/2604.00660"
   },
   {
     "id": "arxiv-2402-17882",
@@ -1733,7 +1843,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[BlendSQL: A Scalable Dialect for Unifying Hybrid Question Answering in Relational Algebra](https://arxiv.org/abs/2402.17882). Parker Glenn, Parag Pravin Dakle, Liang Wang, Preethi Raghavan. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-02-27",
+    "publicationDateSource": "https://arxiv.org/abs/2402.17882"
   },
   {
     "id": "arxiv-2408-00884",
@@ -1757,7 +1869,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Hybrid Querying Over Relational Databases and Large Language Models](https://arxiv.org/abs/2408.00884). Fuheng Zhao, Divyakant Agrawal, Amr El Abbadi. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-08-01",
+    "publicationDateSource": "https://arxiv.org/abs/2408.00884"
   },
   {
     "id": "ref-efdd20df7d0b",
@@ -1781,7 +1895,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Logical and Physical Optimizations for SQL Query Execution over Large Language Models](https://doi.org/10.1145/3725411). Dario Satriani, Enzo Veltri, Donatello Santoro, Sara Rosato, Simone Varriale, Paolo Papotti. Proc. ACM Manag. Data / SIGMOD 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-06-17",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3725411"
   },
   {
     "id": "ref-d845a48dcc81",
@@ -1805,7 +1921,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "ThalamusDB: Approximate Query Processing on Multi-Modal Data. Saehan Jo, Immanuel Trummer. Proc. ACM Manag. Data 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-05-29",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3654989"
   },
   {
     "id": "ref-c1f091aed610",
@@ -1829,7 +1947,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Approximate Selection with Guarantees using Proxies](https://www.vldb.org/pvldb/vol13/p1990-kang.pdf). Daniel Kang, Edward Gan, Peter Bailis, Tatsunori Hashimoto, Matei Zaharia. PVLDB 2020."
       }
-    ]
+    ],
+    "publicationDate": "2020",
+    "publicationDateSource": "https://www.vldb.org/pvldb/vol13/p1990-kang.pdf"
   },
   {
     "id": "ref-120601be24c4",
@@ -1853,7 +1973,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Accelerating Approximate Aggregation Queries with Expensive Predicates](https://www.vldb.org/pvldb/vol14/p2341-kang.pdf). Daniel Kang, John Guibas, Peter Bailis, Tatsunori Hashimoto, Yi Sun, Matei Zaharia. PVLDB 2021."
       }
-    ]
+    ],
+    "publicationDate": "2021",
+    "publicationDateSource": "https://www.vldb.org/pvldb/vol14/p2341-kang.pdf"
   },
   {
     "id": "ref-c6cf5f1702f9",
@@ -1877,7 +1999,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Accelerating Machine Learning Inference with Probabilistic Predicates](https://doi.org/10.1145/3183713.3183751). Yao Lu, Aakanksha Chowdhery, Srikanth Kandula, Surajit Chaudhuri. SIGMOD 2018."
       }
-    ]
+    ],
+    "publicationDate": "2018-05-27",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3183713.3183751"
   },
   {
     "id": "ref-564f2022e48d",
@@ -1901,7 +2025,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Wander Join: Online Aggregation for Joins](https://doi.org/10.1145/2882903.2915235). Feifei Li, Bin Wu, Ke Yi, Zhuoyue Zhao. SIGMOD 2016."
       }
-    ]
+    ],
+    "publicationDate": "2016-06-14",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F2882903.2915235"
   },
   {
     "id": "ref-37c0c1fa8efa",
@@ -1925,7 +2051,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Eddies: Continuously Adaptive Query Processing](https://doi.org/10.1145/342009.335420). Ron Avnur, Joseph M. Hellerstein. SIGMOD 2000."
       }
-    ]
+    ],
+    "publicationDate": "2000-05-16",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F342009.335420"
   },
   {
     "id": "ref-f7ee7814e14e",
@@ -1949,7 +2077,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[BlazeIt: Optimizing Declarative Aggregation and Limit Queries for Neural Network-Based Video Analytics](http://www.vldb.org/pvldb/vol12/p1199-kang.pdf). Daniel Kang, Peter Bailis, Matei Zaharia. PVLDB 2019."
       }
-    ]
+    ],
+    "publicationDate": "2018-05-02",
+    "publicationDateSource": "https://arxiv.org/abs/1805.01046"
   },
   {
     "id": "ref-8891df20ddbe",
@@ -1973,7 +2103,9 @@
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[NoScope: Optimizing Neural Network Queries over Video at Scale](http://www.vldb.org/pvldb/vol10/p1586-kang.pdf). Daniel Kang, John Emmons, Firas Abuzaid, Peter Bailis, Matei Zaharia. PVLDB 2017."
       }
-    ]
+    ],
+    "publicationDate": "2017",
+    "publicationDateSource": "https://www.vldb.org/pvldb/vol10/p1586-kang.pdf"
   },
   {
     "id": "arxiv-2409-00847",
@@ -2003,7 +2135,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[The Design of an LLM-Powered Unstructured Analytics System / Aryn-Sycamore](https://arxiv.org/abs/2409.00847). E. Anderson et al. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-09-01",
+    "publicationDateSource": "https://arxiv.org/abs/2409.00847"
   },
   {
     "id": "ref-f9e3f7194e66",
@@ -2027,7 +2161,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Apache DataFusion: A Fast, Extensible Query Engine for Building High-Quality Data-Centric Systems](https://doi.org/10.1145/3626246.3653368). Query-engine substrate used by NousDB."
       }
-    ]
+    ],
+    "publicationDate": "2024-06-09",
+    "publicationDateSource": "https://api.crossref.org/works/10.1145%2F3626246.3653368"
   },
   {
     "id": "arxiv-2609-19491",
@@ -2051,7 +2187,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Efficiently Linking Unstructured Data for Multi-step Reasoning](https://arxiv.org/abs/2609.19491). Jiaming Liang, Haydn Jones, Jacob R. Gardner, Mark Yatskar, Zachary Ives. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-09-16",
+    "publicationDateSource": "https://arxiv.org/abs/2609.19491"
   },
   {
     "id": "arxiv-2609-09002",
@@ -2075,7 +2213,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Factorized and Vectorized Execution: Optimizing Analytical and Semantic Queries over Relations](https://arxiv.org/abs/2609.09002). Sunny Yasser, Anas Dorbani, Amine Mhedhbi. Proc. ACM Manag. Data 4(3), Article 178, 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-09-08",
+    "publicationDateSource": "https://arxiv.org/abs/2609.09002"
   },
   {
     "id": "arxiv-2309-06180",
@@ -2099,7 +2239,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[vLLM: Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180). Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, Ion Stoica. SOSP 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-09-12",
+    "publicationDateSource": "https://arxiv.org/abs/2309.06180"
   },
   {
     "id": "arxiv-2312-07104",
@@ -2123,7 +2265,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104). Lianmin Zheng et al. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2023-12-12",
+    "publicationDateSource": "https://arxiv.org/abs/2312.07104"
   },
   {
     "id": "ref-76210079970f",
@@ -2147,7 +2291,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu). Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, Byung-Gon Chun. OSDI 2022."
       }
-    ]
+    ],
+    "publicationDate": "2022",
+    "publicationDateSource": "https://www.usenix.org/conference/osdi22/presentation/yu"
   },
   {
     "id": "ref-bf0630162d5d",
@@ -2171,7 +2317,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Sarathi-Serve: Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal). Amey Agrawal et al. OSDI 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024",
+    "publicationDateSource": "https://www.usenix.org/conference/osdi24/presentation/agrawal"
   },
   {
     "id": "ref-d08d91468182",
@@ -2195,7 +2343,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin). Yinmin Zhong et al. OSDI 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024",
+    "publicationDateSource": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin"
   },
   {
     "id": "ref-4a9db4de3b2b",
@@ -2219,7 +2369,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Llumnix: Dynamic Scheduling for Large Language Model Serving](https://www.usenix.org/conference/osdi24/presentation/sun-biao). Biao Sun et al. OSDI 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024",
+    "publicationDateSource": "https://www.usenix.org/conference/osdi24/presentation/sun-biao"
   },
   {
     "id": "ref-c2e55193e68a",
@@ -2243,7 +2395,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Prompt Cache: Modular Attention Reuse for Low-Latency Inference](https://proceedings.mlsys.org/paper_files/paper/2024/hash/42a9f67b9afc73c7c9a128e5a0d1e4e4-Abstract-Conference.html). In Gim et al. MLSys 2024."
       }
-    ]
+    ],
+    "publicationDate": "2023-11-07",
+    "publicationDateSource": "https://arxiv.org/abs/2311.04934"
   },
   {
     "id": "arxiv-2512-03389",
@@ -2267,7 +2421,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Continuous Prompts: LLM-Augmented Pipeline Processing over Unstructured Streams](https://arxiv.org/abs/2512.03389). Shu Chen, Deepti Raghavan, Uğur Çetintemel. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-12-03",
+    "publicationDateSource": "https://arxiv.org/abs/2512.03389"
   },
   {
     "id": "arxiv-2602-05134",
@@ -2291,7 +2447,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[SemPipes: Optimizable Semantic Data Operators for Tabular Machine Learning Pipelines](https://arxiv.org/abs/2602.05134). Olga Ovcharenko, Matthias Boehm, Sebastian Schelter. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-02-04",
+    "publicationDateSource": "https://arxiv.org/abs/2602.05134"
   },
   {
     "id": "arxiv-2601-05536",
@@ -2315,7 +2473,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Task Cascades for Efficient Unstructured Data Processing](https://arxiv.org/abs/2601.05536). Shreya Shankar, Sepanta Zeighami, Aditya Parameswaran. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-01-09",
+    "publicationDateSource": "https://arxiv.org/abs/2601.05536"
   },
   {
     "id": "arxiv-2509-02751",
@@ -2339,7 +2499,9 @@
         "section": "Serving-layer, runtime, and adjacent pipeline systems",
         "citation": "[Deep Research is the New Analytics System: Towards Building the Runtime for AI-Driven Analytics](https://arxiv.org/abs/2509.02751). Matthew Russo, Tim Kraska. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-09-02",
+    "publicationDateSource": "https://arxiv.org/abs/2509.02751"
   },
   {
     "id": "arxiv-2408-14717",
@@ -2363,7 +2525,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[Text2SQL is Not Enough: Unifying AI and Databases with TAG](https://arxiv.org/abs/2408.14717). A. Biswal et al. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-08-27",
+    "publicationDateSource": "https://arxiv.org/abs/2408.14717"
   },
   {
     "id": "arxiv-2307-07306",
@@ -2387,7 +2551,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[C3: Zero-shot Text-to-SQL with ChatGPT](https://arxiv.org/abs/2307.07306). X. Dong et al. 2023. Relevant to schema-linking-as-LRO framing."
       }
-    ]
+    ],
+    "publicationDate": "2023-07-14",
+    "publicationDateSource": "https://arxiv.org/abs/2307.07306"
   },
   {
     "id": "ref-c289f402557f",
@@ -2411,7 +2577,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "In-depth Analysis of LLM-Based Schema Linking. G. Katsogiannis-Meimarakis, K. Mirylenka, P. Scotton, F. Fusco, A. Labbi. EDBT 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-03-24",
+    "publicationDateSource": "https://www.openproceedings.org/2026/conf/edbt/paper-24.pdf"
   },
   {
     "id": "arxiv-2205-09911",
@@ -2441,7 +2609,9 @@
         "section": "Adjacent data management and extraction systems",
         "citation": "[Can Foundation Models Wrangle Your Data?](https://arxiv.org/abs/2205.09911). Avanika Narayan et al. 2022."
       }
-    ]
+    ],
+    "publicationDate": "2022-05-20",
+    "publicationDateSource": "https://arxiv.org/abs/2205.09911"
   },
   {
     "id": "ref-547df79ea94f",
@@ -2465,7 +2635,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Booster: Leveraging Large Language Models for Enhancing Entity Resolution. H. Li, S. Li, F. Hao, C. Zhang, Y. Song, L. Chen. WWW Companion 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-03-11",
+    "publicationDateSource": "https://arxiv.org/abs/2403.06434"
   },
   {
     "id": "ref-58178413b245",
@@ -2489,7 +2661,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Match, Compare, or Select? An Investigation of Large Language Models for Entity Matching. T. Wang et al. COLING 2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-05-27",
+    "publicationDateSource": "https://arxiv.org/abs/2405.16884"
   },
   {
     "id": "ref-eded7ed7ba25",
@@ -2513,7 +2687,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Entity Matching Using Large Language Models. R. Peeters, A. Steiner, C. Bizer. EDBT 2025."
       }
-    ]
+    ],
+    "publicationDate": "2023-10-17",
+    "publicationDateSource": "https://arxiv.org/abs/2310.11244"
   },
   {
     "id": "ref-c2f9278dc837",
@@ -2537,7 +2713,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Fine-Tuning Large Language Models for Entity Matching. A. Steiner, R. Peeters, C. Bizer. ICDEW 2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-09-12",
+    "publicationDateSource": "https://arxiv.org/abs/2409.08185"
   },
   {
     "id": "ref-59c3b3b8d8eb",
@@ -2561,7 +2739,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[UniDM: A Unified Framework for Data Manipulation with Large Language Models](https://proceedings.mlsys.org/). Y. Qian et al. MLSys 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-05-10",
+    "publicationDateSource": "https://arxiv.org/abs/2405.06510v1"
   },
   {
     "id": "ref-69a564882375",
@@ -2585,7 +2765,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "LLM-Forest: Ensemble Learning of LLMs with Graph-Augmented Prompts for Data Imputation. X. He et al. ACL Findings 2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-10-28",
+    "publicationDateSource": "https://arxiv.org/abs/2410.21520"
   },
   {
     "id": "ref-951a1d42efbc",
@@ -2609,7 +2791,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Large Language Models as Data Preprocessors. H. Zhang, Y. Dong, C. Xiao, M. Oyamada. VLDB Workshops 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024",
+    "publicationDateSource": "https://www.vldb.org/workshops/2024/proceedings/TaDA/TaDA.11.pdf"
   },
   {
     "id": "ref-27a51549dee0",
@@ -2633,7 +2817,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "LLMs with User-Defined Prompts as Generic Data Operators for Reliable Data Processing / LLM-GDO. L. Ma et al. IEEE Big Data 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-12-26",
+    "publicationDateSource": "https://arxiv.org/abs/2312.16351"
   },
   {
     "id": "ref-612428ef67d8",
@@ -2657,7 +2843,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "Relationalizing Tables with Large Language Models: The Promise and Challenges. Z. Huang, E. Wu. ICDEW 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-05-13",
+    "publicationDateSource": "https://api.crossref.org/works/10.1109%2FICDEW61823.2024.00045"
   },
   {
     "id": "ref-53b225c975c0",
@@ -2681,7 +2869,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[Table-GPT: Table Fine-Tuned GPT for Diverse Table Tasks](https://doi.org/10.1145/3654930). P. Li et al. Proc. ACM Manag. Data 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-06",
+    "publicationDateSource": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/04/Table-GPT.pdf"
   },
   {
     "id": "ref-c31673a03164",
@@ -2705,7 +2895,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[SANTOS: Relationship-Based Semantic Table Union Search](https://doi.org/10.1145/3588900). A. Khatiwada et al. Proc. ACM Manag. Data 2023."
       }
-    ]
+    ],
+    "publicationDate": "2022-09-27",
+    "publicationDateSource": "https://arxiv.org/abs/2209.13589"
   },
   {
     "id": "ref-7ef6e5010ea6",
@@ -2729,7 +2921,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "NextiaJD: Towards Scalable Data Discovery. J. Flores, S. Nadal, O. Romero. EDBT 2021."
       }
-    ]
+    ],
+    "publicationDate": "2021",
+    "publicationDateSource": "https://edbt2021proceedings.github.io/docs/p61.pdf"
   },
   {
     "id": "ref-ed864a72efea",
@@ -2783,7 +2977,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[BEAVER: An Enterprise Benchmark for Text-to-SQL](https://arxiv.org/abs/2409.02038). Peter Baile Chen, Fabian Wenz, Yi Zhang, Devin Yang, Justin Choi, Nesime Tatbul, Michael Cafarella, Cagatay Demiralp, Michael Stonebraker. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-09-03",
+    "publicationDateSource": "https://arxiv.org/abs/2409.02038"
   },
   {
     "id": "arxiv-2504-04808",
@@ -2807,7 +3003,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines](https://arxiv.org/abs/2504.04808). T. Jin, Y. Zhu, D. Kang. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-04-07",
+    "publicationDateSource": "https://arxiv.org/abs/2504.04808"
   },
   {
     "id": "ref-6da435766c04",
@@ -2831,7 +3029,9 @@
         "section": "LRO taxonomy, table-centric, and relational-data preparation sources",
         "citation": "[CAESURA: Language Models as Multi-Modal Query Planners](https://www.cidrdb.org/). M. Urban, C. Binnig. CIDR 2024."
       }
-    ]
+    ],
+    "publicationDate": "2023-08-07",
+    "publicationDateSource": "https://arxiv.org/abs/2308.03424v1"
   },
   {
     "id": "arxiv-2411-07763",
@@ -2862,7 +3062,9 @@
         "citation": "[Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](https://openreview.net/). F. Lei et al. ICLR 2025."
       }
     ],
-    "metadataNote": "Primary record identity checked during deduplication; remaining imported metadata awaits verification."
+    "metadataNote": "Primary record identity checked during deduplication; remaining imported metadata awaits verification.",
+    "publicationDate": "2024-11-12",
+    "publicationDateSource": "https://arxiv.org/abs/2411.07763"
   },
   {
     "id": "arxiv-2305-03111",
@@ -2886,7 +3088,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[BIRD: A Big Bench for Large-Scale Database Grounded Text-to-SQLs](https://arxiv.org/abs/2305.03111). Jinyang Li et al. 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-05-04",
+    "publicationDateSource": "https://arxiv.org/abs/2305.03111"
   },
   {
     "id": "arxiv-2106-11455",
@@ -2910,7 +3114,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers](https://arxiv.org/abs/2106.11455). Chia-Hsuan Lee, Oleksandr Polozov, Matthew Richardson. 2021."
       }
-    ]
+    ],
+    "publicationDate": "2021-06-22",
+    "publicationDateSource": "https://arxiv.org/abs/2106.11455"
   },
   {
     "id": "arxiv-2010-11246",
@@ -2934,7 +3140,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[SQUALL: On the Potential of Lexico-Logical Alignments for Semantic Parsing to SQL Queries](https://arxiv.org/abs/2010.11246). Tianze Shi, Chen Zhao, Jordan Boyd-Graber, Hal Daume III, Lillian Lee. 2020."
       }
-    ]
+    ],
+    "publicationDate": "2020-10-21",
+    "publicationDateSource": "https://arxiv.org/abs/2010.11246"
   },
   {
     "id": "arxiv-2509-24405",
@@ -2958,7 +3166,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Multilingual Text-to-SQL: Benchmarking the Limits of Language Models with Collaborative Language Agents](https://arxiv.org/abs/2509.24405). Khanh Trinh Pham et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-09-29",
+    "publicationDateSource": "https://arxiv.org/abs/2509.24405"
   },
   {
     "id": "arxiv-2510-07309",
@@ -2982,7 +3192,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Agent Bain vs. Agent McKinsey: A New Text-to-SQL Benchmark for the Business Domain / CORGI](https://arxiv.org/abs/2510.07309). Yue Li et al. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2025-10-08",
+    "publicationDateSource": "https://arxiv.org/abs/2510.07309"
   },
   {
     "id": "arxiv-2511-17190",
@@ -3006,7 +3218,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[AutoLink: Autonomous Schema Exploration and Expansion for Scalable Schema Linking in Text-to-SQL at Scale](https://arxiv.org/abs/2511.17190). Ziyang Wang et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-11-21",
+    "publicationDateSource": "https://arxiv.org/abs/2511.17190"
   },
   {
     "id": "arxiv-2502-00675",
@@ -3030,7 +3244,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration](https://arxiv.org/abs/2502.00675). Minghang Deng et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-02-02",
+    "publicationDateSource": "https://arxiv.org/abs/2502.00675"
   },
   {
     "id": "arxiv-2511-21402",
@@ -3054,7 +3270,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Text-to-SQL as Dual-State Reasoning / DSR-SQL](https://arxiv.org/abs/2511.21402). Zhifeng Hao, Qibin Song, Ruichu Cai, Boyan Xu. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2025-11-26",
+    "publicationDateSource": "https://arxiv.org/abs/2511.21402"
   },
   {
     "id": "arxiv-2602-16720",
@@ -3078,7 +3296,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[APEX-SQL: Talking to the Data via Agentic Exploration for Text-to-SQL](https://arxiv.org/abs/2602.16720). Bowen Cao, Weibin Liao, Yushi Sun, Dong Fang, Haitao Li, Wai Lam. 2026."
       }
-    ]
+    ],
+    "publicationDate": "2026-02-11",
+    "publicationDateSource": "https://arxiv.org/abs/2602.16720"
   },
   {
     "id": "arxiv-2408-04667",
@@ -3102,7 +3322,9 @@
         "section": "AI-native SQL generation and text-to-SQL benchmark sources",
         "citation": "[Non-determinism of \"Deterministic\" LLM Settings](https://arxiv.org/abs/2408.04667). Berk Atil et al. 2025."
       }
-    ]
+    ],
+    "publicationDate": "2024-08-06",
+    "publicationDateSource": "https://arxiv.org/abs/2408.04667"
   },
   {
     "id": "arxiv-2210-02875",
@@ -3126,7 +3348,9 @@
         "section": "Hybrid query and neural-symbolic systems",
         "citation": "[Binding Language Models in Symbolic Languages](https://arxiv.org/abs/2210.02875). Zhoujun Cheng et al. 2022."
       }
-    ]
+    ],
+    "publicationDate": "2022-10-06",
+    "publicationDateSource": "https://arxiv.org/abs/2210.02875"
   },
   {
     "id": "arxiv-2312-13264",
@@ -3150,7 +3374,9 @@
         "section": "Hybrid query and neural-symbolic systems",
         "citation": "[dIR: Discrete Information Retrieval](https://arxiv.org/abs/2312.13264). Pablo M. Rodriguez Bertorello, Jean Rodmond Junior Laguerre. 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-12-20",
+    "publicationDateSource": "https://arxiv.org/abs/2312.13264"
   },
   {
     "id": "arxiv-2304-09433",
@@ -3174,7 +3400,9 @@
         "section": "Adjacent data management and extraction systems",
         "citation": "[Language Models Enable Simple Systems for Generating Structured Views of Heterogeneous Data Lakes](https://arxiv.org/abs/2304.09433). Simran Arora et al. 2023."
       }
-    ]
+    ],
+    "publicationDate": "2023-04-19",
+    "publicationDateSource": "https://arxiv.org/abs/2304.09433"
   },
   {
     "id": "arxiv-2406-15652",
@@ -3198,7 +3426,9 @@
         "section": "Adjacent data management and extraction systems",
         "citation": "[GenSQL: A Probabilistic Programming System for Querying Generative Models of Database Tables](https://arxiv.org/abs/2406.15652). Mathieu Huot et al. 2024."
       }
-    ]
+    ],
+    "publicationDate": "2024-06-21",
+    "publicationDateSource": "https://arxiv.org/abs/2406.15652"
   },
   {
     "id": "ref-ce691ea1515b",
@@ -3521,7 +3751,9 @@
     "reviewStatus": "Publication record checked",
     "verifiedDate": "2026-10-24",
     "profile": true,
-    "aliases": []
+    "aliases": [],
+    "publicationDate": "2026-10-12",
+    "publicationDateSource": "https://arxiv.org/abs/2610.16035"
   },
   {
     "id": "imlane",
@@ -3552,7 +3784,9 @@
     "profile": true,
     "aliases": [
       "https://doi.org/10.14778/3827998.3828028"
-    ]
+    ],
+    "publicationDate": "2026",
+    "publicationDateSource": "https://www.vldb.org/pvldb/vol19/p4223-xu.pdf"
   },
   {
     "id": "snowflake-response-caching",
@@ -3656,7 +3890,9 @@
     "tags": [
       "Semantic operators",
       "Reuse"
-    ]
+    ],
+    "publicationDate": "2026-10-26",
+    "publicationDateSource": "https://arxiv.org/abs/2610.34860"
   },
   {
     "id": "snowflake-agentic-parse",
@@ -3769,7 +4005,9 @@
     "tags": [
       "Semantic operators",
       "Reuse"
-    ]
+    ],
+    "publicationDate": "2026-10-23",
+    "publicationDateSource": "https://arxiv.org/abs/2610.32586"
   },
   {
     "id": "seqoflow",
@@ -3797,7 +4035,9 @@
         "eventDate": "2026-11-03",
         "url": "https://arxiv.org/abs/2611.04248"
       }
-    ]
+    ],
+    "publicationDate": "2026-11-03",
+    "publicationDateSource": "https://arxiv.org/abs/2611.04248"
   },
   {
     "id": "snowflake-extract-november-2026",
@@ -3906,7 +4146,9 @@
         "eventDate": "2026-11-01",
         "url": "https://arxiv.org/abs/2611.01454"
       }
-    ]
+    ],
+    "publicationDate": "2026-11-01",
+    "publicationDateSource": "https://arxiv.org/abs/2611.01454"
   },
   {
     "id": "cascadefilter",
@@ -3935,7 +4177,9 @@
         "eventDate": "2026-11-05",
         "url": "https://arxiv.org/abs/2611.08367"
       }
-    ]
+    ],
+    "publicationDate": "2026-11-05",
+    "publicationDateSource": "https://arxiv.org/abs/2611.08367"
   },
   {
     "id": "value-semantics-layer",
@@ -3963,6 +4207,155 @@
         "eventDate": "2026-11-17",
         "url": "https://arxiv.org/abs/2611.23629"
       }
-    ]
+    ],
+    "publicationDate": "2026-11-17",
+    "publicationDateSource": "https://arxiv.org/abs/2611.23629"
+  },
+  {
+    "id": "cascadeability",
+    "name": "Cascadeability",
+    "title": "Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering",
+    "url": "https://arxiv.org/abs/2611.23898",
+    "year": 2026,
+    "category": "Evaluation study",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked; author affiliations checked separately in People.",
+    "summary": "A benchmark separates the oracle reduction attainable from fixed proxy scores from the reduction achieved after calibration. It compares four semantic-filter systems across ten workloads and distinguishes proxy quality from calibration limitations.",
+    "tags": [
+      "Semantic filtering and evaluation"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering. Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. arXiv:2611.23898.",
+        "source": "https://arxiv.org/abs/2611.23898",
+        "eventDate": "2026-11-18",
+        "discoveredDate": "2026-11-29"
+      }
+    ],
+    "publicationDate": "2026-11-18",
+    "publicationDateSource": "https://arxiv.org/abs/2611.23898"
+  },
+  {
+    "id": "oasis",
+    "name": "OASIS",
+    "title": "Towards Online Adaptive LLM-based Semantic Filtering",
+    "url": "https://arxiv.org/abs/2611.24518",
+    "year": 2026,
+    "category": "Research paper",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked; author affiliations checked separately in People.",
+    "summary": "OASIS uses a document-similarity graph as a prior for query-conditioned proxy learning. Active learning and adaptive calibration allocate oracle labels during semantic filtering; the preprint evaluates the resulting latency and model-invocation costs.",
+    "tags": [
+      "Semantic filtering and cascades"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "Towards Online Adaptive LLM-based Semantic Filtering. Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao. arXiv:2611.24518.",
+        "source": "https://arxiv.org/abs/2611.24518",
+        "eventDate": "2026-11-18",
+        "discoveredDate": "2026-11-29"
+      }
+    ],
+    "publicationDate": "2026-11-18",
+    "publicationDateSource": "https://arxiv.org/abs/2611.24518"
+  },
+  {
+    "id": "aroute",
+    "name": "ARoute",
+    "title": "ARoute: Task-Aligned Batch and Streaming Model Routing",
+    "url": "https://arxiv.org/abs/2611.13209",
+    "year": 2026,
+    "category": "Research paper",
+    "sourceType": "Research paper",
+    "relevance": "Adjacent research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked; author affiliations checked separately in People.",
+    "summary": "ARoute learns task-specific accuracy and cost signals to choose a model before inference. Batch and streaming variants allocate a cost budget across requests. Evaluation includes two value-filling tasks from SWAN alongside general reasoning and coding tasks.",
+    "tags": [
+      "Model routing"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "ARoute: Task-Aligned Batch and Streaming Model Routing. Daofu Zhang, Qingcheng Zeng, Chunwei Liu, Fuheng Zhao. arXiv:2611.13209.",
+        "source": "https://arxiv.org/abs/2611.13209",
+        "eventDate": "2026-11-09",
+        "discoveredDate": "2026-11-29"
+      }
+    ],
+    "publicationDate": "2026-11-09",
+    "publicationDateSource": "https://arxiv.org/abs/2611.13209"
+  },
+  {
+    "id": "omnitqa",
+    "name": "OmniTQA",
+    "title": "From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing",
+    "url": "https://aclanthology.org/2026.findings-aacl.200/",
+    "year": 2026,
+    "category": "Research paper",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked; author affiliations checked separately in People.",
+    "summary": "OmniTQA compiles questions over structured columns and free text into plans containing relational and semantic operators. It explores alternative interpretations and executes optimized plans across relational and language-model engines.",
+    "tags": [
+      "Hybrid query execution"
+    ],
+    "aliases": [
+      "https://doi.org/10.18653/2026.findings-aacl.200"
+    ],
+    "provenance": [
+      {
+        "citation": "From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing. Nima Shahbazi, Seiji Maekawa, Nikita Bhutani, Estevam Hruschka. Findings of IJCNLP-AACL 2026, pp. 3979–4002.",
+        "source": "https://aclanthology.org/2026.findings-aacl.200/",
+        "eventDate": "2026-11",
+        "discoveredDate": "2026-11-29"
+      }
+    ],
+    "publicationDate": "2026-11",
+    "publicationDateSource": "https://aclanthology.org/2026.findings-aacl.200/"
+  },
+  {
+    "id": "semceb",
+    "name": "SemCEB",
+    "title": "SemCEB: A Cardinality Estimation Benchmark for Semantic Operators",
+    "url": "https://arxiv.org/abs/2606.23081",
+    "year": 2026,
+    "category": "Evaluation study",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-11-29",
+    "evidence": "Primary publication record and abstract checked; author affiliations checked separately in People.",
+    "summary": "SemCEB evaluates cardinality estimates for semantic filters and joins over text and images using 102 curated queries. The study compares sampling methods and an adaptation of semantic histograms across estimation accuracy, cost, latency, and memory.",
+    "tags": [
+      "Cardinality estimation"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "SemCEB: A Cardinality Estimation Benchmark for Semantic Operators. Andreas Zimmerer, Claudius Kühn, Yang Li, Mihail Stoian, Renata Borovica-Gajic, Andreas Kipf. arXiv:2606.23081.",
+        "source": "https://arxiv.org/abs/2606.23081",
+        "eventDate": "2026-06-22",
+        "discoveredDate": "2026-11-29"
+      }
+    ],
+    "publicationDate": "2026-06-22",
+    "publicationDateSource": "https://arxiv.org/abs/2606.23081"
   }
 ]

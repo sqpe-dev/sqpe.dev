@@ -6,10 +6,12 @@ import { join } from 'node:path';
 import { preflight, validateProposal, deployedState } from '../scripts/maintenance.mjs';
 import { productionPath, verifyDeployment } from '../scripts/verify-deployment.mjs';
 import { validateNewsletter, publicationDecision } from '../scripts/newsletter.mjs';
+import { auditCoverage } from '../scripts/coverage.mjs';
 
 const before = JSON.parse(await readFile('data/newsletter.json'));
 const records = JSON.parse(await readFile('data/catalog.json'));
 const inventory = JSON.parse(await readFile('data/reference-inventory.json'));
+const people = JSON.parse(await readFile('data/people.json'));
 const date = '2026-12-06';
 const source = {
   url: 'https://arxiv.org/list/cs.DB/recent',
@@ -22,6 +24,8 @@ const fixture = () =>
     oldRecords: records,
     records,
     inventory,
+    beforePeople: people,
+    people,
     operation: 'site',
     date,
     report: {
@@ -31,6 +35,7 @@ const fixture = () =>
       summary: 'No changes required.',
       sources: [source],
       blockers: [],
+      coverage: auditCoverage(before, records, people, { commit: people.catalogCommit }),
     },
   });
 const newIssue = () => ({
@@ -54,8 +59,11 @@ const withDevelopments = (count) => {
       id: `pending-${n}`,
       date,
       scope: n === 0 ? 'direct' : 'adjacent',
-      sources: [{ label: 'Primary record', url: source.url }],
+      sources: [{ label: 'Primary record', url: source.url }, ...before.items[0].sources],
     });
+  proposal.report.coverage = auditCoverage(proposal.after, records, people, {
+    commit: people.catalogCommit,
+  });
   return proposal;
 };
 

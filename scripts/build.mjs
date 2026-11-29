@@ -1090,6 +1090,8 @@ const csvFields = [
   'id',
   'title',
   'year',
+  'publicationDate',
+  'publicationDateSource',
   'url',
   'sourceType',
   'relevance',
@@ -1127,6 +1129,7 @@ await cp('data/catalog.lock.json', 'dist/catalog-version.json');
 await cp('data/reference-inventory.json', 'dist/reference-inventory.json');
 const peopleData = JSON.parse(await readFile('data/people.json', 'utf8'));
 validatePeopleCoverage(peopleData, bibliography, catalogLock);
+auditCoverage(newsletter, bibliography, peopleData, catalogLock);
 await page(
   '/people/',
   'People',
@@ -1200,3 +1203,4 @@ await writeFile(
 console.log(
   `Built ${paths.length} pages, 404, and ${bibliography.length} catalog records and ${records.length} profiles.`,
 );
+import { auditCoverage } from './coverage.mjs';

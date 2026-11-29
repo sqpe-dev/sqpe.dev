@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { validateCatalog } from './validate-catalog.mjs';
 import { validateNewsletter, newestIssues } from './newsletter.mjs';
 import { verifyDeployment } from './verify-deployment.mjs';
+import { auditCoverage } from './coverage.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = resolve(site, '../catalog');
@@ -46,6 +47,8 @@ export function validateProposal({
   records,
   oldRecords,
   inventory,
+  beforePeople,
+  people,
   report,
   operation,
   date,
@@ -79,6 +82,54 @@ export function validateProposal({
   );
   validateCatalog(records, inventory);
   validateNewsletter(after, records);
+  assert.deepEqual(
+    people.classificationPolicy,
+    beforePeople.classificationPolicy,
+    'People classification policy cannot change during maintenance',
+  );
+  assert.deepEqual(
+    report.coverage,
+    auditCoverage(after, records, people, { commit: beforePeople.catalogCommit }),
+    'The report must account for newsletter research and pending People records',
+  );
+  for (const person of beforePeople.people)
+    assert.deepEqual(
+      people.people.find((p) => p.id === person.id),
+      person,
+      `Existing contributor identity changed: ${person.id}`,
+    );
+  for (const work of beforePeople.works)
+    assert.ok(
+      people.works.some((w) => w.id === work.id),
+      `Contribution removed: ${work.id}`,
+    );
+  for (const work of people.works) {
+    const old = beforePeople.works.find((w) => w.id === work.id);
+    if (!isDeepStrictEqual(old, work)) {
+      assert.ok(
+        checked.has(work.metadataSource || work.url),
+        `Changed contribution needs checked metadata: ${work.id}`,
+      );
+      assert.equal(
+        work.checkedDate,
+        date,
+        `Changed contribution needs today's verification: ${work.id}`,
+      );
+      if (work.authors.some((a) => a.affiliations.length))
+        assert.ok(
+          checked.has(work.affiliationSource),
+          `Changed contribution needs a checked author block: ${work.id}`,
+        );
+    }
+  }
+  for (const row of people.coverage) {
+    const old = beforePeople.coverage.find((r) => r.catalogId === row.catalogId);
+    if (!isDeepStrictEqual(old, row))
+      assert.ok(
+        checked.has(row.source) || checked.has(records.find((r) => r.id === row.catalogId)?.url),
+        `Changed coverage needs a checked source: ${row.catalogId}`,
+      );
+  }
   for (const record of oldRecords)
     assert.ok(
       records.some((r) => r.id === record.id),
@@ -187,6 +238,7 @@ async function accept(proposalDirectory) {
     'catalog/data/records.json',
     'catalog/data/reference-inventory.json',
     'report.json',
+    'site/data/people.json',
   ];
   for (const file of files) {
     const stats = await lstat(resolve(proposal, file));
@@ -195,25 +247,32 @@ async function accept(proposalDirectory) {
       `Invalid proposal file: ${file}`,
     );
   }
-  const [before, after, oldRecords, records, inventory, report] = await Promise.all([
-    json(resolve(site, 'data/newsletter.json')),
-    json(resolve(proposal, files[0])),
-    json(resolve(catalog, 'data/records.json')),
-    json(resolve(proposal, files[1])),
-    json(resolve(proposal, files[2])),
-    json(resolve(proposal, files[3])),
-  ]);
+  const [before, after, oldRecords, records, inventory, report, beforePeople, people] =
+    await Promise.all([
+      json(resolve(site, 'data/newsletter.json')),
+      json(resolve(proposal, files[0])),
+      json(resolve(catalog, 'data/records.json')),
+      json(resolve(proposal, files[1])),
+      json(resolve(proposal, files[2])),
+      json(resolve(proposal, files[3])),
+      json(resolve(site, 'data/people.json')),
+      json(resolve(proposal, files[4])),
+    ]);
   validateProposal({
     before,
     after,
     oldRecords,
     records,
     inventory,
+    beforePeople,
+    people,
     report,
     operation: process.env.MAINTENANCE_OPERATION,
     date: process.env.MAINTENANCE_DATE,
   });
   await save(resolve(site, 'data/newsletter.json'), after);
+  if (!isDeepStrictEqual(beforePeople, people))
+    await save(resolve(site, 'data/people.json'), people);
   // Preserve original upstream bytes when unchanged, avoiding formatting-only commits.
   if (!isDeepStrictEqual(oldRecords, records))
     await save(resolve(catalog, 'data/records.json'), records);

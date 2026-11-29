@@ -1,12 +1,22 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["status", "operation", "date", "summary", "sources", "blockers"],
+  "required": ["status", "operation", "date", "summary", "sources", "blockers", "coverage"],
   "properties": {
-    "status": { "type": "string", "enum": ["completed", "incomplete"] },
-    "operation": { "type": "string", "enum": ["site", "newsletter"] },
-    "date": { "type": "string" },
-    "summary": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "incomplete"]
+    },
+    "operation": {
+      "type": "string",
+      "enum": ["site", "newsletter"]
+    },
+    "date": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
     "sources": {
       "type": "array",
       "items": {
@@ -14,11 +24,41 @@
         "additionalProperties": false,
         "required": ["url", "finding"],
         "properties": {
-          "url": { "type": "string" },
-          "finding": { "type": "string" }
+          "url": {
+            "type": "string"
+          },
+          "finding": {
+            "type": "string"
+          }
         }
       }
     },
-    "blockers": { "type": "array", "items": { "type": "string" } }
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["newsletterResearchItemIds", "peoplePendingCatalogIds"],
+      "properties": {
+        "newsletterResearchItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "peoplePendingCatalogIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { bibtexEntry } from './bibtex.mjs';
+import { catalogDate, newestCatalog } from './catalog-order.mjs';
 
 // Render imported citation links without interpreting arbitrary HTML.
 export function citationHtml(text, esc) {
@@ -65,7 +66,7 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
         </p>
       </aside>
     </section>
-    <section data-catalog aria-label="Browse the bibliography">
+    <section data-catalog data-default-sort="newest" aria-label="Browse the bibliography">
       <div class="catalog-controls">
         <div class="catalog-search-row">
           <label class="search-wrap"
@@ -88,7 +89,7 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
           ><label class="sort-label"
             >Sort by<select id="sort">
               <option value="editorial">Catalog order</option>
-              <option value="newest">Newest first</option>
+              <option value="newest" selected>Newest first</option>
               <option value="name">Title A–Z</option>
             </select></label
           >
@@ -123,6 +124,11 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
           ><button id="reset" type="button">Clear filters</button>
         </div>
       </div>
+      <p class="catalog-date-note">
+        Newest first uses the first preprint date when available, otherwise the publication date or
+        catalog year. Dates retain their source precision; year-only entries follow dated entries
+        from that year. The year filter uses the citation year.
+      </p>
       <div class="catalog-results">
         <span id="result-count" role="status" aria-live="polite"
           >${bibliography.length} records</span
@@ -133,7 +139,7 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
         </div>
       </div>
       <div class="catalog bibliography">
-        ${bibliography
+        ${newestCatalog(bibliography)
           .map(
             (r) =>
               /* HTML */ `<article
@@ -142,6 +148,8 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
                 data-record="${r.id}"
                 data-category="${esc(r.category)}"
                 data-year="${r.year || 'unknown'}"
+                data-date="${catalogDate(r)}"
+                data-editorial-order="${bibliography.indexOf(r)}"
                 data-type="${esc(r.sourceType)}"
                 data-status="${esc(r.reviewStatus)}"
                 data-relevance="${esc(r.relevance)}"
@@ -155,7 +163,16 @@ export function catalogPage({ bibliography, repo, catalogLock, esc, correctionLi
                   <h2>
                     ${r.url ? /* HTML */ `<a href="${esc(r.url)}">${esc(r.title)}</a>` : esc(r.title)}
                   </h2>
-                  ${metadata(r)}${r.summary ? /* HTML */ `<p class="bibliography-summary">${esc(r.summary)}</p>` : ''}${!r.url ? '<p class="source-unresolved">Primary source link awaiting verification.</p>' : ''}
+                  ${metadata(r)}${
+                    r.publicationDate
+                      ? /* HTML */ `<p class="citation-line">
+                          First published:
+                          <a href="${esc(r.publicationDateSource)}"
+                            ><time datetime="${r.publicationDate}">${r.publicationDate}</time></a
+                          >
+                        </p>`
+                      : ''
+                  }${r.summary ? /* HTML */ `<p class="bibliography-summary">${esc(r.summary)}</p>` : ''}${!r.url ? '<p class="source-unresolved">Primary source link awaiting verification.</p>' : ''}
                   <div class="bibliography-links">
                     ${r.url ? /* HTML */ `<a href="${esc(r.url)}">View source ↗</a>` : ''}${r.profile ? /* HTML */ `<a href="${linkRecord(r)}">Read profile →</a>` : ''}<a
                       href="/catalog/#${r.id}"

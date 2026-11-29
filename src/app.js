@@ -13,6 +13,7 @@ if (catalog) {
     grid = document.querySelector('.catalog'),
     cards = [...grid.children];
   const extraFilters = [...document.querySelectorAll('[data-extra-filter]')];
+  const defaultSort = catalog.dataset.defaultSort || 'editorial';
   let category = 'All';
   const params = new URLSearchParams(location.search);
   input.value = params.get('q') || '';
@@ -31,10 +32,13 @@ if (catalog) {
     let count = 0;
     const ordered = [...cards].sort((a, b) =>
       sort.value === 'newest'
-        ? (Number(b.dataset.year) || 0) - (Number(a.dataset.year) || 0)
+        ? (b.dataset.date || b.dataset.year.replace('unknown', '')).localeCompare(
+            a.dataset.date || a.dataset.year.replace('unknown', ''),
+          )
         : sort.value === 'name'
           ? a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent)
-          : cards.indexOf(a) - cards.indexOf(b),
+          : Number(a.dataset.editorialOrder ?? cards.indexOf(a)) -
+            Number(b.dataset.editorialOrder ?? cards.indexOf(b)),
     );
     for (const card of ordered) {
       card.hidden = !(
@@ -57,7 +61,7 @@ if (catalog) {
       if (input.value.trim()) p.set('q', input.value.trim());
       if (year.value !== 'all') p.set('year', year.value);
       if (category !== 'All') p.set('category', category);
-      if (sort.value !== 'editorial') p.set('sort', sort.value);
+      if (sort.value !== defaultSort) p.set('sort', sort.value);
       extraFilters.forEach((f) => {
         if (f.value !== 'all') p.set(f.dataset.extraFilter, f.value);
       });
@@ -77,7 +81,7 @@ if (catalog) {
   document.querySelector('#reset')?.addEventListener('click', () => {
     input.value = '';
     year.value = 'all';
-    sort.value = 'editorial';
+    sort.value = defaultSort;
     category = 'All';
     extraFilters.forEach((f) => (f.value = 'all'));
     filter();

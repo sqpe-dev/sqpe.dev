@@ -40,6 +40,14 @@ export function validateCatalog(records, inventory) {
       `${record.id}: invalid year`,
     );
     assert.ok(Array.isArray(record.tags), `${record.id}: missing tags`);
+    if (record.publicationDate !== undefined) {
+      const value = record.publicationDate;
+      assert.match(value, /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, 'Invalid publication date');
+      const full =
+        value.length === 4 ? value + '-01-01' : value.length === 7 ? value + '-01' : value;
+      assert.equal(new Date(full).toISOString().slice(0, 10), full, 'Invalid publication date');
+      requireSourceUrl(record.publicationDateSource, `${record.id}.publicationDateSource`);
+    }
     for (const tag of record.tags) requireText(tag, `${record.id}.tags`);
     assert.ok(Array.isArray(record.aliases), `${record.id}: missing aliases`);
     if (record.url !== null) requireSourceUrl(record.url, `${record.id}.url`);

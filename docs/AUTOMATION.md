@@ -6,10 +6,10 @@ Research reviews run in an account-based cloud task using its connected GitHub a
 
 The active recurring schedule is:
 
-| Task             | Schedule in America/New_York   | Content                                                                                              |
-| ---------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Site review      | Tuesday and Friday, 10:17 a.m. | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments |
-| Newsletter check | Sunday, 10:17 a.m.             | Publish only after three substantive developments, including one directly relevant development       |
+| Task             | Schedule in America/New_York   | Content                                                                                                                    |
+| ---------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Site review      | Tuesday and Friday, 10:17 a.m. | Primary-source discovery, catalog corrections, research profiles, People contributions and pending newsletter developments |
+| Newsletter check | Sunday, 10:17 a.m.             | Publish only after three substantive developments, including one directly relevant development                             |
 
 These schedules are configured in the account's hosted scheduler; this repository does not schedule research through GitHub Actions. Newsletter checks retain smaller batches without creating an issue. Publication is on the website and Atom feeds. Email delivery is not configured. Changes to layouts, executable code, editorial policy or previously published claims require separate maintenance.
 
@@ -40,7 +40,7 @@ Manual deployment is available under **Actions → Maintain and publish → Run 
 
 ## Publication and recovery
 
-Research produces three bounded data files and a structured source report. A separate clean checkout imports only those proposals through `scripts/maintenance.mjs accept`. Incomplete reviews, missing source reports, policy changes, removed records and changes to previously published newsletter content fail validation. Changed records and developments must link to sources listed in the report. These structural checks do not independently establish the truth of summaries, full-paper review or reproduction.
+Research produces four bounded data files and a structured source report. A separate clean checkout imports only those proposals through `scripts/maintenance.mjs accept`. Incomplete reviews, missing source reports, policy changes, removed records and changes to previously published newsletter content fail validation. Changed records and developments must link to sources listed in the report. Every run must audit all newsletter Research items against exact catalog paper sources and reviewed People entries. The proposal includes People data; changed contributions require checked publication and author-block sources, and the report must enumerate unresolved contributor records. The build repeats the cross-collection checks before deployment. These structural checks do not independently establish the truth of summaries, full-paper review or reproduction.
 
 Catalog validation runs before its commit. The website pins that exact upstream commit, verifies the rendering contract, runs formatting checks, builds and tests, and commits the prepared publication before deployment. Never force-push. If a remote branch advances during a run, reconcile with current content and repeat validation instead of overwriting it. Do not overlap cloud publishing tasks. GitHub serializes deployment runs.
 

@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-11-08",
-  "catalogCommit": "f6a3c354a28c3b7262b2f92606221907a23d52b0",
+  "checkedDate": "2026-11-29",
+  "catalogCommit": "9b1c1b65a288f201f0d9d1355f26bde39aea5dd0",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -873,16 +873,51 @@
     {
       "catalogId": "cascadefilter",
       "catalogTitle": "CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection",
-      "status": "pending",
-      "source": "https://arxiv.org/abs/2611.08367",
-      "reason": "Contributor metadata has not yet been reviewed for this catalog record."
+      "status": "included",
+      "workId": "cascadefilter",
+      "source": "https://arxiv.org/abs/2611.08367v1"
     },
     {
       "catalogId": "value-semantics-layer",
       "catalogTitle": "The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI",
-      "status": "pending",
-      "source": "https://arxiv.org/abs/2611.23629",
-      "reason": "Contributor metadata has not yet been reviewed for this catalog record."
+      "status": "included",
+      "workId": "value-semantics-layer",
+      "source": "https://arxiv.org/abs/2611.23629v1"
+    },
+    {
+      "catalogId": "cascadeability",
+      "catalogTitle": "Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering",
+      "status": "included",
+      "workId": "cascadeability",
+      "source": "https://arxiv.org/abs/2611.23898v1"
+    },
+    {
+      "catalogId": "oasis",
+      "catalogTitle": "Towards Online Adaptive LLM-based Semantic Filtering",
+      "status": "included",
+      "workId": "oasis",
+      "source": "https://arxiv.org/abs/2611.24518v1"
+    },
+    {
+      "catalogId": "aroute",
+      "catalogTitle": "ARoute: Task-Aligned Batch and Streaming Model Routing",
+      "status": "included",
+      "workId": "aroute",
+      "source": "https://arxiv.org/abs/2611.13209v1"
+    },
+    {
+      "catalogId": "omnitqa",
+      "catalogTitle": "From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing",
+      "status": "included",
+      "workId": "omnitqa",
+      "source": "https://aclanthology.org/2026.findings-aacl.200/"
+    },
+    {
+      "catalogId": "semceb",
+      "catalogTitle": "SemCEB: A Cardinality Estimation Benchmark for Semantic Operators",
+      "status": "included",
+      "workId": "semceb",
+      "source": "https://arxiv.org/abs/2606.23081v1"
     }
   ],
   "people": [
@@ -1504,7 +1539,31 @@
     { "id": "haikai-zhao", "name": "Haikai Zhao" },
     { "id": "haisheng-fu", "name": "Haisheng Fu" },
     { "id": "zhengjie-miao", "name": "Zhengjie Miao" },
-    { "id": "zhenman-fang", "name": "Zhenman Fang" }
+    { "id": "zhenman-fang", "name": "Zhenman Fang" },
+    { "id": "ziqi-zou", "name": "Ziqi Zou" },
+    { "id": "zhenyan-nie", "name": "Zhenyan Nie" },
+    { "id": "zhiwei-zhang", "name": "Zhiwei Zhang" },
+    { "id": "aoqian-zhang", "name": "Aoqian Zhang" },
+    { "id": "peng-wu", "name": "Peng Wu" },
+    { "id": "xuefeng-zhao", "name": "Xuefeng Zhao" },
+    { "id": "daofu-zhang", "name": "Daofu Zhang" },
+    { "id": "qingcheng-zeng", "name": "Qingcheng Zeng" },
+    { "id": "nima-shahbazi", "name": "Nima Shahbazi" },
+    { "id": "seiji-maekawa", "name": "Seiji Maekawa" },
+    { "id": "nikita-bhutani", "name": "Nikita Bhutani" },
+    { "id": "estevam-hruschka", "name": "Estevam Hruschka" },
+    { "id": "claudius-kuhn", "name": "Claudius Kühn" },
+    { "id": "yang-li", "name": "Yang Li" },
+    { "id": "mihail-stoian", "name": "Mihail Stoian" },
+    { "id": "renata-borovica-gajic", "name": "Renata Borovica-Gajic" },
+    { "id": "yanji-he", "name": "Yanji He" },
+    { "id": "tao-zhong", "name": "Tao Zhong" },
+    { "id": "hongyang-chen", "name": "Hongyang Chen" },
+    { "id": "xiaobo-zhang", "name": "Xiaobo Zhang" },
+    { "id": "mingyu-yang", "name": "Mingyu Yang" },
+    { "id": "wei-wang", "name": "Wei Wang" },
+    { "id": "jalal-mahmud", "name": "Jalal Mahmud" },
+    { "id": "eser-kandogan", "name": "Eser Kandogan" }
   ],
   "works": [
     {
@@ -6344,6 +6403,310 @@
         }
       ],
       "affiliationSource": "https://arxiv.org/html/2611.01454v1"
+    },
+    {
+      "id": "cascadeability",
+      "catalogIds": ["cascadeability"],
+      "title": "Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11-18",
+      "topic": "Semantic filtering and evaluation",
+      "url": "https://arxiv.org/abs/2611.23898v1",
+      "metadataSource": "https://arxiv.org/abs/2611.23898",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        {
+          "name": "Nan Hou",
+          "personId": "nan-hou",
+          "affiliations": ["The Chinese University of Hong Kong"]
+        },
+        {
+          "name": "Kangfei Zhao",
+          "personId": "kangfei-zhao",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Jiadong Xie",
+          "personId": "jiadong-xie",
+          "affiliations": ["The Chinese University of Hong Kong"]
+        },
+        {
+          "name": "Jeffrey Xu Yu",
+          "personId": "jeffrey-xu-yu",
+          "affiliations": ["Hong Kong University of Science and Technology (Guangzhou)"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2611.23898v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "core",
+        "reason": "Directly studies semantic operators, their execution, optimization or evaluation.",
+        "source": "https://arxiv.org/abs/2611.23898",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "oasis",
+      "catalogIds": ["oasis"],
+      "title": "Towards Online Adaptive LLM-based Semantic Filtering",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11-18",
+      "topic": "Semantic filtering and cascades",
+      "url": "https://arxiv.org/abs/2611.24518v1",
+      "metadataSource": "https://arxiv.org/abs/2611.24518",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        {
+          "name": "Ziqi Zou",
+          "personId": "ziqi-zou",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Zhenyan Nie",
+          "personId": "zhenyan-nie",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Kangfei Zhao",
+          "personId": "kangfei-zhao",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Zhiwei Zhang",
+          "personId": "zhiwei-zhang",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Aoqian Zhang",
+          "personId": "aoqian-zhang",
+          "affiliations": ["Beijing Institute of Technology"]
+        },
+        {
+          "name": "Peng Wu",
+          "personId": "peng-wu",
+          "affiliations": ["China Mobile Jiutian Research"]
+        },
+        {
+          "name": "Xuefeng Zhao",
+          "personId": "xuefeng-zhao",
+          "affiliations": ["China Mobile Jiutian Research"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2611.24518v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "core",
+        "reason": "Directly studies semantic operators, their execution, optimization or evaluation.",
+        "source": "https://arxiv.org/abs/2611.24518",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "aroute",
+      "catalogIds": ["aroute"],
+      "title": "ARoute: Task-Aligned Batch and Streaming Model Routing",
+      "kind": "paper",
+      "scope": "related",
+      "originalScope": "related",
+      "date": "2026-11-09",
+      "topic": "Model routing",
+      "url": "https://arxiv.org/abs/2611.13209v1",
+      "metadataSource": "https://arxiv.org/abs/2611.13209",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        {
+          "name": "Daofu Zhang",
+          "personId": "daofu-zhang",
+          "affiliations": ["University of Utah"]
+        },
+        {
+          "name": "Qingcheng Zeng",
+          "personId": "qingcheng-zeng",
+          "affiliations": ["Northwestern University"]
+        },
+        { "name": "Chunwei Liu", "personId": "chunwei-liu", "affiliations": ["Purdue University"] },
+        { "name": "Fuheng Zhao", "personId": "fuheng-zhao", "affiliations": ["University of Utah"] }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2611.13209v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "related",
+        "reason": "General model routing with semantic-query value-filling tasks in its evaluation; classified as a related execution technique.",
+        "source": "https://arxiv.org/abs/2611.13209",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "omnitqa",
+      "catalogIds": ["omnitqa"],
+      "title": "From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11",
+      "topic": "Hybrid query execution",
+      "url": "https://aclanthology.org/2026.findings-aacl.200/",
+      "metadataSource": "https://aclanthology.org/2026.findings-aacl.200/",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        { "name": "Nima Shahbazi", "personId": "nima-shahbazi", "affiliations": ["Megagon Labs"] },
+        { "name": "Seiji Maekawa", "personId": "seiji-maekawa", "affiliations": ["Megagon Labs"] },
+        {
+          "name": "Nikita Bhutani",
+          "personId": "nikita-bhutani",
+          "affiliations": ["Megagon Labs"]
+        },
+        {
+          "name": "Estevam Hruschka",
+          "personId": "estevam-hruschka",
+          "affiliations": ["Megagon Labs"]
+        }
+      ],
+      "affiliationSource": "https://aclanthology.org/2026.findings-aacl.200.pdf",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "core",
+        "reason": "Directly studies semantic operators, their execution, optimization or evaluation.",
+        "source": "https://aclanthology.org/2026.findings-aacl.200/",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "semceb",
+      "catalogIds": ["semceb"],
+      "title": "SemCEB: A Cardinality Estimation Benchmark for Semantic Operators",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-06-22",
+      "topic": "Cardinality estimation",
+      "url": "https://arxiv.org/abs/2606.23081v1",
+      "metadataSource": "https://arxiv.org/abs/2606.23081",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        {
+          "name": "Andreas Zimmerer",
+          "personId": "andreas-zimmerer",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Claudius Kühn",
+          "personId": "claudius-kuhn",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        { "name": "Yang Li", "personId": "yang-li", "affiliations": ["University of Melbourne"] },
+        {
+          "name": "Mihail Stoian",
+          "personId": "mihail-stoian",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Renata Borovica-Gajic",
+          "personId": "renata-borovica-gajic",
+          "affiliations": ["University of Melbourne"]
+        },
+        {
+          "name": "Andreas Kipf",
+          "personId": "andreas-kipf",
+          "affiliations": ["University of Technology Nuremberg"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2606.23081v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "core",
+        "reason": "Directly studies semantic operators, their execution, optimization or evaluation.",
+        "source": "https://arxiv.org/abs/2606.23081",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "cascadefilter",
+      "catalogIds": ["cascadefilter"],
+      "title": "CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11-05",
+      "topic": "Semantic filtering and cascades",
+      "url": "https://arxiv.org/abs/2611.08367v1",
+      "metadataSource": "https://arxiv.org/abs/2611.08367",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        {
+          "name": "Yanji He",
+          "personId": "yanji-he",
+          "affiliations": ["Hong Kong University of Science and Technology (Guangzhou)"]
+        },
+        {
+          "name": "Tao Zhong",
+          "personId": "tao-zhong",
+          "affiliations": ["University of New South Wales"]
+        },
+        { "name": "Hongyang Chen", "personId": "hongyang-chen", "affiliations": ["Zhejiang Lab"] },
+        {
+          "name": "Xiaobo Zhang",
+          "personId": "xiaobo-zhang",
+          "affiliations": ["Southwest Jiaotong University"]
+        },
+        {
+          "name": "Mingyu Yang",
+          "personId": "mingyu-yang",
+          "affiliations": ["Hong Kong University of Science and Technology (Guangzhou)"]
+        },
+        {
+          "name": "Wei Wang",
+          "personId": "wei-wang",
+          "affiliations": [
+            "Hong Kong University of Science and Technology (Guangzhou)",
+            "Hong Kong University of Science and Technology"
+          ]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2611.08367v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "core",
+        "reason": "Directly studies semantic operators, their execution, optimization or evaluation.",
+        "source": "https://arxiv.org/abs/2611.08367",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
+    },
+    {
+      "id": "value-semantics-layer",
+      "catalogIds": ["value-semantics-layer"],
+      "title": "The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI",
+      "kind": "paper",
+      "scope": "related",
+      "originalScope": "related",
+      "date": "2026-11-17",
+      "topic": "Data semantics",
+      "url": "https://arxiv.org/abs/2611.23629v1",
+      "metadataSource": "https://arxiv.org/abs/2611.23629",
+      "checkedDate": "2026-11-29",
+      "authors": [
+        { "name": "Jalal Mahmud", "personId": "jalal-mahmud", "affiliations": ["Megagon Labs"] },
+        { "name": "Eser Kandogan", "personId": "eser-kandogan", "affiliations": ["Megagon Labs"] }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2611.23629v1",
+      "affiliationReview": { "checkedDate": "2026-11-29", "basis": "Versioned author block" },
+      "classificationReview": {
+        "scope": "related",
+        "reason": "Planner-visible value semantics and analytical infrastructure; classified as related architecture rather than semantic operator execution.",
+        "source": "https://arxiv.org/abs/2611.23629",
+        "basis": "Publication record and abstract",
+        "checkedDate": "2026-11-29"
+      }
     }
   ],
   "classificationPolicy": {
