@@ -70,6 +70,23 @@ test('missing hosted credentials fail before research or publication', () => {
   );
 });
 
+test('deployment and recovery do not depend on research credentials', () => {
+  const deploy = { HAS_DEPLOY_TOKEN: 'true', HAS_ACCOUNT: 'true' };
+  preflight({ ...deploy, MAINTENANCE_OPERATION: 'deploy' });
+  for (const operation of ['site', 'newsletter']) {
+    preflight({ ...deploy, MAINTENANCE_OPERATION: operation, RECOVER: 'true' });
+    assert.throws(
+      () => preflight({ ...deploy, MAINTENANCE_OPERATION: operation, RECOVER: 'false' }),
+      /OPENAI_API_KEY.*CATALOG_PUSH_TOKEN.*RESEARCH_MODEL/,
+    );
+  }
+  assert.throws(() => preflight({ MAINTENANCE_OPERATION: 'deploy' }), /CLOUDFLARE_API_TOKEN/);
+  assert.throws(
+    () => preflight({ ...deploy, MAINTENANCE_OPERATION: 'preflight', RECOVER: 'true' }),
+    /OPENAI_API_KEY/,
+  );
+});
+
 test('incomplete or unsupported research cannot be published', () => {
   validateProposal(fixture());
   for (const modify of [

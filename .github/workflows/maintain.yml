@@ -38,20 +38,22 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Check hosted configuration
-        env:
-          HAS_RESEARCH_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
-          HAS_DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          HAS_CATALOG_TOKEN: ${{ secrets.CATALOG_PUSH_TOKEN != '' }}
-          HAS_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
-          HAS_MODEL: ${{ vars.RESEARCH_MODEL != '' }}
-        run: node scripts/maintenance.mjs preflight
       - name: Select task and recovery state
         id: plan
         env:
           REQUESTED_OPERATION: ${{ inputs.operation }}
           SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/maintenance.mjs plan
+      - name: Check hosted configuration
+        env:
+          MAINTENANCE_OPERATION: ${{ steps.plan.outputs.operation }}
+          RECOVER: ${{ steps.plan.outputs.recover }}
+          HAS_RESEARCH_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
+          HAS_DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CATALOG_TOKEN: ${{ secrets.CATALOG_PUSH_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_MODEL: ${{ vars.RESEARCH_MODEL != '' }}
+        run: node scripts/maintenance.mjs preflight
 
   research:
     needs: prepare

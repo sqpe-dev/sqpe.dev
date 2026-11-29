@@ -36,6 +36,8 @@ The website uses the job's temporary repository token for its own commits. The c
 4. Run **newsletter** to verify the weekly review. Below the publication threshold, confirm that the completed check and pending developments are retained without a new issue. If the threshold is met, confirm the issue and feed on production. Existing issues for that date are preserved.
 5. Enable `AUTOPILOT_ENABLED=true` and pause the previous desktop newsletter schedule. Retain the desktop schedule until the hosted replacement has passed its live checks; do not allow both to publish concurrently.
 
+To verify deployment separately during setup, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **deploy**. Deployment and recovery of a prepared publication require only these two settings. They do not invoke the research service or establish that scheduled research works; the full **preflight**, **site** and **newsletter** checks remain necessary before activation.
+
 The workflow only runs against `sqpe-dev/sqpe.dev` on `main`. It has no pull-request, issue-comment or other public trigger. Repository write access is required for manual runs. No deployment approval gate is configured; passing checks proceeds to publication under the standing maintenance authorization.
 
 ## Publication and recovery
