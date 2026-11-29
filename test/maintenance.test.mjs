@@ -59,32 +59,11 @@ const withDevelopments = (count) => {
   return proposal;
 };
 
-test('missing hosted credentials fail before research or publication', () => {
-  assert.throws(() => preflight({}), /OPENAI_API_KEY.*CLOUDFLARE_API_TOKEN.*CATALOG_PUSH_TOKEN/);
-  preflight(
-    Object.fromEntries(
-      ['HAS_RESEARCH_KEY', 'HAS_DEPLOY_TOKEN', 'HAS_CATALOG_TOKEN', 'HAS_ACCOUNT', 'HAS_MODEL'].map(
-        (key) => [key, 'true'],
-      ),
-    ),
-  );
-});
-
-test('deployment and recovery do not depend on research credentials', () => {
-  const deploy = { HAS_DEPLOY_TOKEN: 'true', HAS_ACCOUNT: 'true' };
-  preflight({ ...deploy, MAINTENANCE_OPERATION: 'deploy' });
-  for (const operation of ['site', 'newsletter']) {
-    preflight({ ...deploy, MAINTENANCE_OPERATION: operation, RECOVER: 'true' });
-    assert.throws(
-      () => preflight({ ...deploy, MAINTENANCE_OPERATION: operation, RECOVER: 'false' }),
-      /OPENAI_API_KEY.*CATALOG_PUSH_TOKEN.*RESEARCH_MODEL/,
-    );
-  }
-  assert.throws(() => preflight({ MAINTENANCE_OPERATION: 'deploy' }), /CLOUDFLARE_API_TOKEN/);
-  assert.throws(
-    () => preflight({ ...deploy, MAINTENANCE_OPERATION: 'preflight', RECOVER: 'true' }),
-    /OPENAI_API_KEY/,
-  );
+test('hosted deployment requires only its Cloudflare token and account', () => {
+  assert.throws(() => preflight({}), /CLOUDFLARE_API_TOKEN.*CLOUDFLARE_ACCOUNT_ID/);
+  assert.throws(() => preflight({ HAS_ACCOUNT: 'true' }), /CLOUDFLARE_API_TOKEN/);
+  assert.throws(() => preflight({ HAS_DEPLOY_TOKEN: 'true' }), /CLOUDFLARE_ACCOUNT_ID/);
+  preflight({ HAS_DEPLOY_TOKEN: 'true', HAS_ACCOUNT: 'true' });
 });
 
 test('incomplete or unsupported research cannot be published', () => {

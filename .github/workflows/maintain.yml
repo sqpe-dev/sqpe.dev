@@ -1,15 +1,12 @@
 name: Maintain and publish
 
 on:
-  schedule:
-    - cron: '17 15 * * 2,5'
-    - cron: '17 15 * * 0'
   workflow_dispatch:
     inputs:
       operation:
         description: Task to run
         type: choice
-        options: [preflight, site, newsletter, deploy]
+        options: [preflight, deploy]
         default: preflight
 
 permissions:
@@ -21,15 +18,11 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.repository == 'sqpe-dev/sqpe.dev' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.AUTOPILOT_ENABLED == 'true')
+    if: github.repository == 'sqpe-dev/sqpe.dev' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      operation: ${{ steps.plan.outputs.operation }}
-      date: ${{ steps.plan.outputs.date }}
       site_sha: ${{ steps.plan.outputs.site_sha }}
-      catalog_sha: ${{ steps.plan.outputs.catalog_sha }}
-      recover: ${{ steps.plan.outputs.recover }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,124 +31,20 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Select task and recovery state
+      - name: Select publication revision
         id: plan
         env:
           REQUESTED_OPERATION: ${{ inputs.operation }}
-          SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/maintenance.mjs plan
       - name: Check hosted configuration
         env:
-          MAINTENANCE_OPERATION: ${{ steps.plan.outputs.operation }}
-          RECOVER: ${{ steps.plan.outputs.recover }}
-          HAS_RESEARCH_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
           HAS_DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          HAS_CATALOG_TOKEN: ${{ secrets.CATALOG_PUSH_TOKEN != '' }}
           HAS_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
-          HAS_MODEL: ${{ vars.RESEARCH_MODEL != '' }}
         run: node scripts/maintenance.mjs preflight
 
-  research:
-    needs: prepare
-    if: needs.prepare.outputs.operation != 'preflight' && needs.prepare.outputs.operation != 'deploy' && needs.prepare.outputs.recover != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      MAINTENANCE_OPERATION: ${{ needs.prepare.outputs.operation }}
-      MAINTENANCE_DATE: ${{ needs.prepare.outputs.date }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ needs.prepare.outputs.site_sha }}
-          path: site
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: sqpe-dev/catalog
-          ref: ${{ needs.prepare.outputs.catalog_sha }}
-          path: catalog
-          persist-credentials: false
-      - name: Review primary sources and prepare data
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          prompt-file: site/.github/prompts/maintenance.md
-          output-file: report.json
-          output-schema-file: site/.github/prompts/report.schema.json
-          model: ${{ vars.RESEARCH_MODEL }}
-          safety-strategy: drop-sudo
-          sandbox: workspace-write
-          codex-args: '["-c", "web_search=\"live\"", "-c", "sandbox_workspace_write.network_access=true"]'
-      - name: Retain proposed data and source report
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: proposed-data
-          retention-days: 14
-          if-no-files-found: error
-          path: |
-            site/data/newsletter.json
-            catalog/data/records.json
-            catalog/data/reference-inventory.json
-            report.json
-
-  publish:
-    needs: [prepare, research]
-    if: needs.research.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    outputs:
-      site_sha: ${{ steps.persist.outputs.site_sha }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ needs.prepare.outputs.site_sha }}
-          path: site
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: sqpe-dev/catalog
-          ref: ${{ needs.prepare.outputs.catalog_sha }}
-          path: catalog
-          persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: proposed-data
-          path: proposal
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm ci --ignore-scripts
-        working-directory: site
-      - name: Validate proposed content in a clean checkout
-        env:
-          MAINTENANCE_OPERATION: ${{ needs.prepare.outputs.operation }}
-          MAINTENANCE_DATE: ${{ needs.prepare.outputs.date }}
-        run: node site/scripts/maintenance.mjs accept proposal
-      - run: npm test
-        working-directory: catalog
-      - name: Validate rendering contract before publishing catalog
-        run: node site/scripts/maintenance.mjs validate-catalog
-      - name: Persist catalog changes
-        env:
-          GH_TOKEN: ${{ secrets.CATALOG_PUSH_TOKEN }}
-        run: node site/scripts/maintenance.mjs push-catalog
-      - name: Pin the published catalog and validate site
-        working-directory: site
-        run: |
-          npm run catalog:update -- "$(git -C ../catalog rev-parse HEAD)"
-          npx prettier --write data/newsletter.json data/newsletter-state.json data/maintenance-state.json
-          npm run check
-      - name: Persist prepared publication
-        id: persist
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node site/scripts/maintenance.mjs push-site
-
   deploy:
-    needs: [prepare, research, publish]
-    if: always() && needs.prepare.result == 'success' && needs.prepare.outputs.operation != 'preflight' && (needs.publish.result == 'success' || needs.prepare.outputs.operation == 'deploy' || needs.prepare.outputs.recover == 'true')
+    needs: prepare
+    if: inputs.operation == 'deploy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -163,7 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ needs.publish.outputs.site_sha || needs.prepare.outputs.site_sha }}
+          ref: ${{ needs.prepare.outputs.site_sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

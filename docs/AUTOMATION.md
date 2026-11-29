@@ -1,55 +1,51 @@
 # Hosted maintenance
 
-`.github/workflows/maintain.yml` runs on GitHub-hosted Linux machines. Its research, validation, publication and production checks do not require a local computer or browser session. Scheduled execution is gated by the repository variable `AUTOPILOT_ENABLED=true`; adding the workflow alone does not activate it.
+Research reviews run in an account-based cloud task using its connected GitHub account. The task prepares and validates content in cloud checkouts, publishes repository commits, and dispatches `.github/workflows/maintain.yml`. That workflow builds the committed site, deploys the existing Cloudflare Worker, verifies production, and records completion. Neither stage requires a local computer or an open browser session.
 
-## Schedule and scope
+## Schedule and activation status
 
-| Task             | Schedule                      | Content                                                                                                                      |
-| ---------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Site review      | Tuesday and Friday, 15:17 UTC | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments                         |
-| Newsletter check | Sunday, 15:17 UTC             | Publish to the website and Atom feeds only after three substantive developments, including one directly relevant development |
+The intended recurring schedule is:
 
-These correspond to 10:17 a.m. Eastern Standard Time and 11:17 a.m. Eastern Daylight Time. GitHub may delay scheduled jobs during periods of load; these are intended run times, not publication deadlines. Manual runs are available under **Actions → Maintain and publish → Run workflow**.
+| Task             | Schedule in America/New_York   | Content                                                                                              |
+| ---------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Site review      | Tuesday and Friday, 10:17 a.m. | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments |
+| Newsletter check | Sunday, 10:17 a.m.             | Publish only after three substantive developments, including one directly relevant development       |
 
-The newsletter is checked weekly and published on the website and Atom feed when its threshold is met. Quiet weeks retain verified developments in the pending queue without creating an issue. Email delivery is not configured. Scheduled site reviews update research data and the profiles rendered from it. Changes to layouts, executable code, editorial policy or previously published newsletter claims require separate maintenance.
+These schedules must be configured in the account's hosted scheduler; this repository does not schedule research through GitHub Actions. Newsletter checks retain smaller batches without creating an issue. Publication is on the website and Atom feeds. Email delivery is not configured. Changes to layouts, executable code, editorial policy or previously published claims require separate maintenance.
 
-## Required settings
+Migration is not yet complete. Hosted deployment and verification passed on November 29, 2026, checking all 64 public assets. The cloud readiness run passed repository checks but its GitHub authentication returned HTTP 401. Repository publishing and recurring research remain unverified. Retain the desktop newsletter schedule until the activation checks below pass. The existing cloud research-report schedule is separate from site publication until explicitly migrated.
 
-Configure these in the website repository's **Settings → Secrets and variables → Actions**. Never commit secret values or put them in a chat, workflow file or log.
+## Access and settings
 
-| Setting                 | Kind     | Purpose                                                                                             |
-| ----------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `OPENAI_API_KEY`        | Secret   | Research API access, billed to its API project                                                      |
-| `CLOUDFLARE_API_TOKEN`  | Secret   | Deploy the existing `sqpe-dev` Worker; restrict to its account and required Worker/zone permissions |
-| `CATALOG_PUSH_TOKEN`    | Secret   | Fine-grained repository token with Contents read/write access to `sqpe-dev/catalog` only            |
-| `CLOUDFLARE_ACCOUNT_ID` | Variable | `a0056c52ae92c5e1f260436604aa5669`                                                                  |
-| `RESEARCH_MODEL`        | Variable | A model available to the research API project                                                       |
-| `AUTOPILOT_ENABLED`     | Variable | Set to `true` only after a successful live run                                                      |
+The cloud task needs a working account connection with **Contents read/write** on `sqpe-dev/sqpe.dev` and `sqpe-dev/catalog`, plus **Actions read/write** on `sqpe-dev/sqpe.dev` to dispatch and monitor deployment. It uses that connection to publish both repositories. Confirm access from the cloud task itself; successful public clones do not prove write access. Do not transfer desktop login files into the cloud task.
 
-The website uses the job's temporary repository token for its own commits. The catalog needs a separate token because it is a different repository. Neither publishing token nor the Cloudflare token is supplied to the research job. Check API budget settings and token expiration dates during setup. The research job has a 45-minute timeout; this limits runtime, not API spend.
+The website repository's **Settings → Secrets and variables → Actions** needs only:
+
+| Setting                 | Kind     | Purpose                                                                              |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `CLOUDFLARE_API_TOKEN`  | Secret   | Edit the existing `sqpe-dev` Worker and its `sqpe.dev` routes, with zone read access |
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | `a0056c52ae92c5e1f260436604aa5669`                                                   |
+
+The deployed token expires on November 29, 2027. Replace it before expiry. Never commit secret values or put them in a chat, workflow file or log. Deployment uses its temporary repository token to record completion; the Cloudflare token remains in the deployment job. Research uses account-based cloud access and does not require a separate research API key or a catalog token stored in GitHub Actions.
 
 ## Activation
 
-1. Merge the workflow and supporting scripts onto `main` and configure the settings above, leaving `AUTOPILOT_ENABLED` unset or `false`.
-2. Run operation **preflight**. It checks that all required settings are present without printing values. Presence alone does not establish that the credentials work.
-3. Run operation **site**. It must complete research, upstream catalog publication if changed, website validation, deployment and production verification. Read its source report and diff.
-4. Run **newsletter** to verify the weekly review. Below the publication threshold, confirm that the completed check and pending developments are retained without a new issue. If the threshold is met, confirm the issue and feed on production. Existing issues for that date are preserved.
-5. Enable `AUTOPILOT_ENABLED=true` and pause the previous desktop newsletter schedule. Retain the desktop schedule until the hosted replacement has passed its live checks; do not allow both to publish concurrently.
+1. Connect the cloud task to both repositories and verify authenticated repository permissions and workflow access without printing credentials.
+2. Run **Maintain and publish → preflight**, then **deploy**. Presence checks alone do not establish credential validity. Confirm the deployment run passes its production comparison and persists the verification state.
+3. Run the [cloud maintenance procedure](CLOUD-MAINTENANCE.md) with operation **site**. Review its source report and diff, and verify publication through the hosted deployment job.
+4. Run the same procedure with operation **newsletter**. Below the threshold, confirm a completed check and retained pending developments without a new issue. If an issue qualifies, confirm its page and feed on production.
+5. Configure the two hosted schedules above to execute that procedure in the verified cloud environment. Preserve account connections and durable instructions across runs. Confirm the saved schedules, then pause the desktop newsletter schedule. Avoid two schedules publishing the same newsletter.
 
-To verify deployment separately during setup, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **deploy**. Deployment and recovery of a prepared publication require only these two settings. They do not invoke the research service or establish that scheduled research works; the full **preflight**, **site** and **newsletter** checks remain necessary before activation.
-
-The workflow only runs against `sqpe-dev/sqpe.dev` on `main`. It has no pull-request, issue-comment or other public trigger. Repository write access is required for manual runs. No deployment approval gate is configured; passing checks proceeds to publication under the standing maintenance authorization.
+Manual deployment is available under **Actions → Maintain and publish → Run workflow**. The workflow accepts only **preflight** and **deploy**; research runs in the account-based cloud task. It runs only against `sqpe-dev/sqpe.dev` on `main` and has no public pull-request or comment trigger. Passing checks proceeds to publication under the standing maintenance authorization.
 
 ## Publication and recovery
 
-Research produces a bounded set of JSON data files and a structured primary-source report. A fresh publishing runner imports only those data files. The workflow's executable code and validation rules come from the checked repository revision. Incomplete reviews, missing source reports, policy changes, removed records and changes to previously published newsletter content fail validation. Changed records and developments must link to sources listed in the review report. These structural checks do not independently verify the truth of the summaries or establish full-paper review or reproduction.
+Research produces three bounded data files and a structured source report. A separate clean checkout imports only those proposals through `scripts/maintenance.mjs accept`. Incomplete reviews, missing source reports, policy changes, removed records and changes to previously published newsletter content fail validation. Changed records and developments must link to sources listed in the report. These structural checks do not independently establish the truth of summaries, full-paper review or reproduction.
 
-Catalog validation runs before publishing its commit. The website pins that exact upstream commit, verifies the rendering contract, runs formatting checks, builds and tests, and commits the prepared publication before deployment. It never force-pushes. If either remote branch changes during a run, publication fails instead of overwriting concurrent edits. The workflow serializes its own runs.
+Catalog validation runs before its commit. The website pins that exact upstream commit, verifies the rendering contract, runs formatting checks, builds and tests, and commits the prepared publication before deployment. Never force-push. If a remote branch advances during a run, reconcile with current content and repeat validation instead of overwriting it. Do not overlap cloud publishing tasks. GitHub serializes deployment runs.
 
-`data/maintenance-state.json` records completed reviews and `pendingPublication`. A failed deployment leaves prepared content in Git. The next scheduled run finishes that publication before starting new research. Manual operation **deploy** retries the current prepared build without paying for another research run. After a recovered publication, manually rerun the missed review if needed.
+`data/maintenance-state.json` records completed reviews and `pendingPublication`. A failed deployment leaves prepared content in Git. At the beginning of the next cloud review, recover any pending publication through **deploy** before researching new changes. Dispatch and follow the exact deployment run to completion. A queued job or an uploaded Worker is not a verified publication.
 
-Production verification compares every generated public asset with the checked build, including pages, JavaScript, CSS, catalog exports, newsletter JSON and both feeds. The missing-page response must return the expected 404 page. Control files such as `_headers` are not public assets. Verification retries twice after a short propagation delay. Only successful verification advances `lastDeployedIssue`, removes covered pending IDs and records the verified commit. A failed state push is a failed workflow even if the site was deployed.
+Production verification compares every generated public asset with the checked build, including pages, JavaScript, CSS, catalog exports, newsletter JSON and both feeds. The missing-page response must return the expected 404 page. Control files such as `_headers` are not public assets. Verification retries after a propagation delay. Only success advances `lastDeployedIssue`, removes covered pending IDs and records the verified commit. Failure to persist state is a failed workflow even if the site was deployed.
 
-GitHub's workflow result and step logs identify failures; configure Actions notifications for failed runs in the maintainer's GitHub account. This workflow does not send email, publish comments or create issues. Successful review-state commits provide normal repository activity; GitHub can disable public repository schedules after 60 days without activity. An extended outage still requires checking and re-enabling the schedule. Unattended operation depends on GitHub, the research service, Cloudflare and valid credentials.
-
-Set `AUTOPILOT_ENABLED=false` to stop future scheduled runs. Existing runs must be cancelled separately. The production site continues serving its last deployment. To recover an earlier release, restore the desired content in a new commit, run checks, and use **deploy**; do not rewrite published history.
+Review failures in the hosted task and GitHub Actions. Scheduled runs depend on valid account connections, service availability and the account's usage limits. The workflow does not send email, publish comments or create issues. To stop recurring work, pause the hosted schedules; cancel any running task or deployment separately. The site continues serving its last deployment. To recover an earlier release, restore the desired content in a new commit, run checks and use **deploy**; do not rewrite published history.

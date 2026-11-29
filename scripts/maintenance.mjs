@@ -30,15 +30,9 @@ const readState = async () => {
 };
 
 export function preflight(env) {
-  const deploymentOnly =
-    env.MAINTENANCE_OPERATION === 'deploy' ||
-    (['site', 'newsletter'].includes(env.MAINTENANCE_OPERATION) && env.RECOVER === 'true');
   const required = {
-    ...(!deploymentOnly && { HAS_RESEARCH_KEY: 'secret OPENAI_API_KEY' }),
     HAS_DEPLOY_TOKEN: 'secret CLOUDFLARE_API_TOKEN',
-    ...(!deploymentOnly && { HAS_CATALOG_TOKEN: 'secret CATALOG_PUSH_TOKEN' }),
     HAS_ACCOUNT: 'variable CLOUDFLARE_ACCOUNT_ID',
-    ...(!deploymentOnly && { HAS_MODEL: 'variable RESEARCH_MODEL' }),
   };
   const missing = Object.entries(required)
     .filter(([key]) => env[key] !== 'true')
