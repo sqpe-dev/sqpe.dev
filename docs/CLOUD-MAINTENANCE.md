@@ -4,7 +4,7 @@ Run this procedure in the account-based cloud environment. The saved schedule su
 
 ## Start and recovery
 
-Use authenticated GitHub access supplied by the cloud account. Verify access to `sqpe-dev/sqpe.dev` and `sqpe-dev/catalog` and the ability to dispatch and inspect the website's workflow. Do not print credentials or copy authentication files. If authentication fails, report the exact blocker and stop before publication. Do not claim a completed review after an interrupted source check.
+Use authenticated GitHub access supplied by the cloud account. Preserve the environment's proxy and certificate configuration. For catalog synchronization in a proxied shell, enable the installed Node runtime's supported environment-proxy mode, such as `NODE_USE_ENV_PROXY=1` when supported. Verify access to `sqpe-dev/sqpe.dev` and `sqpe-dev/catalog` and the ability to dispatch and inspect the website's workflow. Do not print credentials or copy authentication files. If authentication fails, report the exact blocker and stop before publication. Do not claim a completed review after an interrupted source check.
 
 Use a new working directory for each run; preserve unfinished files from older runs. Clone current `main` into sibling `review/site` and `review/catalog` directories. Read the website's `AGENTS.md`, `docs/NEWSLETTER.md`, `docs/AUTOMATION.md`, `.github/prompts/maintenance.md` and `.github/prompts/report.schema.json`, and the catalog's `CONTRIBUTING.md`. Record both starting commit hashes.
 

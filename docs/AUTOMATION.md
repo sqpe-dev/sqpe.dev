@@ -2,18 +2,18 @@
 
 Research reviews run in an account-based cloud task using its connected GitHub account. The task prepares and validates content in cloud checkouts, publishes repository commits, and dispatches `.github/workflows/maintain.yml`. That workflow builds the committed site, deploys the existing Cloudflare Worker, verifies production, and records completion. Neither stage requires a local computer or an open browser session.
 
-## Schedule and activation status
+## Schedule and activation
 
-The intended recurring schedule is:
+The active recurring schedule is:
 
 | Task             | Schedule in America/New_York   | Content                                                                                              |
 | ---------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | Site review      | Tuesday and Friday, 10:17 a.m. | Primary-source discovery, catalog corrections, research profiles and pending newsletter developments |
 | Newsletter check | Sunday, 10:17 a.m.             | Publish only after three substantive developments, including one directly relevant development       |
 
-These schedules must be configured in the account's hosted scheduler; this repository does not schedule research through GitHub Actions. Newsletter checks retain smaller batches without creating an issue. Publication is on the website and Atom feeds. Email delivery is not configured. Changes to layouts, executable code, editorial policy or previously published claims require separate maintenance.
+These schedules are configured in the account's hosted scheduler; this repository does not schedule research through GitHub Actions. Newsletter checks retain smaller batches without creating an issue. Publication is on the website and Atom feeds. Email delivery is not configured. Changes to layouts, executable code, editorial policy or previously published claims require separate maintenance.
 
-Migration is not yet complete. Hosted deployment and verification passed on November 29, 2026, checking all 64 public assets. The cloud readiness run passed repository checks but its GitHub authentication returned HTTP 401. Repository publishing and recurring research remain unverified. Retain the desktop newsletter schedule until the activation checks below pass. The existing cloud research-report schedule is separate from site publication until explicitly migrated.
+Hosted maintenance was activated on November 29, 2026. The account-based cloud task published to both repositories and completed the [site review](https://github.com/sqpe-dev/sqpe.dev/actions/runs/46298521171) and [newsletter check](https://github.com/sqpe-dev/sqpe.dev/actions/runs/46298765783), each with all 64 public assets verified and completion state persisted. Both recurring schedules are enabled and inherit that same cloud environment. The desktop newsletter schedule is paused. The first unattended site review is scheduled for December 1 and the first unattended newsletter check for December 6; the completed activation checks were manual cloud runs. The separate Saturday research-report schedule remains active.
 
 ## Access and settings
 
