@@ -1,6 +1,8 @@
 import { validateCatalog } from './validate-catalog.mjs';
-import { writeFile, rename } from 'node:fs/promises';
+import { reconcilePeopleCoverage } from './people.mjs';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { format, resolveConfig } from 'prettier';
 const commit = process.argv[2];
 if (!/^[a-f0-9]{40}$/.test(commit || ''))
   throw new Error('Usage: npm run catalog:update -- <full catalog commit SHA>');
@@ -23,6 +25,18 @@ for (const [remote, local] of [
 }
 const rows = JSON.parse(buffers['catalog.json']);
 validateCatalog(rows, JSON.parse(buffers['reference-inventory.json']));
+// New catalog papers remain pending until contributor metadata is independently reviewed.
+const people = reconcilePeopleCoverage(
+  JSON.parse(await readFile('data/people.json', 'utf8')),
+  rows,
+  { commit },
+);
+buffers['people.json'] = Buffer.from(
+  await format(JSON.stringify(people), {
+    ...(await resolveConfig('data/people.json')),
+    parser: 'json',
+  }),
+);
 // Fetch and parse everything before replacing the pinned snapshot; write lock last.
 for (const [name, bytes] of Object.entries(buffers)) {
   await writeFile('data/' + name + '.tmp', bytes);

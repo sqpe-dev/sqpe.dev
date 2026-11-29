@@ -1838,3 +1838,170 @@ th:first-child {
     margin-top: 20px;
   }
 }
+
+/* People directory: publication records and transparent counts. */
+.people-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid #d9dde2;
+  padding: 24px 0;
+  gap: 24px;
+}
+.people-totals strong {
+  display: block;
+  font:
+    36px Georgia,
+    serif;
+}
+.people-totals span {
+  color: #58616e;
+  font-size: 13px;
+}
+.people-context {
+  max-width: 850px;
+  padding: 36px 0;
+}
+.people-context h2,
+.people-methodology h2 {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+.people-context p + p,
+.people-methodology p + p {
+  margin-top: 14px;
+}
+.people-page a:not(.person h2 a) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.people-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  padding: 24px;
+  background: #f0efec;
+  border: 1px solid #d9dde2;
+}
+.people-controls[hidden],
+.person[hidden] {
+  display: none;
+}
+.people-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.people-controls .people-search {
+  flex-basis: 100%;
+}
+.people-controls input,
+.people-controls select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #b9c7ce;
+  border-radius: 0;
+  background: #fff;
+  color: #253448;
+  font-size: 15px;
+}
+#people-count {
+  margin: 20px 0;
+  font-size: 13px;
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  align-items: start;
+}
+.person {
+  padding: 28px 0;
+  border-top: 1px solid #b9c7ce;
+  scroll-margin-top: 110px;
+  overflow-wrap: anywhere;
+}
+.person:target {
+  background: #f0efec;
+  outline: 8px solid #f0efec;
+}
+.person h2 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+.person-affiliation {
+  font-size: 14px;
+}
+.person-affiliation span {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.person-topics {
+  font-size: 12px;
+  margin-top: 14px;
+}
+.person-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin: 18px 0;
+}
+.person-metrics dt {
+  color: #58616e;
+  font-size: 11px;
+}
+.person-metrics dd {
+  margin: 0;
+  font:
+    25px Georgia,
+    serif;
+}
+.person-date {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.person summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.person ul {
+  padding-left: 20px;
+  font-size: 14px;
+}
+.person li {
+  margin: 14px 0;
+}
+.person li span,
+.person li small {
+  display: block;
+  font-size: 11px;
+  color: #58616e;
+}
+.person-colleagues {
+  font-size: 12px;
+}
+.people-methodology {
+  border-top: 1px solid #b9c7ce;
+  margin-top: 32px;
+  padding: 40px 0 64px;
+  max-width: 850px;
+}
+@media (max-width: 760px) {
+  .people-totals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+  .people-controls {
+    padding: 16px;
+  }
+  .people-controls label {
+    flex-basis: 100%;
+  }
+}

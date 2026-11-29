@@ -6,3 +6,5 @@ data/catalog.json
 data/reference-inventory.json
 references/state-of-the-art.md
 package-lock.json
+
+.local-research/

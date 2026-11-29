@@ -1,3 +1,4 @@
+import { peoplePage, validatePeopleCoverage } from './people.mjs';
 import { bibtexEntry } from './bibtex.mjs';
 import { validateCatalog } from './validate-catalog.mjs';
 import { catalogPage as renderCatalogPage } from './catalog-page.mjs';
@@ -42,13 +43,21 @@ const nav = [
   ['/systems/', 'Systems'],
   ['/research/', 'Research'],
   ['/benchmarks/', 'Benchmarks'],
+  ['/people/', 'People'],
   ['/catalog/', 'Catalog'],
   ['/newsletter/', 'Newsletter'],
 ];
 const paths = [];
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-await cp('public', 'dist', { recursive: true });
+await cp('public', 'dist', {
+  recursive: true,
+  filter: (source) => {
+    if (/\.pdf$/i.test(source) || source.split('/').includes('.local-research'))
+      throw new Error('Private research material in public assets: ' + source);
+    return true;
+  },
+});
 await cp('src/styles.css', 'dist/styles.css');
 await cp('src/app.js', 'dist/app.js');
 const label = (n, t) =>
@@ -65,6 +74,7 @@ function structuredData(title, desc, path) {
     '/benchmarks/',
     '/catalog/',
     '/newsletter/',
+    '/people/',
   ].includes(path);
   const webpage = {
     '@type': collection ? 'CollectionPage' : 'WebPage',
@@ -1115,6 +1125,15 @@ await writeFile('dist/catalog.json', JSON.stringify(bibliography, null, 2) + '\n
 await writeFile('dist/profiles.json', JSON.stringify(records, null, 2) + '\n');
 await cp('data/catalog.lock.json', 'dist/catalog-version.json');
 await cp('data/reference-inventory.json', 'dist/reference-inventory.json');
+const peopleData = JSON.parse(await readFile('data/people.json', 'utf8'));
+validatePeopleCoverage(peopleData, bibliography, catalogLock);
+await page(
+  '/people/',
+  'People',
+  'People of SQPE: source-linked contributors, affiliations and publication statistics in semantic query processing.',
+  peoplePage(peopleData),
+);
+await cp('data/people.json', 'dist/people/data.json');
 await writeFile(
   'dist/robots.txt',
   'User-agent: *\nAllow: /\nSitemap: https://sqpe.dev/sitemap.xml\n',

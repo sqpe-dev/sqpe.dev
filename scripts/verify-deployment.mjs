@@ -12,10 +12,15 @@ export async function verifyDeployment(directory, base = 'https://sqpe.dev', req
   const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile() && !entry.name.startsWith('_'))
     .map((entry) => resolve(entry.parentPath, entry.name).slice(resolve(directory).length + 1));
-  assert.ok(
-    files.includes('index.html') && files.includes('newsletter/feed.xml'),
-    'Incomplete build',
-  );
+  for (const required of [
+    'index.html',
+    '404.html',
+    'people/index.html',
+    'people/data.json',
+    'newsletter/feed.xml',
+    'sitemap.xml',
+  ])
+    assert.ok(files.includes(required), `Incomplete build: missing ${required}`);
   // Bounded parallelism keeps verification practical without overwhelming the origin.
   let cursor = 0;
   await Promise.all(

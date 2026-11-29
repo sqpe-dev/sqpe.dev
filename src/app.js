@@ -196,3 +196,95 @@ for (const button of document.querySelectorAll('[data-copy-bibtex]')) {
     }
   });
 }
+
+const peopleControls = document.querySelector('[data-people-controls]');
+if (peopleControls) {
+  peopleControls.hidden = false;
+  const search = document.querySelector('#people-search');
+  const topic = document.querySelector('#people-topic');
+  const scope = document.querySelector('#people-scope');
+  const affiliation = document.querySelector('#people-affiliation');
+  const sort = document.querySelector('#people-sort');
+  const grid = document.querySelector('.people-grid');
+  const cards = [...grid.children];
+  const params = new URLSearchParams(location.search);
+  search.value = params.get('q') || '';
+  for (const [key, field] of [
+    ['topic', topic],
+    ['scope', scope],
+    ['affiliation', affiliation],
+    ['sort', sort],
+  ]) {
+    if ([...field.options].some((o) => o.value === params.get(key))) field.value = params.get(key);
+  }
+  function filterPeople(updateUrl = true) {
+    const term = search.value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .trim()
+      .toLowerCase();
+    let count = 0;
+    const ordered = [...cards].sort((a, b) => {
+      const delta =
+        sort.value === 'name'
+          ? 0
+          : sort.value === 'latest'
+            ? b.dataset.latest.localeCompare(a.dataset.latest)
+            : Number(b.dataset[sort.value]) - Number(a.dataset[sort.value]);
+      return delta || a.dataset.name.localeCompare(b.dataset.name);
+    });
+    for (const card of ordered) {
+      const affiliations = JSON.parse(card.dataset.affiliations);
+      card.hidden = !(
+        card.dataset.search.includes(term) &&
+        (scope.value === 'all' || Number(card.dataset[scope.value]) > 0) &&
+        (topic.value === 'all' || JSON.parse(card.dataset.topics).includes(topic.value)) &&
+        (affiliation.value === 'all' ||
+          (affiliation.value === 'unknown'
+            ? affiliations.length === 0
+            : affiliations.includes(affiliation.value)))
+      );
+      if (!card.hidden) count++;
+      grid.append(card);
+    }
+    document.querySelector('#people-count').textContent =
+      `${count} of ${cards.length} contributors`;
+    document.querySelector('#people-empty').hidden = count !== 0;
+    if (updateUrl) {
+      const p = new URLSearchParams();
+      if (search.value.trim()) p.set('q', search.value.trim());
+      if (topic.value !== 'all') p.set('topic', topic.value);
+      if (scope.value !== 'all') p.set('scope', scope.value);
+      if (affiliation.value !== 'all') p.set('affiliation', affiliation.value);
+      if (sort.value !== 'core') p.set('sort', sort.value);
+      history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + location.hash);
+    }
+  }
+  peopleControls.addEventListener('submit', (e) => e.preventDefault());
+  search.addEventListener('input', () => filterPeople());
+  for (const field of [topic, affiliation, scope, sort])
+    field.addEventListener('change', () => filterPeople());
+  peopleControls.addEventListener('reset', (e) => {
+    e.preventDefault();
+    search.value = '';
+    topic.value = affiliation.value = scope.value = 'all';
+    sort.value = 'core';
+    filterPeople();
+    search.focus();
+  });
+  // A coauthor permalink must remain reachable even when filters hide its card.
+  function revealPerson() {
+    const card = cards.find((c) => '#' + c.id === location.hash);
+    if (!card) return;
+    if (card.hidden) {
+      search.value = '';
+      topic.value = affiliation.value = scope.value = 'all';
+      filterPeople();
+    }
+    card.querySelector('details').open = true;
+    card.scrollIntoView({ block: 'start' });
+  }
+  filterPeople(false);
+  window.addEventListener('hashchange', revealPerson);
+  revealPerson();
+}

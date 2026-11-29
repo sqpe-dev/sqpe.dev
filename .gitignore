@@ -5,3 +5,7 @@ dist/
 .env.*
 .DS_Store
 *.log
+
+# Private research copies and extraction intermediates; never publish.
+.local-research/
+*.pdf

@@ -155,7 +155,15 @@ test('production verification rejects wrong status or bytes and checks the 404 p
   const directory = await mkdtemp(join(tmpdir(), 'sqpe-verification-'));
   try {
     await mkdir(join(directory, 'newsletter'));
-    for (const file of ['index.html', '404.html', 'newsletter/feed.xml'])
+    await mkdir(join(directory, 'people'));
+    for (const file of [
+      'index.html',
+      '404.html',
+      'newsletter/feed.xml',
+      'people/index.html',
+      'people/data.json',
+      'sitemap.xml',
+    ])
       await writeFile(join(directory, file), file);
     const request = async (url) => {
       const path =
@@ -163,7 +171,9 @@ test('production verification rejects wrong status or bytes and checks the 404 p
           ? 'index.html'
           : url.pathname.startsWith('/__sqpe_')
             ? '404.html'
-            : 'newsletter/feed.xml';
+            : url.pathname.endsWith('/')
+              ? url.pathname.slice(1) + 'index.html'
+              : url.pathname.slice(1);
       return new Response(path, { status: path === '404.html' ? 404 : 200 });
     };
     await verifyDeployment(directory, 'https://example.test', request);
@@ -179,6 +189,19 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       ),
       /HTTP 503/,
     );
+    for (const file of ['people/index.html', 'people/data.json']) {
+      await rm(join(directory, file));
+      let requests = 0;
+      await assert.rejects(
+        verifyDeployment(directory, 'https://example.test', async (url) => {
+          requests++;
+          return request(url);
+        }),
+        new RegExp(`Incomplete build: missing ${file}`),
+      );
+      assert.equal(requests, 0, 'Reject missing public pages before checking production');
+      await writeFile(join(directory, file), file);
+    }
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

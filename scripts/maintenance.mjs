@@ -301,6 +301,7 @@ async function main() {
             'data/catalog.json',
             'data/reference-inventory.json',
             'data/catalog.lock.json',
+            'data/people.json',
           ],
           'Update research coverage and prepare publication',
         ),

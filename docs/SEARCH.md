@@ -48,3 +48,11 @@ Google Search Console domain ownership for `sqpe.dev` was verified through a TXT
 Google's live smartphone Rich Results Test fetched the LOTUS profile successfully and detected a valid breadcrumb item and the cited ScholarlyArticle. The latter has optional headline, author, and image notices; it identifies the external paper, not authorship of the profile. No invented author or image metadata was added to suppress those notices.
 
 Bing Webmaster Tools access was established and the site verified using its supplied DNS-only CNAME record. The sitemap was submitted and was processing at the time of the check. All 38 canonical page URLs were also accepted through URL Submission (38 submitted, 62 of the daily quota remaining). Retain both DNS verification records to preserve ownership verification. These DNS records are managed in Cloudflare, independently of the static build.
+
+## People directory deployment — October 25, 2026
+
+Deployed the checked static build to the existing `sqpe-dev` Worker through the Cloudflare dashboard. Production version prefix: `efe88e65` (100% traffic, Ready). The People directory and its data export, homepage, JavaScript, stylesheet, sitemap, robots.txt and LOTUS profile matched the local build byte for byte over HTTPS. An unknown URL returned HTTP 404. The live menu places People between Benchmarks and Catalog. All 20 tests passed before deployment. Private research copies are excluded from the build and upload.
+
+## People classification deployment — October 25, 2026
+
+Deployed the classification corrections as production version `c50eb62d` (100% traffic, Ready). The People HTML and JSON, homepage, JavaScript, stylesheet, sitemap and robots.txt matched the checked local build byte for byte over HTTPS. An unknown path returned HTTP 404. The live Trummer profile shows three core papers and one related paper. All 21 tests passed before deployment.
