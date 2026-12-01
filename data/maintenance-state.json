@@ -1,6 +1,6 @@
 {
-  "lastVerifiedAt": "2026-11-29T23:23:15.820Z",
-  "lastVerifiedCommit": "09d2ec7c614eaf3c2304edd74950733b90a8d82b",
+  "lastVerifiedAt": "2026-12-01T15:16:53.118Z",
+  "lastVerifiedCommit": "02ce56e6d56ba460433e626a9ff1770f9363ae50",
   "site": {
     "status": "completed",
     "operation": "site",
@@ -68,9 +68,5 @@
       }
     ],
     "blockers": []
-  },
-  "pendingPublication": {
-    "operation": "site",
-    "date": "2026-12-01"
   }
 }
