@@ -4,27 +4,49 @@
   "site": {
     "status": "completed",
     "operation": "site",
-    "date": "2026-11-29",
-    "summary": "Added publication records for CascadeFilter and the Value Semantics Layer. Both preprints fall within or before the latest issue’s coverage window and were excluded from the pending development queue.",
+    "date": "2026-12-01",
+    "summary": "Integrated three previously queued product developments into the survey. Retained the existing newsletter queue and catalog. Reviewed exact paper links for all newsletter Research entries and confirmed the People queue has no pending catalog papers.",
     "sources": [
       {
-        "url": "https://arxiv.org/abs/2611.08367",
-        "finding": "CascadeFilter jointly selects thresholds for a small model that processes extracted evidence and then the full document. Records still unresolved go to an oracle. The preprint optimizes token-aware cost over a fixed grid subject to an error bound measured against the oracle."
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
+        "finding": "BigQuery announced AI indexes in preview on November 19. CREATE AI INDEX prepares table columns for AI.SEARCH, with embedding generation and model management handled by the service."
       },
       {
-        "url": "https://arxiv.org/abs/2611.23629",
-        "finding": "The preprint proposes persistent assertions about data values that a planner can use to validate analytical operations and select operators. It describes prototype realizations of the architecture."
-      },
-      {
-        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations",
-        "finding": "The official release note describes source citations for AI_EXTRACT in preview, already covered in the November 29 issue."
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
+        "finding": "Snowflake reports improved extraction of fields, lists, tables and complex layouts. The preview applies automatically when cross-region inference is enabled."
       },
       {
         "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-        "finding": "The November release notes confirm February 1, 2027 as the date for SQL AI Functions runtime support removal, consistent with the catalog correction."
+        "finding": "Databricks announced the opt-in ai_mask 2.0 signature in beta on November 23. It accepts system-defined classifiers, while version 1.0 remains the default."
       }
     ],
-    "blockers": []
+    "blockers": [],
+    "coverage": {
+      "newsletterResearchItemIds": [
+        "cadenza-publication",
+        "fdj-preprint",
+        "imlane-library",
+        "jevdb-v1",
+        "nousdb-v2",
+        "octopus-v1-background",
+        "probe-v1-background",
+        "semreuse-v1",
+        "semviews-v1",
+        "seqoflow-v1",
+        "tada-atoms-v1",
+        "variance-v1"
+      ],
+      "peoplePendingCatalogIds": []
+    },
+    "survey": {
+      "status": "updated",
+      "summary": "Distinguished indexed retrieval, structured document extraction, and classifier-based masking in the Product landscape section.",
+      "sources": [
+        "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
+        "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+      ]
+    }
   },
   "newsletter": {
     "status": "completed",
@@ -46,5 +68,9 @@
       }
     ],
     "blockers": []
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-01"
   }
 }
