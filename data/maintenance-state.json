@@ -1,6 +1,6 @@
 {
-  "lastVerifiedAt": "2026-12-01T15:16:53.118Z",
-  "lastVerifiedCommit": "02ce56e6d56ba460433e626a9ff1770f9363ae50",
+  "lastVerifiedAt": "2026-12-05T03:21:15.264Z",
+  "lastVerifiedCommit": "be228638f8a1175b10a943591b582ccac781ce5c",
   "site": {
     "status": "completed",
     "operation": "site",
@@ -42,7 +42,9 @@
     "survey": {
       "status": "updated",
       "summary": "Added DecideBench to the evaluation discussion and bibliography, emphasizing how the reference used for calibration and scoring affects model comparisons.",
-      "sources": ["https://arxiv.org/abs/2612.00949"]
+      "sources": [
+        "https://arxiv.org/abs/2612.00949"
+      ]
     }
   },
   "newsletter": {
@@ -65,9 +67,5 @@
       }
     ],
     "blockers": []
-  },
-  "pendingPublication": {
-    "operation": "site",
-    "date": "2026-12-04"
   }
 }
