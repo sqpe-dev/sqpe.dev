@@ -4,20 +4,20 @@
   "site": {
     "status": "completed",
     "operation": "site",
-    "date": "2026-12-04",
-    "summary": "Added the DecideSQL and DecideBench preprint, verified the three-author byline and affiliations, and updated the survey’s evaluation discussion. Queued the preprint and the BigQuery Drive ObjectRef preview. All newsletter research items link to included catalog papers and the contributor review queue is empty.",
+    "date": "2026-12-05",
+    "summary": "Corrected the omission of the DecideSQL system report from the December 4 review. Added a separate paper, verified all three authors, and cited both companion papers within the existing pending newsletter development.",
     "sources": [
       {
+        "url": "https://arxiv.org/abs/2612.00962",
+        "finding": "DecideSQL represents a natural-language predicate as a probabilistic relation in DuckDB. A decision store reuses scores for the same model, question and text. Calibration maps interpret scores against a chosen reference, and SQL aggregates propagate probabilities through supported query plans."
+      },
+      {
+        "url": "https://arxiv.org/html/2612.00962v1",
+        "finding": "The version 1 byline lists Oktie Hassanzadeh, Long Vu and Dharmashankar Subramanian, each affiliated with IBM, USA."
+      },
+      {
         "url": "https://arxiv.org/abs/2612.00949",
-        "finding": "DecideSQL compares decision models, language models and cascades on SemBench and DecideBench. The authors calibrate and score each method against two references: recorded labels and judgments based on the source text. They report that the reference can affect which method yields more accurate query answers."
-      },
-      {
-        "url": "https://arxiv.org/html/2612.00949v1",
-        "finding": "The version 1 author block lists Oktie Hassanzadeh, Long Vu and Dharmashankar Subramanian in that order and identifies IBM, USA for each author."
-      },
-      {
-        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
-        "finding": "The December 1 announcement describes allowlisted preview support for Google Drive ObjectRef values as inputs to BigQuery generative AI functions under the querying user’s credentials."
+        "finding": "The companion experimental study compares decision models, language models and cascades on SemBench and DecideBench. Both December 1 preprints describe the same system."
       }
     ],
     "blockers": [],
@@ -41,10 +41,8 @@
     },
     "survey": {
       "status": "updated",
-      "summary": "Added DecideBench to the evaluation discussion and bibliography, emphasizing how the reference used for calibration and scoring affects model comparisons.",
-      "sources": [
-        "https://arxiv.org/abs/2612.00949"
-      ]
+      "summary": "Added the separate system report to the DecideBench discussion and references, documenting decision reuse and probability propagation.",
+      "sources": ["https://arxiv.org/abs/2612.00962", "https://arxiv.org/abs/2612.00949"]
     }
   },
   "newsletter": {
@@ -67,5 +65,9 @@
       }
     ],
     "blockers": []
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-05"
   }
 }

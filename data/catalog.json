@@ -4453,5 +4453,40 @@
     ],
     "publicationDate": "2026-12-01",
     "publicationDateSource": "https://arxiv.org/abs/2612.00949"
+  },
+  {
+    "id": "decidesql-system-report",
+    "name": "DecideSQL",
+    "title": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+    "url": "https://arxiv.org/abs/2612.00962",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-12-05",
+    "evidence": "Publication record and abstract checked.",
+    "summary": "DecideSQL represents a natural-language predicate as a probabilistic relation in DuckDB. A decision store reuses scores for the same model, question and text. Calibration maps interpret scores against a chosen reference, and SQL aggregates propagate probabilities through supported query plans.",
+    "tags": [
+      "Semantic operators",
+      "Probabilistic query processing"
+    ],
+    "aliases": [],
+    "publicationDate": "2026-12-01",
+    "publicationDateSource": "https://arxiv.org/abs/2612.00962",
+    "provenance": [
+      {
+        "citation": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models. Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00962.",
+        "source": "https://arxiv.org/abs/2612.00962",
+        "eventDate": "2026-12-01",
+        "discoveredDate": "2026-12-05"
+      },
+      {
+        "line": 2087,
+        "citation": "[DecideSQL: Probabilistic Semantic Query Processing with Decision Models](https://arxiv.org/abs/2612.00962). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00962, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
   }
 ]

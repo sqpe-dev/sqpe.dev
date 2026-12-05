@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-12-04",
-  "catalogCommit": "d40a81d910daef10729caef875dd6975a92a3de3",
+  "checkedDate": "2026-12-05",
+  "catalogCommit": "788a1d756be11e97633612e4c23c740de2eea138",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -925,6 +925,13 @@
       "status": "included",
       "workId": "decidesql-decision-models",
       "source": "https://arxiv.org/abs/2612.00949"
+    },
+    {
+      "catalogId": "decidesql-system-report",
+      "catalogTitle": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+      "status": "included",
+      "workId": "decidesql-system-report",
+      "source": "https://arxiv.org/abs/2612.00962"
     }
   ],
   "people": [
@@ -6739,6 +6746,30 @@
       ],
       "affiliationSource": "https://arxiv.org/html/2612.00949v1",
       "affiliationReview": { "checkedDate": "2026-12-04", "basis": "Versioned author block" }
+    },
+    {
+      "id": "decidesql-system-report",
+      "catalogIds": ["decidesql-system-report"],
+      "title": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-01",
+      "topic": "Probabilistic query processing",
+      "url": "https://arxiv.org/abs/2612.00962v1",
+      "metadataSource": "https://arxiv.org/abs/2612.00962",
+      "checkedDate": "2026-12-05",
+      "authors": [
+        { "name": "Oktie Hassanzadeh", "personId": "oktie-hassanzadeh", "affiliations": ["IBM"] },
+        { "name": "Long Vu", "personId": "long-vu", "affiliations": ["IBM"] },
+        {
+          "name": "Dharmashankar Subramanian",
+          "personId": "dharmashankar-subramanian",
+          "affiliations": ["IBM"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2612.00962v1",
+      "affiliationReview": { "checkedDate": "2026-12-05", "basis": "Versioned author block" }
     }
   ],
   "classificationPolicy": {

@@ -1,6 +1,6 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: December 4, 2026. See the [Changelog](#changelog)._
+_Last updated: December 5, 2026. See the [Changelog](#changelog)._
 
 ## Scope
 
@@ -849,6 +849,8 @@ flowchart LR
 #### DecideBench: choosing a reference for semantic decisions
 
 In [DecideSQL](https://arxiv.org/abs/2612.00949), the same relational query can draw its predicate decisions from a decision model, a language model, or a cascade. Hassanzadeh, Vu, and Subramanian compare these choices on SemBench and on DecideBench, where joins, quantifiers, negation, and aggregation combine many individual decisions. They calibrate and score the alternatives separately against recorded labels and against judgments of what the text supports. The authors report that model rankings can depend on the reference. A comparison of escalation policies therefore needs to specify which interpretation of the predicate supplies calibration labels and which defines a correct query answer.
+
+The companion [DecideSQL system report](https://arxiv.org/abs/2612.00962) explains how the engine represents a predicate over text as a probabilistic relation. It stores each decision by decider, question, and input text so a later query can reuse it. A calibration map ties the score to the chosen reference. On supported query plans, SQL aggregates propagate these probabilities to query answers. This distinction matters when comparing models: two plans can reuse the same underlying decisions while composing them into different answers.
 
 #### Same Query, Different Answer: run-to-run variance in SQPE execution
 
@@ -2082,6 +2084,7 @@ For a concise but deep entry into the area:
 - [Towards Online Adaptive LLM-based Semantic Filtering](https://arxiv.org/abs/2611.24518). Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao. arXiv:2611.24518, 2026.
 - [PROBE: Learned Proxy-Based Execution for Highly Selective Multimodal Semantic Queries](https://arxiv.org/abs/2611.01454). Haikai Zhao, Haisheng Fu, Zhengjie Miao, Zhenman Fang. arXiv:2611.01454, 2026.
 - [SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081). Andreas Zimmerer, Claudius Kühn, Yang Li, Mihail Stoian, Renata Borovica-Gajic, Andreas Kipf. arXiv:2606.23081, 2026.
+- [DecideSQL: Probabilistic Semantic Query Processing with Decision Models](https://arxiv.org/abs/2612.00962). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00962, 2026.
 - [Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models](https://arxiv.org/abs/2612.00949). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00949, 2026.
 - [Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering](https://arxiv.org/abs/2611.23898). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. arXiv:2611.23898, 2026.
 - [ARoute: Task-Aligned Batch and Streaming Model Routing](https://arxiv.org/abs/2611.13209). Daofu Zhang, Qingcheng Zeng, Chunwei Liu, Fuheng Zhao. arXiv:2611.13209, 2026.
@@ -2273,6 +2276,7 @@ This section consolidates the previous update notes into one end-of-document his
 | November 29, 2026 | Adaptive execution, reuse, and evaluation update | Integrated publication-record and abstract findings for SeqoFlow, PROBE, CascadeFilter, OASIS, Cascadeability, ARoute, OmniTQA, TADA semantic atoms, OCTOPUS, SemReuse, SemCEB, and the Value Semantics Layer. Added twelve bibliography entries and connected the work to the existing system-family, serving, benchmark, filtering, reuse, and semantic-layer discussions. SemCEB and SemReuse are older omissions included in this update. Preserved earlier sections, diagrams, tables, references, and changelog history; this update does not claim full-paper review or independent reproduction. |
 | December 1, 2026 | Product operator interfaces | Compared managed AI indexing, document extraction, and classifier-based masking in the product landscape using official release notes. Vendor accuracy claims were not independently evaluated. |
 | December 4, 2026 | Reference choice in semantic query evaluation | Added DecideSQL and DecideBench from the preprint record and abstract. The comparison distinguishes calibration against recorded labels from calibration against judgments of the source text. |
+| December 5, 2026 | DecideSQL system report | Added the December 1 companion report on probabilistic relations, decision reuse, and answer probabilities after checking the publication record and abstract. |
 
 ### Sources added or elevated in the core SQPE expansion
 

@@ -510,13 +510,17 @@
       "date": "2026-12-01",
       "kind": "Research",
       "scope": "direct",
-      "summary": "A December 1 preprint introduces DecideSQL and DecideBench to study how individual model judgments propagate through relational queries. The authors compare decision models, language models and cascades using both recorded labels and judgments grounded in the text.",
+      "summary": "Two companion preprints describe DecideSQL and its evaluation. The system report explains how DuckDB queries reuse model decisions and compute answer probabilities. The experimental study compares decision models, language models and cascades on SemBench and DecideBench under two choices of reference.",
       "implication": "The reference used for calibration and scoring can affect the apparent value of escalating a predicate to a larger model.",
-      "recordIds": ["decidesql-decision-models"],
+      "recordIds": ["decidesql-decision-models", "decidesql-system-report"],
       "sources": [
         {
-          "label": "Preprint and version history",
+          "label": "Experimental study",
           "url": "https://arxiv.org/abs/2612.00949"
+        },
+        {
+          "label": "DecideSQL system report",
+          "url": "https://arxiv.org/abs/2612.00962"
         }
       ]
     },

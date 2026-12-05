@@ -140,6 +140,11 @@
     "recordId": "semceb"
   },
   {
+    "line": 2087,
+    "citation": "[DecideSQL: Probabilistic Semantic Query Processing with Decision Models](https://arxiv.org/abs/2612.00962). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00962, 2026.",
+    "recordId": "decidesql-system-report"
+  },
+  {
     "line": 2085,
     "citation": "[Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models](https://arxiv.org/abs/2612.00949). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00949, 2026.",
     "recordId": "decidesql-decision-models"
