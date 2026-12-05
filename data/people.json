@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-11-29",
-  "catalogCommit": "f5fa12d755f0c7912639c840491da1c1f1e52792",
+  "checkedDate": "2026-12-04",
+  "catalogCommit": "d40a81d910daef10729caef875dd6975a92a3de3",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -918,6 +918,13 @@
       "status": "included",
       "workId": "semceb",
       "source": "https://arxiv.org/abs/2606.23081v1"
+    },
+    {
+      "catalogId": "decidesql-decision-models",
+      "catalogTitle": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models",
+      "status": "included",
+      "workId": "decidesql-decision-models",
+      "source": "https://arxiv.org/abs/2612.00949"
     }
   ],
   "people": [
@@ -1563,7 +1570,8 @@
     { "id": "mingyu-yang", "name": "Mingyu Yang" },
     { "id": "wei-wang", "name": "Wei Wang" },
     { "id": "jalal-mahmud", "name": "Jalal Mahmud" },
-    { "id": "eser-kandogan", "name": "Eser Kandogan" }
+    { "id": "eser-kandogan", "name": "Eser Kandogan" },
+    { "id": "long-vu", "name": "Long Vu" }
   ],
   "works": [
     {
@@ -6707,6 +6715,30 @@
         "basis": "Publication record and abstract",
         "checkedDate": "2026-11-29"
       }
+    },
+    {
+      "id": "decidesql-decision-models",
+      "catalogIds": ["decidesql-decision-models"],
+      "title": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-01",
+      "topic": "Semantic query evaluation",
+      "url": "https://arxiv.org/abs/2612.00949v1",
+      "metadataSource": "https://arxiv.org/abs/2612.00949",
+      "checkedDate": "2026-12-04",
+      "authors": [
+        { "name": "Oktie Hassanzadeh", "personId": "oktie-hassanzadeh", "affiliations": ["IBM"] },
+        { "name": "Long Vu", "personId": "long-vu", "affiliations": ["IBM"] },
+        {
+          "name": "Dharmashankar Subramanian",
+          "personId": "dharmashankar-subramanian",
+          "affiliations": ["IBM"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/html/2612.00949v1",
+      "affiliationReview": { "checkedDate": "2026-12-04", "basis": "Versioned author block" }
     }
   ],
   "classificationPolicy": {

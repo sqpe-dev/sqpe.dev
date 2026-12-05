@@ -140,6 +140,11 @@
     "recordId": "semceb"
   },
   {
+    "line": 2085,
+    "citation": "[Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models](https://arxiv.org/abs/2612.00949). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00949, 2026.",
+    "recordId": "decidesql-decision-models"
+  },
+  {
     "line": 2079,
     "citation": "[Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering](https://arxiv.org/abs/2611.23898). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. arXiv:2611.23898, 2026.",
     "recordId": "cascadeability"

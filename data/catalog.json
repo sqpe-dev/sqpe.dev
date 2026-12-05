@@ -4417,5 +4417,41 @@
     ],
     "publicationDate": "2026-06-22",
     "publicationDateSource": "https://arxiv.org/abs/2606.23081"
+  },
+  {
+    "id": "decidesql-decision-models",
+    "name": "DecideSQL and DecideBench",
+    "title": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models",
+    "url": "https://arxiv.org/abs/2612.00949",
+    "year": 2026,
+    "category": "Evaluation study",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": false,
+    "verifiedDate": "2026-12-04",
+    "evidence": "Publication record and abstract checked.",
+    "summary": "DecideSQL compares decision models, language models and cascades on SemBench and DecideBench. The authors calibrate and score each method against two references: recorded labels and judgments based on the source text. They report that the reference can affect which method yields more accurate query answers.",
+    "tags": [
+      "Benchmarking",
+      "Semantic operators",
+      "Model cascades"
+    ],
+    "aliases": [],
+    "provenance": [
+      {
+        "citation": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models. Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00949.",
+        "source": "https://arxiv.org/abs/2612.00949",
+        "eventDate": "2026-12-01",
+        "discoveredDate": "2026-12-04"
+      },
+      {
+        "line": 2085,
+        "citation": "[Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models](https://arxiv.org/abs/2612.00949). Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian. arXiv:2612.00949, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ],
+    "publicationDate": "2026-12-01",
+    "publicationDateSource": "https://arxiv.org/abs/2612.00949"
   }
 ]

@@ -4,26 +4,27 @@
   "site": {
     "status": "completed",
     "operation": "site",
-    "date": "2026-12-01",
-    "summary": "Integrated three previously queued product developments into the survey. Retained the existing newsletter queue and catalog. Reviewed exact paper links for all newsletter Research entries and confirmed the People queue has no pending catalog papers.",
+    "date": "2026-12-04",
+    "summary": "Added the DecideSQL and DecideBench preprint, verified the three-author byline and affiliations, and updated the survey’s evaluation discussion. Queued the preprint and the BigQuery Drive ObjectRef preview. All newsletter research items link to included catalog papers and the contributor review queue is empty.",
     "sources": [
       {
-        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
-        "finding": "BigQuery announced AI indexes in preview on November 19. CREATE AI INDEX prepares table columns for AI.SEARCH, with embedding generation and model management handled by the service."
+        "url": "https://arxiv.org/abs/2612.00949",
+        "finding": "DecideSQL compares decision models, language models and cascades on SemBench and DecideBench. The authors calibrate and score each method against two references: recorded labels and judgments based on the source text. They report that the reference can affect which method yields more accurate query answers."
       },
       {
-        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
-        "finding": "Snowflake reports improved extraction of fields, lists, tables and complex layouts. The preview applies automatically when cross-region inference is enabled."
+        "url": "https://arxiv.org/html/2612.00949v1",
+        "finding": "The version 1 author block lists Oktie Hassanzadeh, Long Vu and Dharmashankar Subramanian in that order and identifies IBM, USA for each author."
       },
       {
-        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-        "finding": "Databricks announced the opt-in ai_mask 2.0 signature in beta on November 23. It accepts system-defined classifiers, while version 1.0 remains the default."
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+        "finding": "The December 1 announcement describes allowlisted preview support for Google Drive ObjectRef values as inputs to BigQuery generative AI functions under the querying user’s credentials."
       }
     ],
     "blockers": [],
     "coverage": {
       "newsletterResearchItemIds": [
         "cadenza-publication",
+        "decidesql-preprint-v1",
         "fdj-preprint",
         "imlane-library",
         "jevdb-v1",
@@ -40,12 +41,8 @@
     },
     "survey": {
       "status": "updated",
-      "summary": "Distinguished indexed retrieval, structured document extraction, and classifier-based masking in the Product landscape section.",
-      "sources": [
-        "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
-        "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
-        "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
-      ]
+      "summary": "Added DecideBench to the evaluation discussion and bibliography, emphasizing how the reference used for calibration and scoring affects model comparisons.",
+      "sources": ["https://arxiv.org/abs/2612.00949"]
     }
   },
   "newsletter": {
@@ -68,5 +65,9 @@
       }
     ],
     "blockers": []
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-04"
   }
 }

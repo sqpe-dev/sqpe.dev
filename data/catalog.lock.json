@@ -1,8 +1,8 @@
 {
   "repository": "sqpe-dev/catalog",
-  "commit": "f5fa12d755f0c7912639c840491da1c1f1e52792",
+  "commit": "d40a81d910daef10729caef875dd6975a92a3de3",
   "files": {
-    "catalog.json": "86517d6181ef24a9d459bbb616c4822cbf2a76d9aa59703351680868a25a0e45",
-    "reference-inventory.json": "06e0925272edcf7fe63f2667c2c1a5cb88fe1c21f2e4cdcfdd38c6eeb81d37f9"
+    "catalog.json": "27bc1cbe12ed75a63a00122b3b5c66a67c766455f7488bc1b3a2f9fac3561fa9",
+    "reference-inventory.json": "443c6c43070b2c51ebe5c24839dc4c89ddb71f0c9b8e120566cac380c45c92ef"
   }
 }

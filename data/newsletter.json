@@ -503,6 +503,38 @@
           "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
         }
       ]
+    },
+    {
+      "id": "decidesql-preprint-v1",
+      "title": "Testing decision models against two references",
+      "date": "2026-12-01",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "A December 1 preprint introduces DecideSQL and DecideBench to study how individual model judgments propagate through relational queries. The authors compare decision models, language models and cascades using both recorded labels and judgments grounded in the text.",
+      "implication": "The reference used for calibration and scoring can affect the apparent value of escalating a predicate to a larger model.",
+      "recordIds": ["decidesql-decision-models"],
+      "sources": [
+        {
+          "label": "Preprint and version history",
+          "url": "https://arxiv.org/abs/2612.00949"
+        }
+      ]
+    },
+    {
+      "id": "bigquery-drive-objectrefs-preview",
+      "title": "Google Drive files as inputs to BigQuery AI functions",
+      "date": "2026-12-01",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "BigQuery added preview support for representing Google Drive files as ObjectRef values. SQL queries can pass these references to generative AI functions for multimodal analysis.",
+      "implication": "The preview requires project allowlisting and uses the querying user’s Google Account credentials to access Drive objects.",
+      "recordIds": ["bigquery"],
+      "sources": [
+        {
+          "label": "BigQuery release notes",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026"
+        }
+      ]
     }
   ],
   "issues": [

@@ -4,6 +4,8 @@
   "pendingItemIds": [
     "bigquery-ai-index-preview",
     "snowflake-ai-extract-accuracy-preview",
-    "databricks-ai-mask-v2-beta"
+    "databricks-ai-mask-v2-beta",
+    "decidesql-preprint-v1",
+    "bigquery-drive-objectrefs-preview"
   ]
 }
