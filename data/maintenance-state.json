@@ -42,31 +42,71 @@
     "survey": {
       "status": "updated",
       "summary": "Added the separate system report to the DecideBench discussion and references, documenting decision reuse and probability propagation.",
-      "sources": [
-        "https://arxiv.org/abs/2612.00962",
-        "https://arxiv.org/abs/2612.00949"
-      ]
+      "sources": ["https://arxiv.org/abs/2612.00962", "https://arxiv.org/abs/2612.00949"]
     }
   },
   "newsletter": {
     "status": "completed",
     "operation": "newsletter",
-    "date": "2026-11-29",
-    "summary": "Verified three developments after the November 18 coverage cutoff and queued them for the next issue. Preserved the existing November 29 issue.",
+    "date": "2026-12-06",
+    "summary": "Prepared the December 6 issue with three distinct current developments and three earlier product announcements carried forward as context. The two DecideSQL papers count once. All research items match catalog papers with included contributor coverage; no papers are pending contributor review.",
     "sources": [
       {
+        "url": "https://arxiv.org/abs/2612.00949",
+        "finding": "The December 1 experimental preprint compares decision models, language models and cascades on SemBench and DecideBench under two choices of calibration and evaluation reference."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.00962",
+        "finding": "The companion system report describes DuckDB execution, reusable decisions and probability propagation for supported query plans. Both papers concern the same DecideSQL development."
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+        "finding": "The December 1 allowlisted preview accepts Google Drive ObjectRef values in BigQuery generative AI functions using the querying user’s credentials."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga",
+        "finding": "The December 3 release makes DEFINE AI FUNCTION available in DCM projects and CREATE OR ALTER AI FUNCTION available for applying function definitions."
+      },
+      {
         "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
-        "finding": "BigQuery added preview support for creating AI indexes over table columns and querying them with AI.SEARCH. BigQuery handles embedding generation and model management for the indexed search workflow."
+        "finding": "The November 19 preview introduced managed AI indexes over table columns for AI.SEARCH."
       },
       {
         "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
-        "finding": "Snowflake reports improved extraction of fields, lists and tables, including documents with complex layouts. The preview applies automatically with cross-region inference enabled. Extraction accuracy was not independently evaluated."
+        "finding": "Snowflake reports improved extraction of fields, lists and tables in the November 20 preview; the update applies automatically with cross-region inference enabled."
       },
       {
         "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-        "finding": "Databricks introduced a beta ai_mask signature that takes a list of system-defined classifiers and uses a Databricks detection model. SQL callers opt in to version 2.0 explicitly. Version 1.0 remains the default."
+        "finding": "The November 23 opt-in ai_mask 2.0 beta accepts system-defined classifiers and uses a Databricks detection model. Version 1.0 remains the default."
       }
     ],
-    "blockers": []
+    "blockers": [],
+    "coverage": {
+      "newsletterResearchItemIds": [
+        "cadenza-publication",
+        "decidesql-preprint-v1",
+        "fdj-preprint",
+        "imlane-library",
+        "jevdb-v1",
+        "nousdb-v2",
+        "octopus-v1-background",
+        "probe-v1-background",
+        "semreuse-v1",
+        "semviews-v1",
+        "seqoflow-v1",
+        "tada-atoms-v1",
+        "variance-v1"
+      ],
+      "peoplePendingCatalogIds": []
+    },
+    "survey": {
+      "status": "unchanged",
+      "summary": "The newsletter review preserves the survey. Its December 5 update already distinguishes the DecideSQL study and system report.",
+      "sources": ["https://arxiv.org/abs/2612.00949", "https://arxiv.org/abs/2612.00962"]
+    }
+  },
+  "pendingPublication": {
+    "operation": "newsletter",
+    "date": "2026-12-06"
   }
 }

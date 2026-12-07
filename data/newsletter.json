@@ -539,6 +539,22 @@
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026"
         }
       ]
+    },
+    {
+      "id": "snowflake-ai-function-definitions-ga",
+      "title": "Declarative deployment of user-defined AI functions",
+      "date": "2026-12-03",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made declarative management of user-defined AI functions generally available. DEFINE AI FUNCTION places a function definition in a DCM project. CREATE OR ALTER AI FUNCTION applies a definition to a new or existing function.",
+      "implication": "Teams can keep the SQL definition of an AI function alongside the other database objects they deploy.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Snowflake release note",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga"
+        }
+      ]
     }
   ],
   "issues": [
@@ -614,6 +630,25 @@
         "snowflake-prompt-caching-ga"
       ],
       "contextIds": []
+    },
+    {
+      "id": "2026-12-06",
+      "date": "2026-12-06",
+      "windowStart": "2026-11-30",
+      "windowEnd": "2026-12-06",
+      "title": "How model decisions become SQL answers",
+      "summary": "DecideSQL propagates predicate probabilities through queries. BigQuery adds Google Drive inputs for AI functions, and Snowflake adds declarative deployment for user-defined AI functions.",
+      "introduction": "If two models disagree about whether a row satisfies a predicate, the choice can change a join or an aggregate. Two companion DecideSQL preprints examine how those decisions reach a query answer and how the choice of reference affects its evaluation. This week also brings new ways to supply files to BigQuery AI functions and to deploy user-defined AI functions in Snowflake. The November notes below carry forward three announcements that followed the previous issue’s November 18 coverage cutoff.",
+      "itemIds": [
+        "decidesql-preprint-v1",
+        "bigquery-drive-objectrefs-preview",
+        "snowflake-ai-function-definitions-ga"
+      ],
+      "contextIds": [
+        "bigquery-ai-index-preview",
+        "snowflake-ai-extract-accuracy-preview",
+        "databricks-ai-mask-v2-beta"
+      ]
     }
   ]
 }
