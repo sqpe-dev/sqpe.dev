@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { preflight, validateProposal, deployedState } from '../scripts/maintenance.mjs';
 import { productionPath, verifyDeployment } from '../scripts/verify-deployment.mjs';
-import { validateNewsletter, publicationDecision } from '../scripts/newsletter.mjs';
+import { newestIssues, validateNewsletter, publicationDecision } from '../scripts/newsletter.mjs';
 import { auditCoverage } from '../scripts/coverage.mjs';
 
 const before = JSON.parse(await readFile('data/newsletter.json'));
@@ -13,7 +13,10 @@ const records = JSON.parse(await readFile('data/catalog.json'));
 const inventory = JSON.parse(await readFile('data/reference-inventory.json'));
 const people = JSON.parse(await readFile('data/people.json'));
 const survey = await readFile('references/state-of-the-art.md', 'utf8');
-const date = '2026-12-06';
+const latestIssueDate = newestIssues(before)[0].date;
+const nextIssueDate = new Date(latestIssueDate);
+nextIssueDate.setUTCDate(nextIssueDate.getUTCDate() + 1);
+const date = nextIssueDate.toISOString().slice(0, 10);
 const source = {
   url: 'https://arxiv.org/list/cs.DB/recent',
   finding: 'Reviewed publication records.',
@@ -45,7 +48,7 @@ const fixture = () =>
 const newIssue = () => ({
   id: date,
   date,
-  windowStart: '2026-11-30',
+  windowStart: date,
   windowEnd: date,
   title: 'Verified research developments',
   summary: 'A report of the verified developments.',
@@ -89,7 +92,7 @@ test('incomplete or unsupported research cannot be published', () => {
       f.report.sources = [];
     },
     (f) => {
-      f.report.date = '2026-12-05';
+      f.report.date = latestIssueDate;
     },
     (f) => {
       f.after.policy.minimumUpdates = 1;
