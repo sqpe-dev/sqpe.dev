@@ -1,12 +1,5 @@
 {
   "lastChecked": "2026-12-06",
-  "lastDeployedIssue": "2026-11-29",
-  "pendingItemIds": [
-    "bigquery-ai-index-preview",
-    "snowflake-ai-extract-accuracy-preview",
-    "databricks-ai-mask-v2-beta",
-    "decidesql-preprint-v1",
-    "bigquery-drive-objectrefs-preview",
-    "snowflake-ai-function-definitions-ga"
-  ]
+  "lastDeployedIssue": "2026-12-06",
+  "pendingItemIds": []
 }

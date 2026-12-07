@@ -1,6 +1,6 @@
 {
-  "lastVerifiedAt": "2026-12-05T16:19:55.601Z",
-  "lastVerifiedCommit": "5f8a152b2f07818025c9889857b6409fd8c147a2",
+  "lastVerifiedAt": "2026-12-07T23:12:39.018Z",
+  "lastVerifiedCommit": "13e66725b0a33134b0833dd1923821a630750a51",
   "site": {
     "status": "completed",
     "operation": "site",
@@ -42,7 +42,10 @@
     "survey": {
       "status": "updated",
       "summary": "Added the separate system report to the DecideBench discussion and references, documenting decision reuse and probability propagation.",
-      "sources": ["https://arxiv.org/abs/2612.00962", "https://arxiv.org/abs/2612.00949"]
+      "sources": [
+        "https://arxiv.org/abs/2612.00962",
+        "https://arxiv.org/abs/2612.00949"
+      ]
     }
   },
   "newsletter": {
@@ -102,11 +105,10 @@
     "survey": {
       "status": "unchanged",
       "summary": "The newsletter review preserves the survey. Its December 5 update already distinguishes the DecideSQL study and system report.",
-      "sources": ["https://arxiv.org/abs/2612.00949", "https://arxiv.org/abs/2612.00962"]
+      "sources": [
+        "https://arxiv.org/abs/2612.00949",
+        "https://arxiv.org/abs/2612.00962"
+      ]
     }
-  },
-  "pendingPublication": {
-    "operation": "newsletter",
-    "date": "2026-12-06"
   }
 }
