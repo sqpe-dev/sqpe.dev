@@ -4,20 +4,96 @@
   "site": {
     "status": "completed",
     "operation": "site",
-    "date": "2026-12-05",
-    "summary": "Corrected the omission of the DecideSQL system report from the December 4 review. Added a separate paper, verified all three authors, and cited both companion papers within the existing pending newsletter development.",
+    "date": "2026-12-08",
+    "summary": "Added four semantic query systems and the related SHIBA inference benchmark, with versioned author-block coverage for all five papers. Verified the Cortex AISQL and ListK catalog entries and aligned ListK with its existing core contributor classification. Two December 7 developments enter the newsletter queue: SWAN-AISQL and Snowflake’s classification release. UniBays, GSQ, SemMV, and SHIBA are earlier discoveries relative to the next coverage window; their papers are available in the catalog and survey. No contributor records are pending.",
     "sources": [
       {
-        "url": "https://arxiv.org/abs/2612.00962",
-        "finding": "DecideSQL represents a natural-language predicate as a probabilistic relation in DuckDB. A decision store reuses scores for the same model, question and text. Calibration maps interpret scores against a chosen reference, and SQL aggregates propagate probabilities through supported query plans."
+        "url": "https://arxiv.org/abs/2612.10198",
+        "finding": "SWAN-AISQL reduces the rows that reach model inference through relational rewrites. An AIMap shares one answer across rows with the same operator input. A factorized join representation lets the engine use these answers to prune matches before materializing tuples."
       },
       {
-        "url": "https://arxiv.org/html/2612.00962v1",
-        "finding": "The version 1 byline lists Oktie Hassanzadeh, Long Vu and Dharmashankar Subramanian, each affiliated with IBM, USA."
+        "url": "https://arxiv.org/pdf/2612.10198v1",
+        "finding": "The version 1 author block identifies Fuheng Zhao (University of Utah), Paweł Liskowski (Snowflake), Ganesh Gopalakrishnan (University of Utah), Chunwei Liu (Purdue University), Dimitris Tsirogiannis (Snowflake)."
       },
       {
-        "url": "https://arxiv.org/abs/2612.00949",
-        "finding": "The companion experimental study compares decision models, language models and cascades on SemBench and DecideBench. Both December 1 preprints describe the same system."
+        "url": "https://arxiv.org/abs/2612.02918",
+        "finding": "UniBays prunes candidates using relational constraints and a reusable index of necessary conditions. It then uses Boolean query lineage to calibrate decision scores and allocate stronger model calls under query-level precision and recall targets."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.02918v1",
+        "finding": "The version 1 author block identifies Zhengle Wang (Purdue University), Hanxu Yan (Purdue University), Weizheng Wang (Purdue University), Kyoungmin Kim (KAIST), Fuheng Zhao (University of Utah), Chunwei Liu (Purdue University)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.05153",
+        "finding": "GSQ places relational execution and task-specific inference in the same GPU process. Non-generative proxy models evaluate semantic operations where a suitable model exists. The study covers text, images, and audio."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.05153v1",
+        "finding": "The version 1 author block identifies Rathijit Sen (Microsoft), Matteo Interlandi (Microsoft)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.05260",
+        "finding": "SemMV checks relationships between predicates and rewrites queries to reuse judgments stored in materialized views. A two-sided scan evaluates undecided rows until estimated precision and recall reach the target. The system refreshes a view when expected savings justify its cost."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.05260v1",
+        "finding": "The version 1 author block identifies Wanting Li (National University of Singapore), Hengze Lu (National University of Singapore), Zixin Wei (National University of Singapore), Shanghao Liu (National University of Singapore), Yongjun He (ETH Zurich), Wenqi Jiang (National University of Singapore)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.09408",
+        "finding": "SHIBA places model predictions over images and tabular attributes in SQL filters, grouping conditions, projections, and orderings. Its ten templates compare batching, model caching, and CPU or GPU execution across five database systems."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.09408v1",
+        "finding": "The version 1 author block identifies Douglass Oscarson (Arizona State University), Jaykumar Tandel (Arizona State University), Lulu Xie (Arizona State University), Jia Zou (Arizona State University), Arun Iyengar (Intelligent Data Management and Analytics LLC)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2511.07663",
+        "finding": "Cortex AISQL accounts for inference cost during planning, routes uncertain rows to a stronger model, and rewrites semantic joins as multi-label classification."
+      },
+      {
+        "url": "https://arxiv.org/abs/2603.17223",
+        "finding": "ListK combines partial listwise rankings for semantic ORDER BY and LIMIT K. Its optimizer selects physical ranking algorithms using a target recall and estimated latency."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga",
+        "finding": "The December 7 announcement makes AI mode for sensitive-data classification generally available with model support in AWS and Azure regions."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode",
+        "finding": "A classification profile can use a service-selected model to identify additional semantic categories. The selected model can change over time."
+      },
+      {
+        "url": "https://ldis.kaist.ac.kr/team.html",
+        "finding": "Kyoungmin Kim’s institutional biography identifies the previous EPFL appointment and subsequent KAIST faculty appointment, supporting the author match across the two publication records."
+      },
+      {
+        "url": "https://arxiv.org/list/cs.DB/recent",
+        "finding": "The December 7 and 8 announcement lists include SWAN-AISQL, SHIBA, and work on graph plan selection. Event dates in the catalog use the individual first-submission records."
+      },
+      {
+        "url": "https://arxiv.org/search/?query=%22semantic+operators%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+        "finding": "The semantic-operators search also identified GSQ and UniBays. Both first-submission dates precede the December 6 coverage cutoff."
+      },
+      {
+        "url": "https://arxiv.org/search/?query=%22semantic+query%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+        "finding": "The semantic-query search identified the SemMV preprint on reuse over changing data."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.07061",
+        "finding": "The study uses a model to select property-graph plans and route among dynamic choices. Its measured task concerns plan selection."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+        "finding": "The December 7 announcement adds lineage for SQL, Python, and Scala user-defined functions. The feature applies to UDF governance generally."
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+        "finding": "The allowlisted preview lets BigQuery generative AI functions take Google Drive ObjectRef values under the querying user’s Google account credentials."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga",
+        "finding": "Snowflake supports declarative deployment of user-defined AI functions through DEFINE AI FUNCTION in DCM projects and CREATE OR ALTER AI FUNCTION."
       }
     ],
     "blockers": [],
@@ -34,6 +110,7 @@
         "semreuse-v1",
         "semviews-v1",
         "seqoflow-v1",
+        "swan-aisql-preprint",
         "tada-atoms-v1",
         "variance-v1"
       ],
@@ -41,10 +118,16 @@
     },
     "survey": {
       "status": "updated",
-      "summary": "Added the separate system report to the DecideBench discussion and references, documenting decision reuse and probability propagation.",
+      "summary": "Compared relational pruning, inference placement, and semantic-view maintenance, situated SHIBA among adjacent inference workloads, and updated the product and governance discussions using official documentation.",
       "sources": [
-        "https://arxiv.org/abs/2612.00962",
-        "https://arxiv.org/abs/2612.00949"
+        "https://arxiv.org/abs/2612.10198",
+        "https://arxiv.org/abs/2612.02918",
+        "https://arxiv.org/abs/2612.05153",
+        "https://arxiv.org/abs/2612.05260",
+        "https://arxiv.org/abs/2612.09408",
+        "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga",
+        "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode"
       ]
     }
   },
@@ -105,10 +188,11 @@
     "survey": {
       "status": "unchanged",
       "summary": "The newsletter review preserves the survey. Its December 5 update already distinguishes the DecideSQL study and system report.",
-      "sources": [
-        "https://arxiv.org/abs/2612.00949",
-        "https://arxiv.org/abs/2612.00962"
-      ]
+      "sources": ["https://arxiv.org/abs/2612.00949", "https://arxiv.org/abs/2612.00962"]
     }
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-08"
   }
 }

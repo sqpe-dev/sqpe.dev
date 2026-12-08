@@ -555,6 +555,42 @@
           "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga"
         }
       ]
+    },
+    {
+      "id": "swan-aisql-preprint",
+      "title": "Sharing model answers across rows in DuckDB",
+      "date": "2026-12-07",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "The SWAN-AISQL preprint describes a DuckDB extension that shares each semantic operator’s answer across rows with the same input. For joins, the engine can discard candidate matches before it materializes the joined tuples.",
+      "implication": "The number of distinct inputs and the number of rows that reuse each answer both affect the cost of evaluating a predicate.",
+      "recordIds": ["swan-aisql"],
+      "sources": [
+        {
+          "label": "SWAN-AISQL preprint",
+          "url": "https://arxiv.org/abs/2612.10198"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-sensitive-classification-ai-mode-ga",
+      "title": "Model-assisted sensitive-data classification in Snowflake",
+      "date": "2026-12-07",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made AI mode for sensitive-data classification generally available in supported AWS and Azure regions. A classification profile can use a service-selected model to identify additional semantic categories.",
+      "implication": "A classification profile can retain the same configuration while Snowflake changes the model used to assign categories.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "General availability announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga"
+        },
+        {
+          "label": "Classification mode documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode"
+        }
+      ]
     }
   ],
   "issues": [

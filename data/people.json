@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-12-05",
-  "catalogCommit": "788a1d756be11e97633612e4c23c740de2eea138",
+  "checkedDate": "2026-12-08",
+  "catalogCommit": "8cf78d1f7434967820bf698c50ca305f26870b32",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -932,6 +932,41 @@
       "status": "included",
       "workId": "decidesql-system-report",
       "source": "https://arxiv.org/abs/2612.00962"
+    },
+    {
+      "catalogId": "swan-aisql",
+      "catalogTitle": "SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution",
+      "status": "included",
+      "workId": "swan-aisql",
+      "source": "https://arxiv.org/abs/2612.10198"
+    },
+    {
+      "catalogId": "unibays",
+      "catalogTitle": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+      "status": "included",
+      "workId": "unibays",
+      "source": "https://arxiv.org/abs/2612.02918"
+    },
+    {
+      "catalogId": "gsq",
+      "catalogTitle": "Extending GPU Databases with Semantic Queries over Multimodal Data",
+      "status": "included",
+      "workId": "gsq",
+      "source": "https://arxiv.org/abs/2612.05153"
+    },
+    {
+      "catalogId": "semmv",
+      "catalogTitle": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data",
+      "status": "included",
+      "workId": "semmv",
+      "source": "https://arxiv.org/abs/2612.05260"
+    },
+    {
+      "catalogId": "shiba",
+      "catalogTitle": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+      "status": "included",
+      "workId": "shiba",
+      "source": "https://arxiv.org/abs/2612.09408"
     }
   ],
   "people": [
@@ -1578,7 +1613,20 @@
     { "id": "wei-wang", "name": "Wei Wang" },
     { "id": "jalal-mahmud", "name": "Jalal Mahmud" },
     { "id": "eser-kandogan", "name": "Eser Kandogan" },
-    { "id": "long-vu", "name": "Long Vu" }
+    { "id": "long-vu", "name": "Long Vu" },
+    { "id": "ganesh-gopalakrishnan", "name": "Ganesh Gopalakrishnan" },
+    { "id": "weizheng-wang", "name": "Weizheng Wang" },
+    { "id": "wanting-li", "name": "Wanting Li" },
+    { "id": "hengze-lu", "name": "Hengze Lu" },
+    { "id": "zixin-wei", "name": "Zixin Wei" },
+    { "id": "shanghao-liu", "name": "Shanghao Liu" },
+    { "id": "yongjun-he", "name": "Yongjun He" },
+    { "id": "wenqi-jiang", "name": "Wenqi Jiang" },
+    { "id": "douglass-oscarson", "name": "Douglass Oscarson" },
+    { "id": "jaykumar-tandel", "name": "Jaykumar Tandel" },
+    { "id": "lulu-xie", "name": "Lulu Xie" },
+    { "id": "jia-zou", "name": "Jia Zou" },
+    { "id": "arun-iyengar", "name": "Arun Iyengar" }
   ],
   "works": [
     {
@@ -6770,6 +6818,194 @@
       ],
       "affiliationSource": "https://arxiv.org/html/2612.00962v1",
       "affiliationReview": { "checkedDate": "2026-12-05", "basis": "Versioned author block" }
+    },
+    {
+      "id": "swan-aisql",
+      "catalogIds": ["swan-aisql"],
+      "title": "SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-07",
+      "topic": "Relational rewrites",
+      "url": "https://arxiv.org/abs/2612.10198v1",
+      "metadataSource": "https://arxiv.org/abs/2612.10198",
+      "checkedDate": "2026-12-08",
+      "authors": [
+        {
+          "name": "Fuheng Zhao",
+          "personId": "fuheng-zhao",
+          "affiliations": ["University of Utah"]
+        },
+        { "name": "Paweł Liskowski", "personId": "pawel-liskowski", "affiliations": ["Snowflake"] },
+        {
+          "name": "Ganesh Gopalakrishnan",
+          "personId": "ganesh-gopalakrishnan",
+          "affiliations": ["University of Utah"]
+        },
+        { "name": "Chunwei Liu", "personId": "chunwei-liu", "affiliations": ["Purdue University"] },
+        {
+          "name": "Dimitris Tsirogiannis",
+          "personId": "dimitris-tsirogiannis",
+          "affiliations": ["Snowflake"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.10198v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "unibays",
+      "catalogIds": ["unibays"],
+      "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-02",
+      "topic": "Semantic operators",
+      "url": "https://arxiv.org/abs/2612.02918v1",
+      "metadataSource": "https://arxiv.org/abs/2612.02918",
+      "checkedDate": "2026-12-08",
+      "authors": [
+        {
+          "name": "Zhengle Wang",
+          "personId": "zhengle-wang",
+          "affiliations": ["Purdue University"]
+        },
+        { "name": "Hanxu Yan", "personId": "hanxu-yan", "affiliations": ["Purdue University"] },
+        {
+          "name": "Weizheng Wang",
+          "personId": "weizheng-wang",
+          "affiliations": ["Purdue University"]
+        },
+        { "name": "Kyoungmin Kim", "personId": "kyoungmin-kim", "affiliations": ["KAIST"] },
+        {
+          "name": "Fuheng Zhao",
+          "personId": "fuheng-zhao",
+          "affiliations": ["University of Utah"]
+        },
+        { "name": "Chunwei Liu", "personId": "chunwei-liu", "affiliations": ["Purdue University"] }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.02918v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "gsq",
+      "catalogIds": ["gsq"],
+      "title": "Extending GPU Databases with Semantic Queries over Multimodal Data",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-03",
+      "topic": "Semantic operators",
+      "url": "https://arxiv.org/abs/2612.05153v1",
+      "metadataSource": "https://arxiv.org/abs/2612.05153",
+      "checkedDate": "2026-12-08",
+      "authors": [
+        { "name": "Rathijit Sen", "personId": "rathijit-sen", "affiliations": ["Microsoft"] },
+        {
+          "name": "Matteo Interlandi",
+          "personId": "matteo-interlandi",
+          "affiliations": ["Microsoft"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.05153v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "semmv",
+      "catalogIds": ["semmv"],
+      "title": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-03",
+      "topic": "Semantic filters",
+      "url": "https://arxiv.org/abs/2612.05260v1",
+      "metadataSource": "https://arxiv.org/abs/2612.05260",
+      "checkedDate": "2026-12-08",
+      "authors": [
+        {
+          "name": "Wanting Li",
+          "personId": "wanting-li",
+          "affiliations": ["National University of Singapore"]
+        },
+        {
+          "name": "Hengze Lu",
+          "personId": "hengze-lu",
+          "affiliations": ["National University of Singapore"]
+        },
+        {
+          "name": "Zixin Wei",
+          "personId": "zixin-wei",
+          "affiliations": ["National University of Singapore"]
+        },
+        {
+          "name": "Shanghao Liu",
+          "personId": "shanghao-liu",
+          "affiliations": ["National University of Singapore"]
+        },
+        { "name": "Yongjun He", "personId": "yongjun-he", "affiliations": ["ETH Zurich"] },
+        {
+          "name": "Wenqi Jiang",
+          "personId": "wenqi-jiang",
+          "affiliations": ["National University of Singapore"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.05260v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "shiba",
+      "catalogIds": ["shiba"],
+      "title": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+      "kind": "paper",
+      "scope": "related",
+      "originalScope": "related",
+      "date": "2026-12-06",
+      "topic": "Benchmarking",
+      "url": "https://arxiv.org/abs/2612.09408v1",
+      "metadataSource": "https://arxiv.org/abs/2612.09408",
+      "checkedDate": "2026-12-08",
+      "authors": [
+        {
+          "name": "Douglass Oscarson",
+          "personId": "douglass-oscarson",
+          "affiliations": ["Arizona State University"]
+        },
+        {
+          "name": "Jaykumar Tandel",
+          "personId": "jaykumar-tandel",
+          "affiliations": ["Arizona State University"]
+        },
+        {
+          "name": "Lulu Xie",
+          "personId": "lulu-xie",
+          "affiliations": ["Arizona State University"]
+        },
+        { "name": "Jia Zou", "personId": "jia-zou", "affiliations": ["Arizona State University"] },
+        {
+          "name": "Arun Iyengar",
+          "personId": "arun-iyengar",
+          "affiliations": ["Intelligent Data Management and Analytics LLC"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.09408v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
     }
   ],
   "classificationPolicy": {

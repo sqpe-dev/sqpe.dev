@@ -1,6 +1,6 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: December 5, 2026. See the [Changelog](#changelog)._
+_Last updated: December 8, 2026. See the [Changelog](#changelog)._
 
 ## Scope
 
@@ -425,6 +425,10 @@ flowchart TD
 
 **Positioning.** JEVDB links earlier [iPDB](https://arxiv.org/abs/2601.16432), [SemJoin](https://arxiv.org/abs/2606.29532), [FDJ](https://arxiv.org/abs/2512.05399), and [BaS](https://doi.org/10.1145/3802004) to a model/runtime co-design for *decision-heavy* SQL. It is particularly relevant when the logical query is stable but model inference and join fanout dominate cost.
 
+[UniBays](https://arxiv.org/abs/2612.02918) combines relational reduction with a reusable index of necessary conditions. After pruning, it traces how the remaining predicate decisions contribute to the answer through Boolean query lineage. This gives the optimizer a query-level basis for choosing which uncertain decisions to escalate to a stronger model under precision and recall targets.
+
+[SWAN-AISQL](https://arxiv.org/abs/2612.10198) exploits repetition within a query. Its DuckDB extension computes a semantic operator once per distinct input and shares the answer across rows. A factorized join can use these answers to prune matches before producing joined tuples. The runtime orders predicates using evaluation cost, selectivity, and the number of rows that can reuse each answer. Thus, predicates with similar per-call costs and selectivities can still justify different execution orders.
+
 ### 2. Semantic relational and DataFrame operators
 
 #### LOTUS: semantic operators for rich AI-based analytics
@@ -612,6 +616,8 @@ From an SQPE perspective, Databricks is currently strongest as an AI-enabled lak
 ---
 
 ### 6. LLM UDF and inference optimization inside relational workloads
+
+[GSQ](https://arxiv.org/abs/2612.05153) executes relational operators and task-specialized model inference in the same GPU process. It applies non-generative proxies where suitable for text, image, and audio inputs. Its comparison with served multimodal models changes both the model and its placement. Isolating the effect of execution placement would require holding the model fixed.
 
 #### Optimizing LLM Queries in Relational Workloads
 
@@ -840,6 +846,8 @@ flowchart LR
 
 [Unstructured Data Analysis using LLMs: A Comprehensive Benchmark](https://arxiv.org/abs/2510.27119) (Deng et al.; reported as PVLDB 2026 in subsequent literature) evaluates unstructured-document analytics against manually annotated **relational views** and query workloads. The benchmark decomposes performance into extraction of relational attributes from documents, evaluation of classical relational operators on those attributes, and end-to-end query correctness. This bridges SemBench's heterogeneous semantic-operator scenarios, LROBench's relation-native operator variants, and the **uncertainty-propagation** problems studied below. Its repository is available at [UDA-Bench](https://github.com/Chandrika2527/UDA-Bench).
 
+[SHIBA](https://arxiv.org/abs/2612.09408) isolates the physical cost of in-database inference. Its queries apply fixed classifiers to image and relational inputs through Python UDFs. The five-system comparison examines batching, caching, parallel execution, and GPU placement. These workloads help explain why the same prediction inside a filter or ordering can have different execution costs across engines. They provide no measure of agreement on a natural-language predicate.
+
 #### SemCEB and Cascadeability: evaluating optimizer inputs and proxy cascades
 
 [SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081) isolates cardinality estimation for semantic filters and joins. Its 102 curated queries over text and images compare sampling methods and an adaptation of semantic histograms on accuracy, cost, latency, and memory. This fills a different evaluation role from an end-to-end engine benchmark: it tests an input to plan selection rather than only the final plan's performance.
@@ -1045,6 +1053,8 @@ The paper evaluates four recorded workloads totaling **725,000** oracle labels, 
 This brings together query-result caching, materialized-view maintenance, statistical AQP, and per-query cascades. It exposes a new access path for SQPE optimizers: **cross-query reuse as a ranking/prior signal plus certified fresh evaluation**, rather than direct semantic-cache substitution. It is complementary to [BARGAIN](https://arxiv.org/abs/2509.02896), embedding proxies, and [JEVDB](https://arxiv.org/abs/2610.02046)'s reusable condition index; the last is a reusable *attribute/decision index*, not the same as a certified reuse of previous predicate labels.
 
 Two additional reuse designs clarify the design space. [SemReuse](https://arxiv.org/abs/2610.16035) uses inferred relationships between predicates to provisionally accept or skip tuples from materialized filter results, then audits each rewritten result with finite-population precision/recall bounds. Additional evaluations repair cases where the requested guarantees cannot yet be established. In contrast, [OCTOPUS](https://arxiv.org/abs/2610.32586) makes persistent semantic tags and tag operators the database representation of reusable judgments. The tag model emphasizes materialization and subsequent relational access; its reported model-call reductions on SemBench's movie scenario should be distinguished from the per-query certification provided by audited reuse methods.
+
+[SemMV](https://arxiv.org/abs/2612.05260) adds a maintenance decision for evolving data. It checks relationships between predicates, rewrites a query using stored judgments, and scans the remaining rows until estimated precision and recall reach their targets. Refreshing a view consumes model calls of its own. The maintenance policy weighs that expense against the expected savings from future queries.
 
 ### Semantic joins: FDJ, SemJoin, ABJ, and BaS
 
@@ -1762,6 +1772,8 @@ Systems such as [EVAPORATE](https://arxiv.org/abs/2304.09433) materialize struct
 
 The SQL interfaces expose different stages of a semantic workload. BigQuery's [AI index preview](https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026) uses `CREATE AI INDEX` to prepare table columns for natural-language retrieval through `AI.SEARCH`. The service manages embedding generation and models for that index. Snowflake's [November extraction preview](https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy) concerns structured outputs: the vendor reports improved extraction of fields, lists, and tables from documents, including complex layouts. The preview applies automatically when cross-region inference is enabled. Databricks' [`ai_mask` 2.0 beta](https://docs.databricks.com/aws/en/release-notes/product/2026/november) adds an opt-in classifier-based masking step for sensitive text; version 1.0 remains the default. Retrieval, extraction, and masking have different output contracts and require separate quality checks.
 
+The December releases distinguish input access from function deployment. BigQuery’s [Drive ObjectRef preview](https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026) lets a generative AI function consume a Drive object under the querying user’s credentials. Snowflake’s [declarative AI-function definitions](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga) let a project manage the definition of a user-defined AI function across deployments.
+
 Snowflake's product surface also now includes explicit AI-function evaluation and optimization primitives. `AI_FUNCTION_EVALUATION` measures output quality of an AI function or Cortex call against a labeled dataset and reports quality, cost, and token usage. `AI_FUNCTION_OPTIMIZATION` searches across prompt and model configurations, evaluates candidates against a consistent dataset and metric, and records quality/cost frontier candidates. These features are product signals that SQPE evaluation, prompt/model selection, and cost-quality tradeoff management are moving into the database platform itself.
 
 ---
@@ -1963,6 +1975,8 @@ Enterprise SQPEs must handle:
 
 This is especially important for systems that combine SQL engines, vector indexes, object stores, and external model APIs.
 
+Snowflake’s [AI classification mode](https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode) illustrates a reproducibility issue in governance workloads. A classification profile can use a service-selected model to identify sensitive-data categories. The provider can change that model while the profile remains unchanged, so a saved profile alone does not identify the classifier that assigned a historical tag.
+
 ### 8. Integration with enterprise semantic layers
 
 Most current SQPE work focuses on row-level semantic operators over data. Enterprise deployments also need semantic layers over schemas, metrics, business terms, policies, and data products.
@@ -2049,6 +2063,11 @@ For a concise but deep entry into the area:
 ## References
 
 ### Core SQPE papers
+
+- [SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.
+- [Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays](https://arxiv.org/abs/2612.02918). Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu. arXiv:2612.02918, 2026.
+- [Extending GPU Databases with Semantic Queries over Multimodal Data](https://arxiv.org/abs/2612.05153). Rathijit Sen, Matteo Interlandi. arXiv:2612.05153, 2026.
+- [SemMV: Materialized Views for Semantic Query Processing over Evolving Data](https://arxiv.org/abs/2612.05260). Wanting Li, Hengze Lu, Zixin Wei, Shanghao Liu, Yongjun He, Wenqi Jiang. arXiv:2612.05260, 2026.
 
 - [SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators](https://arxiv.org/abs/2610.16035). Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen. arXiv:2610.16035, 2026.
 - [OCTOPUS: Towards A Tag Model for Cross-Query Reuse in Semantic Query Processing](https://arxiv.org/abs/2610.32586). GuangXue Zhang, Nada Lahjouji, Yiming Lin, Ashwin Colaco, Sharad Mehrotra. arXiv:2610.32586, 2026.
@@ -2212,6 +2231,8 @@ These sources are especially relevant because LROBench reframes them as instance
 
 ### Adjacent data management and extraction systems
 
+- [SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data](https://arxiv.org/abs/2612.09408). Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.
+
 - [Language Models Enable Simple Systems for Generating Structured Views of Heterogeneous Data Lakes](https://arxiv.org/abs/2304.09433). Simran Arora et al. 2023.
 - [Can Foundation Models Wrangle Your Data?](https://arxiv.org/abs/2205.09911). Avanika Narayan et al. 2022.
 - [GenSQL: A Probabilistic Programming System for Querying Generative Models of Database Tables](https://arxiv.org/abs/2406.15652). Mathieu Huot et al. 2024.
@@ -2277,6 +2298,7 @@ This section consolidates the previous update notes into one end-of-document his
 | December 1, 2026 | Product operator interfaces | Compared managed AI indexing, document extraction, and classifier-based masking in the product landscape using official release notes. Vendor accuracy claims were not independently evaluated. |
 | December 4, 2026 | Reference choice in semantic query evaluation | Added DecideSQL and DecideBench from the preprint record and abstract. The comparison distinguishes calibration against recorded labels from calibration against judgments of the source text. |
 | December 5, 2026 | DecideSQL system report | Added the December 1 companion report on probabilistic relations, decision reuse, and answer probabilities after checking the publication record and abstract. |
+| December 8, 2026 | Relational pruning, GPU inference, and view maintenance | Added SWAN-AISQL, UniBays, GSQ, SemMV, and the SHIBA benchmark from publication records and abstracts. Checked vendor documentation for input access, function deployment, and model-assisted classification. |
 
 ### Sources added or elevated in the core SQPE expansion
 

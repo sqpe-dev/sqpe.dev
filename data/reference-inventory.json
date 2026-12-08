@@ -1,5 +1,25 @@
 [
   {
+    "line": 2067,
+    "citation": "[SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.",
+    "recordId": "swan-aisql"
+  },
+  {
+    "line": 2068,
+    "citation": "[Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays](https://arxiv.org/abs/2612.02918). Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu. arXiv:2612.02918, 2026.",
+    "recordId": "unibays"
+  },
+  {
+    "line": 2069,
+    "citation": "[Extending GPU Databases with Semantic Queries over Multimodal Data](https://arxiv.org/abs/2612.05153). Rathijit Sen, Matteo Interlandi. arXiv:2612.05153, 2026.",
+    "recordId": "gsq"
+  },
+  {
+    "line": 2070,
+    "citation": "[SemMV: Materialized Views for Semantic Query Processing over Evolving Data](https://arxiv.org/abs/2612.05260). Wanting Li, Hengze Lu, Zixin Wei, Shanghao Liu, Yongjun He, Wenqi Jiang. arXiv:2612.05260, 2026.",
+    "recordId": "semmv"
+  },
+  {
     "line": 2045,
     "citation": "[SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators](https://arxiv.org/abs/2610.16035). Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen. arXiv:2610.16035, 2026.",
     "recordId": "semreuse"
@@ -663,6 +683,11 @@
     "line": 2146,
     "recordId": "arxiv-2312-13264",
     "citation": "[dIR: Discrete Information Retrieval](https://arxiv.org/abs/2312.13264). Pablo M. Rodriguez Bertorello, Jean Rodmond Junior Laguerre. 2023."
+  },
+  {
+    "line": 2234,
+    "citation": "[SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data](https://arxiv.org/abs/2612.09408). Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.",
+    "recordId": "shiba"
   },
   {
     "line": 2150,

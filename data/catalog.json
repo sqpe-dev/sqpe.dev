@@ -1133,10 +1133,10 @@
     "category": "Core SQPE papers",
     "sourceType": "Research paper",
     "relevance": "Core SQPE research",
-    "reviewStatus": "Metadata pending verification",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
     "tags": [],
     "aliases": [],
     "provenance": [
@@ -1148,7 +1148,8 @@
       }
     ],
     "publicationDate": "2025-11-10",
-    "publicationDateSource": "https://arxiv.org/abs/2511.07663"
+    "publicationDateSource": "https://arxiv.org/abs/2511.07663",
+    "summary": "Cortex AISQL accounts for inference cost during planning, routes uncertain rows to a stronger model, and rewrites semantic joins as multi-label classification."
   },
   {
     "id": "arxiv-2602-01701",
@@ -1278,11 +1279,11 @@
     "year": 2026,
     "category": "Operator-specific optimizer and query-centric workflow papers",
     "sourceType": "Research paper",
-    "relevance": "Related methods and background",
-    "reviewStatus": "Metadata pending verification",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
     "tags": [],
     "aliases": [],
     "provenance": [
@@ -1294,7 +1295,8 @@
       }
     ],
     "publicationDate": "2026-03-18",
-    "publicationDateSource": "https://arxiv.org/abs/2603.17223"
+    "publicationDateSource": "https://arxiv.org/abs/2603.17223",
+    "summary": "ListK combines partial listwise rankings for semantic ORDER BY and LIMIT K. Its optimizer selects physical ranking algorithms using a target recall and estimated latency."
   },
   {
     "id": "arxiv-2503-20119",
@@ -4488,5 +4490,206 @@
         "source": "references/state-of-the-art.md"
       }
     ]
+  },
+  {
+    "id": "swan-aisql",
+    "name": "SWAN-AISQL",
+    "title": "SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution",
+    "url": "https://arxiv.org/abs/2612.10198",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": true,
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
+    "interface": "DuckDB extension",
+    "summary": "SWAN-AISQL reduces the rows that reach model inference through relational rewrites. An AIMap shares one answer across rows with the same operator input. A factorized join representation lets the engine use these answers to prune matches before materializing tuples.",
+    "caveat": "The comparison covers five workloads. Reuse depends on repeated inputs, and the benefit of prefix-aware request scheduling depends on the serving endpoint.",
+    "tags": [
+      "Relational rewrites",
+      "Semantic joins",
+      "Request scheduling"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.10198"
+    ],
+    "publicationDate": "2026-12-07",
+    "publicationDateSource": "https://arxiv.org/abs/2612.10198",
+    "provenance": [
+      {
+        "citation": "SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution. Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.",
+        "source": "https://arxiv.org/abs/2612.10198",
+        "eventDate": "2026-12-07",
+        "discoveredDate": "2026-12-08"
+      },
+      {
+        "line": 2067,
+        "citation": "[SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "unibays",
+    "name": "UniBays",
+    "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+    "url": "https://arxiv.org/abs/2612.02918",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": true,
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
+    "interface": "SQL with decision models",
+    "summary": "UniBays prunes candidates using relational constraints and a reusable index of necessary conditions. It then uses Boolean query lineage to calibrate decision scores and allocate stronger model calls under query-level precision and recall targets.",
+    "caveat": "The evaluation uses SemBench and two TPC-DS-derived Shelob workloads. Calibration and escalation are evaluated against the reference answers used in those experiments.",
+    "tags": [
+      "Semantic operators",
+      "Quality constraints",
+      "Proxy models"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.02918"
+    ],
+    "publicationDate": "2026-12-02",
+    "publicationDateSource": "https://arxiv.org/abs/2612.02918",
+    "provenance": [
+      {
+        "citation": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays. Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu. arXiv:2612.02918, 2026.",
+        "source": "https://arxiv.org/abs/2612.02918",
+        "eventDate": "2026-12-02",
+        "discoveredDate": "2026-12-08"
+      },
+      {
+        "line": 2068,
+        "citation": "[Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays](https://arxiv.org/abs/2612.02918). Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu. arXiv:2612.02918, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "gsq",
+    "name": "GSQ",
+    "title": "Extending GPU Databases with Semantic Queries over Multimodal Data",
+    "url": "https://arxiv.org/abs/2612.05153",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": true,
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
+    "interface": "GPU-native semantic SQL",
+    "summary": "GSQ places relational execution and task-specific inference in the same GPU process. Non-generative proxy models evaluate semantic operations where a suitable model exists. The study covers text, images, and audio.",
+    "caveat": "The latency comparison uses served multimodal models as a baseline. The difference includes model choice and execution placement.",
+    "tags": [
+      "Semantic operators",
+      "Proxy models",
+      "GPU execution"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.05153"
+    ],
+    "publicationDate": "2026-12-03",
+    "publicationDateSource": "https://arxiv.org/abs/2612.05153",
+    "provenance": [
+      {
+        "citation": "Extending GPU Databases with Semantic Queries over Multimodal Data. Rathijit Sen, Matteo Interlandi. arXiv:2612.05153, 2026.",
+        "source": "https://arxiv.org/abs/2612.05153",
+        "eventDate": "2026-12-03",
+        "discoveredDate": "2026-12-08"
+      },
+      {
+        "line": 2069,
+        "citation": "[Extending GPU Databases with Semantic Queries over Multimodal Data](https://arxiv.org/abs/2612.05153). Rathijit Sen, Matteo Interlandi. arXiv:2612.05153, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "semmv",
+    "name": "SemMV",
+    "title": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data",
+    "url": "https://arxiv.org/abs/2612.05260",
+    "year": 2026,
+    "category": "Optimization",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "profile": true,
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Materialized semantic views",
+    "summary": "SemMV checks relationships between predicates and rewrites queries to reuse judgments stored in materialized views. A two-sided scan evaluates undecided rows until estimated precision and recall reach the target. The system refreshes a view when expected savings justify its cost.",
+    "caveat": "Its stopping rule uses estimated precision and recall. The reported quality comparison uses the reference labels and evolving workloads selected by the authors.",
+    "tags": [
+      "Semantic filters",
+      "Materialized views",
+      "Quality constraints"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.05260"
+    ],
+    "publicationDate": "2026-12-03",
+    "publicationDateSource": "https://arxiv.org/abs/2612.05260",
+    "provenance": [
+      {
+        "citation": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data. Wanting Li, Hengze Lu, Zixin Wei, Shanghao Liu, Yongjun He, Wenqi Jiang. arXiv:2612.05260, 2026.",
+        "source": "https://arxiv.org/abs/2612.05260",
+        "eventDate": "2026-12-03",
+        "discoveredDate": "2026-12-08"
+      },
+      {
+        "line": 2070,
+        "citation": "[SemMV: Materialized Views for Semantic Query Processing over Evolving Data](https://arxiv.org/abs/2612.05260). Wanting Li, Hengze Lu, Zixin Wei, Shanghao Liu, Yongjun He, Wenqi Jiang. arXiv:2612.05260, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "shiba",
+    "name": "SHIBA",
+    "title": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+    "url": "https://arxiv.org/abs/2612.09408",
+    "year": 2026,
+    "category": "Benchmark",
+    "sourceType": "Research paper",
+    "relevance": "Related methods and background",
+    "reviewStatus": "Publication record checked",
+    "profile": true,
+    "verifiedDate": "2026-12-08",
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Python inference UDFs in SQL",
+    "summary": "SHIBA places model predictions over images and tabular attributes in SQL filters, grouping conditions, projections, and orderings. Its ten templates compare batching, model caching, and CPU or GPU execution across five database systems.",
+    "caveat": "The workload uses fixed classifiers, an identity-document dataset, and synthetic toll-audit data. It measures inference execution; it does not test the quality of natural-language predicates.",
+    "tags": [
+      "Benchmarking",
+      "Model inference",
+      "GPU execution"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.09408"
+    ],
+    "publicationDate": "2026-12-06",
+    "publicationDateSource": "https://arxiv.org/abs/2612.09408",
+    "provenance": [
+      {
+        "citation": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data. Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.",
+        "source": "https://arxiv.org/abs/2612.09408",
+        "eventDate": "2026-12-06",
+        "discoveredDate": "2026-12-08"
+      },
+      {
+        "line": 2234,
+        "citation": "[SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data](https://arxiv.org/abs/2612.09408). Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ],
+    "benchmarkGroup": "adjacent"
   }
 ]
