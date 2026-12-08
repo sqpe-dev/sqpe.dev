@@ -1,6 +1,6 @@
 {
-  "lastVerifiedAt": "2026-12-07T23:12:39.018Z",
-  "lastVerifiedCommit": "13e66725b0a33134b0833dd1923821a630750a51",
+  "lastVerifiedAt": "2026-12-08T15:24:10.789Z",
+  "lastVerifiedCommit": "efba94a5faf1ed83747ee98f60cf22fdf28d3f38",
   "site": {
     "status": "completed",
     "operation": "site",
@@ -188,11 +188,10 @@
     "survey": {
       "status": "unchanged",
       "summary": "The newsletter review preserves the survey. Its December 5 update already distinguishes the DecideSQL study and system report.",
-      "sources": ["https://arxiv.org/abs/2612.00949", "https://arxiv.org/abs/2612.00962"]
+      "sources": [
+        "https://arxiv.org/abs/2612.00949",
+        "https://arxiv.org/abs/2612.00962"
+      ]
     }
-  },
-  "pendingPublication": {
-    "operation": "site",
-    "date": "2026-12-08"
   }
 }
