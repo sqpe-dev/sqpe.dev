@@ -134,42 +134,55 @@
   "newsletter": {
     "status": "completed",
     "operation": "newsletter",
-    "date": "2026-12-06",
-    "summary": "Prepared the December 6 issue with three distinct current developments and three earlier product announcements carried forward as context. The two DecideSQL papers count once. All research items match catalog papers with included contributor coverage; no papers are pending contributor review.",
+    "date": "2026-12-13",
+    "summary": "Prepared one December 13 issue with four distinct developments from December 7–13. SWAN-AISQL directly addresses semantic query execution. CSVStorm evaluates table reconstruction, and the two Snowflake releases concern sensitive-data classification and document extraction. Confirmed all eleven CSVStorm authors against the versioned author block. All newsletter research papers have included contributor coverage.",
     "sources": [
       {
-        "url": "https://arxiv.org/abs/2612.00949",
-        "finding": "The December 1 experimental preprint compares decision models, language models and cascades on SemBench and DecideBench under two choices of calibration and evaluation reference."
+        "url": "https://arxiv.org/abs/2612.10198",
+        "finding": "SWAN-AISQL evaluates a semantic operator once per distinct input and shares its result across rows. It uses factorized joins to prune candidate matches before materialization. The first submission is December 7."
       },
       {
-        "url": "https://arxiv.org/abs/2612.00962",
-        "finding": "The companion system report describes DuckDB execution, reusable decisions and probability propagation for supported query plans. Both papers concern the same DecideSQL development."
+        "url": "https://arxiv.org/abs/2612.13274",
+        "finding": "The December 8 preprint compares exact table reconstruction on CSVStorm. The authors report 84.1% exact reconstruction for the best hybrid parser and 55.1% for CleverCSV."
       },
       {
-        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
-        "finding": "The December 1 allowlisted preview accepts Google Drive ObjectRef values in BigQuery generative AI functions using the querying user’s credentials."
+        "url": "https://arxiv.org/pdf/2612.13274v1",
+        "finding": "The first page lists all eleven authors. Jan Kossmann is affiliated with Snowflake, Dominik Horn and Pascal Pfeil with Amazon Web Services, and the other eight authors with the University of Technology Nuremberg."
       },
       {
-        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga",
-        "finding": "The December 3 release makes DEFINE AI FUNCTION available in DCM projects and CREATE OR ALTER AI FUNCTION available for applying function definitions."
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga",
+        "finding": "The December 7 release makes AI mode for sensitive-data classification generally available with model support in AWS and Azure regions."
       },
       {
-        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026",
-        "finding": "The November 19 preview introduced managed AI indexes over table columns for AI.SEARCH."
+        "url": "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode",
+        "finding": "Snowflake selects the model for AI mode and may change it over time. The mode augments the semantic categories recognized by standard classification."
+      },
+      {
+        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga",
+        "finding": "The December 10 announcement makes the November AI_EXTRACT improvements generally available. The updated version applies automatically with cross-region inference enabled; other accounts use the previous version."
       },
       {
         "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
-        "finding": "Snowflake reports improved extraction of fields, lists and tables in the November 20 preview; the update applies automatically with cross-region inference enabled."
+        "finding": "The November 20 preview already described improvements in fields, lists, tables and complex layouts. December brings the general-availability milestone."
       },
       {
-        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
-        "finding": "The November 23 opt-in ai_mask 2.0 beta accepts system-defined classifiers and uses a Databricks detection model. Version 1.0 remains the default."
+        "url": "https://arxiv.org/list/cs.DB/recent",
+        "finding": "The database listings include SWAN-AISQL and Agentic Parsing. The issue uses their individual publication records for the event dates."
+      },
+      {
+        "url": "https://arxiv.org/search/?query=%22semantic+operators%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+        "finding": "The semantic-operators search surfaces SWAN-AISQL alongside GSQ and UniBays. The latter two first-submission dates precede this issue’s window."
+      },
+      {
+        "url": "https://docs.cloud.google.com/bigquery/docs/release-notes",
+        "finding": "The December 9 notes cover continuous stream-to-table joins and the December 10 notes cover GEOGRAPHY columns in Iceberg V3 tables. Neither announcement describes a model-evaluated predicate."
       }
     ],
     "blockers": [],
     "coverage": {
       "newsletterResearchItemIds": [
         "cadenza-publication",
+        "csvstorm-preprint",
         "decidesql-preprint-v1",
         "fdj-preprint",
         "imlane-library",
@@ -180,6 +193,7 @@
         "semreuse-v1",
         "semviews-v1",
         "seqoflow-v1",
+        "swan-aisql-preprint",
         "tada-atoms-v1",
         "variance-v1"
       ],
@@ -187,11 +201,12 @@
     },
     "survey": {
       "status": "unchanged",
-      "summary": "The newsletter review preserves the survey. Its December 5 update already distinguishes the DecideSQL study and system report.",
-      "sources": [
-        "https://arxiv.org/abs/2612.00949",
-        "https://arxiv.org/abs/2612.00962"
-      ]
+      "summary": "The newsletter review preserves the December 8 survey. The CSVStorm paper adds adjacent evidence about reconstructing tables before query execution.",
+      "sources": ["https://arxiv.org/abs/2612.13274", "https://arxiv.org/abs/2612.10198"]
     }
+  },
+  "pendingPublication": {
+    "operation": "newsletter",
+    "date": "2026-12-13"
   }
 }

@@ -4691,5 +4691,40 @@
       }
     ],
     "benchmarkGroup": "adjacent"
+  },
+  {
+    "id": "csvstorm",
+    "name": "CSVStorm",
+    "title": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+    "year": 2026,
+    "category": "Benchmark",
+    "interface": "CSV table reconstruction",
+    "benchmarkGroup": "adjacent",
+    "summary": "CSVStorm evaluates whether a parser recovers the entire table implied by a CSV file. The study compares conventional parsers, direct model reconstruction, generated parsers, and a hybrid that combines deterministic parsing with targeted model inspection.",
+    "tags": [
+      "Benchmarking",
+      "Table reconstruction"
+    ],
+    "url": "https://arxiv.org/abs/2612.13274",
+    "caveat": "The reported results measure exact agreement with human-verified tables on the CSVStorm files. Downstream query accuracy is a separate evaluation.",
+    "verifiedDate": "2026-12-13",
+    "evidence": "Publication record and abstract checked.",
+    "profile": true,
+    "sourceType": "Research paper",
+    "relevance": "Related methods and background",
+    "reviewStatus": "Publication record checked",
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.13274"
+    ],
+    "publicationDate": "2026-12-08",
+    "publicationDateSource": "https://arxiv.org/abs/2612.13274",
+    "provenance": [
+      {
+        "citation": "Agentic Parsing: Reading CSV Files the Way Humans Do. Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf. arXiv:2612.13274, 2026.",
+        "source": "https://arxiv.org/abs/2612.13274",
+        "eventDate": "2026-12-08",
+        "discoveredDate": "2026-12-13"
+      }
+    ]
   }
 ]

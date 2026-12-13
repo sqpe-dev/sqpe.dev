@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-12-08",
-  "catalogCommit": "8cf78d1f7434967820bf698c50ca305f26870b32",
+  "checkedDate": "2026-12-13",
+  "catalogCommit": "6cf415651a304a0cdfa8bf54e63682d283d0def0",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -967,6 +967,13 @@
       "status": "included",
       "workId": "shiba",
       "source": "https://arxiv.org/abs/2612.09408"
+    },
+    {
+      "catalogId": "csvstorm",
+      "catalogTitle": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+      "status": "included",
+      "workId": "csvstorm",
+      "source": "https://arxiv.org/abs/2612.13274"
     }
   ],
   "people": [
@@ -1626,7 +1633,15 @@
     { "id": "jaykumar-tandel", "name": "Jaykumar Tandel" },
     { "id": "lulu-xie", "name": "Lulu Xie" },
     { "id": "jia-zou", "name": "Jia Zou" },
-    { "id": "arun-iyengar", "name": "Arun Iyengar" }
+    { "id": "arun-iyengar", "name": "Arun Iyengar" },
+    { "id": "luisa-neubauer", "name": "Luisa Neubauer" },
+    { "id": "robin-sternberg", "name": "Robin Sternberg" },
+    { "id": "jan-kossmann", "name": "Jan Kossmann" },
+    { "id": "dominik-horn", "name": "Dominik Horn" },
+    { "id": "pascal-pfeil", "name": "Pascal Pfeil" },
+    { "id": "varun-pandey", "name": "Varun Pandey" },
+    { "id": "johannes-thurauf", "name": "Johannes Thürauf" },
+    { "id": "alexander-van-renen", "name": "Alexander van Renen" }
   ],
   "works": [
     {
@@ -7004,6 +7019,77 @@
       "affiliationSource": "https://arxiv.org/pdf/2612.09408v1",
       "affiliationReview": {
         "checkedDate": "2026-12-08",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "csvstorm",
+      "catalogIds": ["csvstorm"],
+      "title": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+      "kind": "paper",
+      "scope": "related",
+      "originalScope": "related",
+      "date": "2026-12-08",
+      "topic": "Table reconstruction",
+      "url": "https://arxiv.org/abs/2612.13274v1",
+      "metadataSource": "https://arxiv.org/abs/2612.13274",
+      "checkedDate": "2026-12-13",
+      "authors": [
+        {
+          "name": "Luisa Neubauer",
+          "personId": "luisa-neubauer",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Robin Sternberg",
+          "personId": "robin-sternberg",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        { "name": "Jan Kossmann", "personId": "jan-kossmann", "affiliations": ["Snowflake"] },
+        {
+          "name": "Mihail Stoian",
+          "personId": "mihail-stoian",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Andreas Zimmerer",
+          "personId": "andreas-zimmerer",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Dominik Horn",
+          "personId": "dominik-horn",
+          "affiliations": ["Amazon Web Services"]
+        },
+        {
+          "name": "Pascal Pfeil",
+          "personId": "pascal-pfeil",
+          "affiliations": ["Amazon Web Services"]
+        },
+        {
+          "name": "Varun Pandey",
+          "personId": "varun-pandey",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Johannes Thürauf",
+          "personId": "johannes-thurauf",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Alexander van Renen",
+          "personId": "alexander-van-renen",
+          "affiliations": ["University of Technology Nuremberg"]
+        },
+        {
+          "name": "Andreas Kipf",
+          "personId": "andreas-kipf",
+          "affiliations": ["University of Technology Nuremberg"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.13274v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-13",
         "basis": "Versioned PDF first-page author block"
       }
     }

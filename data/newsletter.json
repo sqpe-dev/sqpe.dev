@@ -591,6 +591,42 @@
           "url": "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode"
         }
       ]
+    },
+    {
+      "id": "csvstorm-preprint",
+      "title": "Testing whether a parser recovers the whole table",
+      "date": "2026-12-08",
+      "kind": "Research",
+      "scope": "adjacent",
+      "summary": "CSVStorm includes 68 CSV files with structural problems and one clean control. The authors score a reconstruction by exact agreement with a human-verified table. Their best hybrid parser, which combines deterministic parsing with targeted model inspection, recovered 84.1% of the benchmark files exactly. The strongest conventional baseline recovered 55.1%.",
+      "implication": "A parser can return rows while assigning values to the wrong headers. Whole-table scoring makes those errors visible before the data reaches a query engine.",
+      "recordIds": ["csvstorm"],
+      "sources": [
+        {
+          "label": "Agentic Parsing preprint",
+          "url": "https://arxiv.org/abs/2612.13274"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-ai-extract-december-ga",
+      "title": "Updated document extraction reaches general availability",
+      "date": "2026-12-10",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made the November AI_EXTRACT improvements generally available. With cross-region inference enabled, the function can process documents up to 1,000 pages and return a combined result for multiple fields. Accounts without cross-region inference continue to use the previous version.",
+      "implication": "The same SQL call can use different extraction behavior across accounts. The cross-region inference setting matters when comparing results.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "December general-availability announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga"
+        },
+        {
+          "label": "November preview announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy"
+        }
+      ]
     }
   ],
   "issues": [
@@ -685,6 +721,22 @@
         "snowflake-ai-extract-accuracy-preview",
         "databricks-ai-mask-v2-beta"
       ]
+    },
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "windowStart": "2026-12-07",
+      "windowEnd": "2026-12-13",
+      "title": "When a model call can serve more than one row",
+      "summary": "SWAN-AISQL shares model answers across rows. CSVStorm tests whole-table reconstruction, and two Snowflake releases change how accounts classify and extract data.",
+      "introduction": "A join can produce many pairs with identical inputs to a model. SWAN-AISQL uses that repetition to reduce inference work before it materializes the joined rows. A second paper asks what happens one step earlier, when a parser must infer which rows and headers belong to a table. The product notes cover two Snowflake settings that affect the model or extraction behavior behind a saved configuration.",
+      "itemIds": [
+        "swan-aisql-preprint",
+        "csvstorm-preprint",
+        "snowflake-sensitive-classification-ai-mode-ga",
+        "snowflake-ai-extract-december-ga"
+      ],
+      "contextIds": []
     }
   ]
 }
