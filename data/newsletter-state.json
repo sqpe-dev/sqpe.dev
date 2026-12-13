@@ -1,10 +1,5 @@
 {
   "lastChecked": "2026-12-13",
-  "lastDeployedIssue": "2026-12-06",
-  "pendingItemIds": [
-    "swan-aisql-preprint",
-    "snowflake-sensitive-classification-ai-mode-ga",
-    "csvstorm-preprint",
-    "snowflake-ai-extract-december-ga"
-  ]
+  "lastDeployedIssue": "2026-12-13",
+  "pendingItemIds": []
 }
