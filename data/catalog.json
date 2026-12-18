@@ -1153,19 +1153,22 @@
   },
   {
     "id": "arxiv-2602-01701",
-    "name": "Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems",
-    "title": "Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems",
+    "name": "Meta Engine",
+    "title": "Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data",
     "url": "https://arxiv.org/abs/2602.01701",
     "year": 2026,
     "category": "Core SQPE papers",
     "sourceType": "Research paper",
     "relevance": "Core SQPE research",
-    "reviewStatus": "Metadata pending verification",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-18",
+    "evidence": "Both arXiv version titles and the current abstract checked.",
     "tags": [],
-    "aliases": [],
+    "aliases": [
+      "https://arxiv.org/abs/2602.01701v1",
+      "https://arxiv.org/abs/2602.01701v2"
+    ],
     "provenance": [
       {
         "document": "state-of-the-art.md",
@@ -1175,7 +1178,9 @@
       }
     ],
     "publicationDate": "2026-02-02",
-    "publicationDateSource": "https://arxiv.org/abs/2602.01701"
+    "publicationDateSource": "https://arxiv.org/abs/2602.01701",
+    "summary": "Meta Engine routes operators to specialized systems for different data modalities. Adapters translate each routed subquery into the backend interface, and an aggregator combines the results.",
+    "metadataNote": "The original survey citation uses the version 1 title. The catalog title follows version 2 of the same arXiv record."
   },
   {
     "id": "arxiv-2606-29151",
@@ -1385,10 +1390,10 @@
     "category": "Operator-specific optimizer and query-centric workflow papers",
     "sourceType": "Research paper",
     "relevance": "Related methods and background",
-    "reviewStatus": "Metadata pending verification",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-18",
+    "evidence": "Publication record and abstract checked.",
     "tags": [],
     "aliases": [],
     "provenance": [
@@ -1400,7 +1405,8 @@
       }
     ],
     "publicationDate": "2026-06-30",
-    "publicationDateSource": "https://arxiv.org/abs/2607.00254"
+    "publicationDateSource": "https://arxiv.org/abs/2607.00254",
+    "summary": "The study compares progressive aggregate sampling with filtering by a small decision-tree proxy trained on oracle labels. A shared label cache lets the two approaches reuse observations when estimating or selecting outputs in AI workflows."
   },
   {
     "id": "arxiv-2403-14902",
@@ -4724,6 +4730,183 @@
         "source": "https://arxiv.org/abs/2612.13274",
         "eventDate": "2026-12-08",
         "discoveredDate": "2026-12-13"
+      },
+      {
+        "line": 2254,
+        "citation": "[Agentic Parsing: Reading CSV Files the Way Humans Do](https://arxiv.org/abs/2612.13274). Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf. arXiv:2612.13274, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "raptor",
+    "name": "RAPTOR",
+    "title": "Agent-Driven Optimization for Semantic Query Plans",
+    "url": "https://arxiv.org/abs/2612.26961",
+    "year": 2026,
+    "category": "Optimization",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-18",
+    "profile": true,
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Semantic query plan optimization",
+    "summary": "RAPTOR uses an agent to inspect a dataset, propose changes to a semantic query plan, and measure candidate plans on a subset of the data. The agent uses operator measurements and earlier trials to choose its next rewrites.",
+    "caveat": "Plan quality, execution cost, and the cost of the search itself are measured separately. The reported comparison with MOAR applies to the evaluated queries and configurations.",
+    "tags": [
+      "Query optimization",
+      "Semantic operators"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.26961"
+    ],
+    "publicationDate": "2026-12-16",
+    "publicationDateSource": "https://arxiv.org/abs/2612.26961",
+    "provenance": [
+      {
+        "citation": "Agent-Driven Optimization for Semantic Query Plans. Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden. arXiv:2612.26961, 2026.",
+        "source": "https://arxiv.org/abs/2612.26961",
+        "eventDate": "2026-12-16",
+        "discoveredDate": "2026-12-18"
+      },
+      {
+        "line": 2118,
+        "citation": "[Agent-Driven Optimization for Semantic Query Plans](https://arxiv.org/abs/2612.26961). Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden. arXiv:2612.26961, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Author repository",
+        "url": "https://github.com/mitdbg/RAPTOR"
+      }
+    ]
+  },
+  {
+    "id": "vectraflow-d",
+    "name": "VectraFlow-D",
+    "title": "Decision Models for Continuous Semantic Queries in VectraFlow-D",
+    "url": "https://arxiv.org/abs/2612.25349",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-18",
+    "profile": true,
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Continuous semantic queries",
+    "summary": "VectraFlow-D maintains state for standing queries over arriving records. Its operators can classify a record, decide whether it continues a window, or score its relevance. A Python library and the Studio interface support live and archived inputs.",
+    "caveat": "The release report describes operator behavior and the software interface. It supplies no comparative latency or throughput measurements.",
+    "tags": [
+      "Stream processing",
+      "Semantic operators"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.25349"
+    ],
+    "publicationDate": "2026-12-15",
+    "publicationDateSource": "https://arxiv.org/abs/2612.25349",
+    "provenance": [
+      {
+        "citation": "Decision Models for Continuous Semantic Queries in VectraFlow-D. Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan. arXiv:2612.25349, 2026.",
+        "source": "https://arxiv.org/abs/2612.25349",
+        "eventDate": "2026-12-15",
+        "discoveredDate": "2026-12-18"
+      },
+      {
+        "line": 2081,
+        "citation": "[Decision Models for Continuous Semantic Queries in VectraFlow-D](https://arxiv.org/abs/2612.25349). Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan. arXiv:2612.25349, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Project and demonstrations",
+        "url": "https://database.cs.brown.edu/vectraflow-d/"
+      },
+      {
+        "label": "Source and documentation",
+        "url": "https://github.com/brown-db/vectraflow-d"
+      }
+    ]
+  },
+  {
+    "id": "falcon-semantic-filter",
+    "name": "Falcon",
+    "title": "Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering",
+    "url": "https://arxiv.org/abs/2611.36385",
+    "year": 2026,
+    "category": "Optimization",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-18",
+    "profile": true,
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Semantic filter",
+    "summary": "Falcon learns predicate-specific scores from embeddings, model-derived priors, and a sample labeled by an oracle. A lightweight proxy handles confident cases and routes uncertain records to the oracle. Threshold selection uses an F1 target.",
+    "caveat": "The reported quality target is relative to oracle labels. F1 combines precision and recall, so it does not specify each quantity separately.",
+    "tags": [
+      "Semantic filters",
+      "Model cascades"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2611.36385"
+    ],
+    "publicationDate": "2026-11-26",
+    "publicationDateSource": "https://arxiv.org/abs/2611.36385",
+    "provenance": [
+      {
+        "citation": "Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering. Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao. arXiv:2611.36385, 2026.",
+        "source": "https://arxiv.org/abs/2611.36385",
+        "eventDate": "2026-11-26",
+        "discoveredDate": "2026-12-18"
+      },
+      {
+        "line": 2119,
+        "citation": "[Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering](https://arxiv.org/abs/2611.36385). Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao. arXiv:2611.36385, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "actis",
+    "name": "ACTIS",
+    "title": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+    "url": "https://arxiv.org/abs/2611.35595",
+    "year": 2026,
+    "category": "Optimization",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-18",
+    "profile": true,
+    "evidence": "Publication record and abstract checked.",
+    "interface": "Semantic filter cascade tuning",
+    "summary": "ACTIS acquires oracle labels incrementally to tune cascade thresholds for precision and recall. It uses sequential tests that remain valid as labels accumulate and weighs the cost of another label against expected savings on the remaining workload.",
+    "caveat": "The tuning target concerns agreement with the specified oracle. The remaining workload affects how much labeling the stopping rule can justify.",
+    "tags": [
+      "Semantic filters",
+      "Model cascades"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2611.35595"
+    ],
+    "publicationDate": "2026-11-26",
+    "publicationDateSource": "https://arxiv.org/abs/2611.35595",
+    "provenance": [
+      {
+        "citation": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees. Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko. arXiv:2611.35595, 2026.",
+        "source": "https://arxiv.org/abs/2611.35595",
+        "eventDate": "2026-11-26",
+        "discoveredDate": "2026-12-18"
+      },
+      {
+        "line": 2120,
+        "citation": "[ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees](https://arxiv.org/abs/2611.35595). Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko. arXiv:2611.35595, 2026.",
+        "source": "references/state-of-the-art.md"
       }
     ]
   }

@@ -1,5 +1,9 @@
 {
   "lastChecked": "2026-12-13",
   "lastDeployedIssue": "2026-12-13",
-  "pendingItemIds": []
+  "pendingItemIds": [
+    "raptor-preprint",
+    "vectraflow-d-release",
+    "databricks-ai-functions-usage-tracking"
+  ]
 }

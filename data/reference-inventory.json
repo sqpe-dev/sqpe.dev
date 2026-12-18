@@ -1,5 +1,10 @@
 [
   {
+    "line": 2081,
+    "citation": "[Decision Models for Continuous Semantic Queries in VectraFlow-D](https://arxiv.org/abs/2612.25349). Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan. arXiv:2612.25349, 2026.",
+    "recordId": "vectraflow-d"
+  },
+  {
     "line": 2067,
     "citation": "[SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.",
     "recordId": "swan-aisql"
@@ -138,6 +143,21 @@
     "line": 2025,
     "recordId": "arxiv-2602-01701",
     "citation": "[Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems](https://arxiv.org/abs/2602.01701). Ruyu Li et al. 2026."
+  },
+  {
+    "line": 2118,
+    "citation": "[Agent-Driven Optimization for Semantic Query Plans](https://arxiv.org/abs/2612.26961). Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden. arXiv:2612.26961, 2026.",
+    "recordId": "raptor"
+  },
+  {
+    "line": 2119,
+    "citation": "[Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering](https://arxiv.org/abs/2611.36385). Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao. arXiv:2611.36385, 2026.",
+    "recordId": "falcon-semantic-filter"
+  },
+  {
+    "line": 2120,
+    "citation": "[ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees](https://arxiv.org/abs/2611.35595). Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko. arXiv:2611.35595, 2026.",
+    "recordId": "actis"
   },
   {
     "line": 2075,
@@ -683,6 +703,11 @@
     "line": 2146,
     "recordId": "arxiv-2312-13264",
     "citation": "[dIR: Discrete Information Retrieval](https://arxiv.org/abs/2312.13264). Pablo M. Rodriguez Bertorello, Jean Rodmond Junior Laguerre. 2023."
+  },
+  {
+    "line": 2254,
+    "citation": "[Agentic Parsing: Reading CSV Files the Way Humans Do](https://arxiv.org/abs/2612.13274). Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf. arXiv:2612.13274, 2026.",
+    "recordId": "csvstorm"
   },
   {
     "line": 2234,

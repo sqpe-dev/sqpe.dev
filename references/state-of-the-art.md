@@ -1,6 +1,6 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: December 8, 2026. See the [Changelog](#changelog)._
+_Last updated: December 18, 2026. See the [Changelog](#changelog)._
 
 ## Scope
 
@@ -523,6 +523,10 @@ EVAPORATE is not an SQPE in the same direct sense as LOTUS or UQE, but it addres
 
 This is relevant to the boundary between semantic and relational execution: the choice of intermediate representation determines which later steps need another model call and which can operate on explicit data.
 
+#### VectraFlow-D: continuous queries over arriving records
+
+[VectraFlow-D](https://arxiv.org/abs/2612.25349) keeps state for a standing semantic query. An arriving record may trigger a relevance decision, update a shortlist, or extend a semantic window. The library and [Studio workbench](https://database.cs.brown.edu/vectraflow-d/) expose the same kind of stateful computation over live and archived data. The release report describes how these decisions enter the execution pipeline. It leaves open how latency and throughput change with arrival rate and accumulated state.
+
 ### 4. Hybrid structured/unstructured query languages
 
 #### SUQL
@@ -848,6 +852,8 @@ flowchart LR
 
 [SHIBA](https://arxiv.org/abs/2612.09408) isolates the physical cost of in-database inference. Its queries apply fixed classifiers to image and relational inputs through Python UDFs. The five-system comparison examines batching, caching, parallel execution, and GPU placement. These workloads help explain why the same prediction inside a filter or ordering can have different execution costs across engines. They provide no measure of agreement on a natural-language predicate.
 
+[CSVStorm](https://arxiv.org/abs/2612.13274) measures a source of error upstream of query execution. A parser must recover the table implied by a CSV file even when a header spans rows or a footnote resembles a record. Exact agreement with a human-verified table detects a header assigned to the wrong values even if every cell was read. A semantic query benchmark that starts with clean relations excludes this reconstruction step from its quality measurement.
+
 #### SemCEB and Cascadeability: evaluating optimizer inputs and proxy cascades
 
 [SemCEB: A Cardinality Estimation Benchmark for Semantic Operators](https://arxiv.org/abs/2606.23081) isolates cardinality estimation for semantic filters and joins. Its 102 curated queries over text and images compare sampling methods and an adaptation of semantic histograms on accuracy, cost, latency, and memory. This fills a different evaluation role from an end-to-end engine benchmark: it tests an input to plan selection rather than only the final plan's performance.
@@ -916,6 +922,8 @@ Key ideas:
 Why it matters:
 
 Meta Engine suggests a future in which the SQPE is not one monolithic engine but a coordinator over specialized semantic engines, vector databases, SQL systems, and multimodal processors.
+
+The original Meta Engine citation uses the [first preprint title](https://arxiv.org/abs/2602.01701v1). The [second version](https://arxiv.org/abs/2602.01701v2), *Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data*, describes the same system under the same arXiv identifier.
 
 #### DASE: evidence linking and semantic prefiltering for multi-step reasoning
 
@@ -1036,6 +1044,8 @@ Three November preprints refine different parts of the proxy-cascade access path
 - [PROBE](https://arxiv.org/abs/2611.01454) targets highly selective multimodal predicates. It combines selectivity-adaptive sampling, a learned proxy, graph-based score refinement, and separate calibration before routing candidates to the LLM. The evaluation studies the quality/cost trade-off when qualifying rows are rare; its measured F1 should not be treated as a universal accuracy guarantee.
 
 [ARoute: Task-Aligned Batch and Streaming Model Routing](https://arxiv.org/abs/2611.13209) is a related technique for selecting a model before inference using learned task-specific accuracy and cost signals. Its batch and streaming variants allocate a cost budget across requests, and its evaluation includes SWAN value-filling tasks alongside general reasoning and coding tasks. ARoute is useful context for model selection within an execution plan, rather than a complete semantic query engine.
+
+[Falcon](https://arxiv.org/abs/2611.36385) and [ACTIS](https://arxiv.org/abs/2611.35595) both use oracle labels to tune semantic filters, but specify different quality targets. Falcon learns a predicate-specific proxy from embeddings, model-derived priors, and an informative sample, then selects thresholds against an F1 target. ACTIS acquires labels sequentially while testing separate precision and recall targets. It also considers the remaining workload when deciding whether another tuning label will pay for itself. Separate targets let a query specify how much precision it can trade for recall. A single F1 threshold admits several combinations.
 
 ### Certified semantic views and cross-query oracle-label reuse
 
@@ -1211,6 +1221,8 @@ Key ideas:
 Why it matters:
 
 This paper suggests that SQPE ideas can optimize not only analytics over enterprise data, but also the internal data workflows of AI systems: reward scoring, filtering, candidate selection, and agentic decision pipelines.
+
+[RAPTOR](https://arxiv.org/abs/2612.26961) makes plan search itself an inference workload. An agent inspects the data, proposes changes at the operator or plan level, measures the resulting plans on a subset, and uses earlier trials to choose its next rewrite. Two costs enter the comparison with MOAR. They are the cost of finding a plan and the cost of executing the selected plan at a given answer quality. For a recurring query, how often the plan can be reused affects whether the search expense is justified.
 
 ### Related systems and cited work
 
@@ -1774,6 +1786,8 @@ The SQL interfaces expose different stages of a semantic workload. BigQuery's [A
 
 The December releases distinguish input access from function deployment. BigQuery’s [Drive ObjectRef preview](https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026) lets a generative AI function consume a Drive object under the querying user’s credentials. Snowflake’s [declarative AI-function definitions](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga) let a project manage the definition of a user-defined AI function across deployments.
 
+Snowflake’s [December AI_EXTRACT release](https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga) moved the November document improvements to general availability. Cross-region inference determines which extraction behavior a given account receives. Databricks’ [AI Functions usage records](https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking) expose request latency and failures, with additional succeeded and failed page counts for document parsing. These counts measure processing coverage. Assessing the accuracy of extracted fields requires reference values.
+
 Snowflake's product surface also now includes explicit AI-function evaluation and optimization primitives. `AI_FUNCTION_EVALUATION` measures output quality of an AI function or Cortex call against a labeled dataset and reports quality, cost, and token usage. `AI_FUNCTION_OPTIMIZATION` searches across prompt and model configurations, evaluates candidates against a consistent dataset and metric, and records quality/cost frontier candidates. These features are product signals that SQPE evaluation, prompt/model selection, and cost-quality tradeoff management are moving into the database platform itself.
 
 ---
@@ -2064,6 +2078,8 @@ For a concise but deep entry into the area:
 
 ### Core SQPE papers
 
+- [Decision Models for Continuous Semantic Queries in VectraFlow-D](https://arxiv.org/abs/2612.25349). Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan. arXiv:2612.25349, 2026.
+
 - [SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.
 - [Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays](https://arxiv.org/abs/2612.02918). Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu. arXiv:2612.02918, 2026.
 - [Extending GPU Databases with Semantic Queries over Multimodal Data](https://arxiv.org/abs/2612.05153). Rathijit Sen, Matteo Interlandi. arXiv:2612.05153, 2026.
@@ -2098,6 +2114,10 @@ For a concise but deep entry into the area:
 
 
 ### Operator-specific optimizer and query-centric workflow papers
+
+- [Agent-Driven Optimization for Semantic Query Plans](https://arxiv.org/abs/2612.26961). Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden. arXiv:2612.26961, 2026.
+- [Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering](https://arxiv.org/abs/2611.36385). Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao. arXiv:2611.36385, 2026.
+- [ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees](https://arxiv.org/abs/2611.35595). Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko. arXiv:2611.35595, 2026.
 
 - [CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection](https://arxiv.org/abs/2611.08367). Yanji He, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang. arXiv:2611.08367, 2026.
 - [Towards Online Adaptive LLM-based Semantic Filtering](https://arxiv.org/abs/2611.24518). Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao. arXiv:2611.24518, 2026.
@@ -2231,6 +2251,8 @@ These sources are especially relevant because LROBench reframes them as instance
 
 ### Adjacent data management and extraction systems
 
+- [Agentic Parsing: Reading CSV Files the Way Humans Do](https://arxiv.org/abs/2612.13274). Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf. arXiv:2612.13274, 2026.
+
 - [SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data](https://arxiv.org/abs/2612.09408). Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.
 
 - [Language Models Enable Simple Systems for Generating Structured Views of Heterogeneous Data Lakes](https://arxiv.org/abs/2304.09433). Simran Arora et al. 2023.
@@ -2299,6 +2321,7 @@ This section consolidates the previous update notes into one end-of-document his
 | December 4, 2026 | Reference choice in semantic query evaluation | Added DecideSQL and DecideBench from the preprint record and abstract. The comparison distinguishes calibration against recorded labels from calibration against judgments of the source text. |
 | December 5, 2026 | DecideSQL system report | Added the December 1 companion report on probabilistic relations, decision reuse, and answer probabilities after checking the publication record and abstract. |
 | December 8, 2026 | Relational pruning, GPU inference, and view maintenance | Added SWAN-AISQL, UniBays, GSQ, SemMV, and the SHIBA benchmark from publication records and abstracts. Checked vendor documentation for input access, function deployment, and model-assisted classification. |
+| December 18, 2026 | Plan search, continuous queries, and cascade tuning | Added RAPTOR, VectraFlow-D, Falcon, ACTIS, and CSVStorm from publication records and abstracts. Reconciled the Meta Engine version titles and checked the document-processing release notes. |
 
 ### Sources added or elevated in the core SQPE expansion
 

@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-12-13",
-  "catalogCommit": "6cf415651a304a0cdfa8bf54e63682d283d0def0",
+  "checkedDate": "2026-12-18",
+  "catalogCommit": "fa73c0aefaa92b7df219f4e8cac838541d9457fa",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -215,9 +215,8 @@
     },
     {
       "catalogId": "arxiv-2602-01701",
-      "catalogTitle": "Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems",
+      "catalogTitle": "Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data",
       "status": "included",
-      "note": "Directory uses the primary source title; catalog wording differs.",
       "workId": "arxiv-2602-01701",
       "source": "https://arxiv.org/abs/2602.01701v2"
     },
@@ -974,6 +973,34 @@
       "status": "included",
       "workId": "csvstorm",
       "source": "https://arxiv.org/abs/2612.13274"
+    },
+    {
+      "catalogId": "raptor",
+      "catalogTitle": "Agent-Driven Optimization for Semantic Query Plans",
+      "status": "included",
+      "workId": "raptor",
+      "source": "https://arxiv.org/abs/2612.26961"
+    },
+    {
+      "catalogId": "vectraflow-d",
+      "catalogTitle": "Decision Models for Continuous Semantic Queries in VectraFlow-D",
+      "status": "included",
+      "workId": "vectraflow-d",
+      "source": "https://arxiv.org/abs/2612.25349"
+    },
+    {
+      "catalogId": "falcon-semantic-filter",
+      "catalogTitle": "Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering",
+      "status": "included",
+      "workId": "falcon-semantic-filter",
+      "source": "https://arxiv.org/abs/2611.36385"
+    },
+    {
+      "catalogId": "actis",
+      "catalogTitle": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+      "status": "included",
+      "workId": "actis",
+      "source": "https://arxiv.org/abs/2611.35595"
     }
   ],
   "people": [
@@ -1641,7 +1668,17 @@
     { "id": "pascal-pfeil", "name": "Pascal Pfeil" },
     { "id": "varun-pandey", "name": "Varun Pandey" },
     { "id": "johannes-thurauf", "name": "Johannes Thürauf" },
-    { "id": "alexander-van-renen", "name": "Alexander van Renen" }
+    { "id": "alexander-van-renen", "name": "Alexander van Renen" },
+    { "id": "joy-ren", "name": "Joy Ren" },
+    { "id": "peter-popescu", "name": "Peter Popescu" },
+    { "id": "zepeng-liu", "name": "Zepeng Liu" },
+    { "id": "hai-lan", "name": "Hai Lan" },
+    { "id": "yiming-shi", "name": "Yiming Shi" },
+    { "id": "sheng-wang", "name": "Sheng Wang" },
+    { "id": "zhifeng-bao", "name": "Zhifeng Bao" },
+    { "id": "neil-marchant", "name": "Neil Marchant" },
+    { "id": "benjamin-rubinstein", "name": "Benjamin Rubinstein" },
+    { "id": "olga-ohrimenko", "name": "Olga Ohrimenko" }
   ],
   "works": [
     {
@@ -7090,6 +7127,144 @@
       "affiliationSource": "https://arxiv.org/pdf/2612.13274v1",
       "affiliationReview": {
         "checkedDate": "2026-12-13",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "raptor",
+      "catalogIds": ["raptor"],
+      "title": "Agent-Driven Optimization for Semantic Query Plans",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-16",
+      "topic": "Query optimization",
+      "url": "https://arxiv.org/abs/2612.26961v1",
+      "metadataSource": "https://arxiv.org/abs/2612.26961",
+      "checkedDate": "2026-12-18",
+      "authors": [
+        { "name": "Joy Ren", "personId": "joy-ren", "affiliations": ["MIT"] },
+        { "name": "Matthew Russo", "personId": "matthew-russo", "affiliations": ["MIT"] },
+        { "name": "Michael Cafarella", "personId": "michael-cafarella", "affiliations": ["MIT"] },
+        { "name": "Tim Kraska", "personId": "tim-kraska", "affiliations": ["MIT"] },
+        { "name": "Samuel Madden", "personId": "samuel-madden", "affiliations": ["MIT"] }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.26961v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-18",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "vectraflow-d",
+      "catalogIds": ["vectraflow-d"],
+      "title": "Decision Models for Continuous Semantic Queries in VectraFlow-D",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-15",
+      "topic": "Stream processing",
+      "url": "https://arxiv.org/abs/2612.25349v1",
+      "metadataSource": "https://arxiv.org/abs/2612.25349",
+      "checkedDate": "2026-12-18",
+      "authors": [
+        {
+          "name": "Peter Popescu",
+          "personId": "peter-popescu",
+          "affiliations": ["Brown University"]
+        },
+        { "name": "Shu Chen", "personId": "shu-chen", "affiliations": ["Brown University"] },
+        {
+          "name": "Ugur Cetintemel",
+          "personId": "ugur-cetintemel",
+          "affiliations": ["Brown University"]
+        },
+        {
+          "name": "Deepti Raghavan",
+          "personId": "deepti-raghavan",
+          "affiliations": ["Brown University"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.25349v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-18",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "falcon-semantic-filter",
+      "catalogIds": ["falcon-semantic-filter"],
+      "title": "Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11-26",
+      "topic": "Semantic filters",
+      "url": "https://arxiv.org/abs/2611.36385v1",
+      "metadataSource": "https://arxiv.org/abs/2611.36385",
+      "checkedDate": "2026-12-18",
+      "authors": [
+        {
+          "name": "Zepeng Liu",
+          "personId": "zepeng-liu",
+          "affiliations": ["University of Queensland"]
+        },
+        { "name": "Hai Lan", "personId": "hai-lan", "affiliations": ["University of Queensland"] },
+        {
+          "name": "Yiming Shi",
+          "personId": "yiming-shi",
+          "affiliations": ["University of Queensland"]
+        },
+        { "name": "Sheng Wang", "personId": "sheng-wang", "affiliations": ["Wuhan University"] },
+        {
+          "name": "Zhifeng Bao",
+          "personId": "zhifeng-bao",
+          "affiliations": ["University of Queensland"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2611.36385v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-18",
+        "basis": "Versioned PDF first-page author block"
+      }
+    },
+    {
+      "id": "actis",
+      "catalogIds": ["actis"],
+      "title": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-11-26",
+      "topic": "Semantic filters",
+      "url": "https://arxiv.org/abs/2611.35595v1",
+      "metadataSource": "https://arxiv.org/abs/2611.35595",
+      "checkedDate": "2026-12-18",
+      "authors": [
+        {
+          "name": "Neil Marchant",
+          "personId": "neil-marchant",
+          "affiliations": ["University of Melbourne"]
+        },
+        {
+          "name": "Renata Borovica-Gajic",
+          "personId": "renata-borovica-gajic",
+          "affiliations": ["University of Melbourne"]
+        },
+        {
+          "name": "Benjamin Rubinstein",
+          "personId": "benjamin-rubinstein",
+          "affiliations": ["University of Melbourne"]
+        },
+        {
+          "name": "Olga Ohrimenko",
+          "personId": "olga-ohrimenko",
+          "affiliations": ["University of Melbourne"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2611.35595v1",
+      "affiliationReview": {
+        "checkedDate": "2026-12-18",
         "basis": "Versioned PDF first-page author block"
       }
     }

@@ -627,6 +627,66 @@
           "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy"
         }
       ]
+    },
+    {
+      "id": "raptor-preprint",
+      "date": "2026-12-16",
+      "title": "An agent searches for semantic query plans",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "RAPTOR inspects the data and measures candidate plans on an optimization subset. Its agent uses these observations to propose further operator and plan rewrites.",
+      "implication": "Choosing a physical plan has an inference cost of its own. The paper compares both search overhead and the execution cost of the resulting plans.",
+      "recordIds": ["raptor"],
+      "sources": [
+        {
+          "label": "RAPTOR preprint",
+          "url": "https://arxiv.org/abs/2612.26961"
+        },
+        {
+          "label": "Author repository",
+          "url": "https://github.com/mitdbg/RAPTOR"
+        }
+      ]
+    },
+    {
+      "id": "vectraflow-d-release",
+      "date": "2026-12-15",
+      "title": "Standing semantic queries over arriving records",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "VectraFlow-D keeps queries active as records arrive. Operators can decide whether a record matches a question or continues a semantic window. The release includes a Python library and a workbench for inspecting execution.",
+      "implication": "Query state carries decisions between arrivals. The report documents this execution model and leaves comparative performance open.",
+      "recordIds": ["vectraflow-d"],
+      "sources": [
+        {
+          "label": "Release report",
+          "url": "https://arxiv.org/abs/2612.25349"
+        },
+        {
+          "label": "Project and demonstrations",
+          "url": "https://database.cs.brown.edu/vectraflow-d/"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-functions-usage-tracking",
+      "date": "2026-12-15",
+      "title": "Request-level usage records for Databricks AI Functions",
+      "scope": "adjacent",
+      "kind": "Product",
+      "summary": "Databricks records the caller, latency, and failures of AI Functions requests in system.ai_gateway.usage. For ai_parse_document the table also records successful and failed page counts.",
+      "implication": "For document parsing, page counts show how much of an input completed even when a request-level count alone would hide partial failures.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "December release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking"
+        },
+        {
+          "label": "Usage table documentation",
+          "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking"
+        }
+      ]
     }
   ],
   "issues": [
