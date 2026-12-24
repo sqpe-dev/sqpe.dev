@@ -9,3 +9,4 @@ dist/
 # Private research copies and extraction intermediates; never publish.
 .local-research/
 *.pdf
+!/survey/editions/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].pdf

@@ -178,7 +178,9 @@ if (catalog) {
 for (const button of document.querySelectorAll('[data-copy-bibtex]')) {
   button.hidden = false;
   button.addEventListener('click', async () => {
-    const feedback = button.closest('.bibliography-body').querySelector('.bibtex-feedback');
+    const feedback = button
+      .closest('.bibliography-body, .survey-citation')
+      .querySelector('.bibtex-feedback');
     const status = feedback.querySelector('[role="status"]');
     const label = feedback.querySelector('label');
     const textarea = feedback.querySelector('textarea');
@@ -291,4 +293,12 @@ if (peopleControls) {
   filterPeople(false);
   window.addEventListener('hashchange', revealPerson);
   revealPerson();
+}
+
+const surveyContents = document.querySelector('.survey-contents details');
+if (surveyContents && matchMedia('(max-width: 880px)').matches) {
+  surveyContents.open = false;
+  surveyContents.addEventListener('click', (event) => {
+    if (event.target.closest('a')) surveyContents.open = false;
+  });
 }

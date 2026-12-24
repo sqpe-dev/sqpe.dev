@@ -14,6 +14,13 @@ import {
   referenceOnlyChange,
   validateSurveyProposal,
 } from './survey.mjs';
+import {
+  articlePath,
+  publicationPath,
+  pdfPath,
+  publishEdition,
+  validateArticleProposal,
+} from './survey-editions.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = resolve(site, '../catalog');
@@ -57,6 +64,8 @@ export function validateProposal({
   people,
   beforeSurvey,
   survey,
+  beforeArticle,
+  article,
   report,
   operation,
   date,
@@ -91,6 +100,15 @@ export function validateProposal({
     checked,
     date,
     operation,
+  });
+  validateArticleProposal({
+    before: beforeArticle,
+    after: article,
+    report: report.article,
+    operation,
+    checked,
+    records,
+    people,
   });
   assert.deepEqual(
     after.policy,
@@ -257,6 +275,7 @@ async function accept(proposalDirectory) {
     'report.json',
     'site/data/people.json',
     'site/' + surveyPath,
+    'site/' + articlePath,
   ];
   for (const file of files) {
     const stats = await lstat(resolve(proposal, file));
@@ -276,6 +295,8 @@ async function accept(proposalDirectory) {
     people,
     beforeSurvey,
     survey,
+    beforeArticle,
+    article,
   ] = await Promise.all([
     json(resolve(site, 'data/newsletter.json')),
     json(resolve(proposal, files[0])),
@@ -287,6 +308,8 @@ async function accept(proposalDirectory) {
     json(resolve(proposal, files[4])),
     readFile(resolve(site, surveyPath), 'utf8'),
     readFile(resolve(proposal, files[5]), 'utf8'),
+    json(resolve(site, articlePath)),
+    json(resolve(proposal, files[6])),
   ]);
   const { records, inventory } = syncSurveyReferences(survey, proposedRecords, proposedInventory);
   validateProposal({
@@ -299,10 +322,16 @@ async function accept(proposalDirectory) {
     people,
     beforeSurvey,
     survey,
+    beforeArticle,
+    article,
     report,
     operation: process.env.MAINTENANCE_OPERATION,
     date: process.env.MAINTENANCE_DATE,
   });
+  if (report.operation === 'site') {
+    await publishEdition({ date: report.date, article, records, people });
+    if (!isDeepStrictEqual(beforeArticle, article)) await save(resolve(site, articlePath), article);
+  }
   if (beforeSurvey !== survey) await writeFile(resolve(site, surveyPath), survey);
   await save(resolve(site, 'data/newsletter.json'), after);
   if (!isDeepStrictEqual(beforePeople, people))
@@ -392,7 +421,16 @@ async function main() {
         'Update verified research records',
       );
       break;
-    case 'push-site':
+    case 'push-site': {
+      const { pendingPublication } = await readState();
+      const editionFiles = [];
+      if (pendingPublication?.operation === 'site') {
+        const { editions } = await json(resolve(site, publicationPath));
+        const { date } = editions.at(-1);
+        assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+        assert.equal(date, pendingPublication.date, 'Site review is missing its survey edition');
+        editionFiles.push(articlePath, publicationPath, pdfPath(date));
+      }
       await output(
         'site_sha',
         commitAndPush(
@@ -406,11 +444,13 @@ async function main() {
             'data/catalog.lock.json',
             'data/people.json',
             surveyPath,
+            ...editionFiles,
           ],
           'Update research coverage and prepare publication',
         ),
       );
       break;
+    }
     case 'check-head':
       checkHead(site);
       break;

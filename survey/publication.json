@@ -1,0 +1,194 @@
+{
+  "editions": [
+    {
+      "date": "2026-12-24",
+      "title": "A Survey of Semantic Query Processing Engines",
+      "editors": [
+        {
+          "given": "Oktie",
+          "family": "Hassanzadeh",
+          "personId": "oktie-hassanzadeh"
+        }
+      ],
+      "contentSha256": "c9f5ffea6c1b2ffeb148b64217563ff2389cd469c2941be254454608444c8476",
+      "pdfSha256": "46ef591e8a4d1f055d2a35e17e7dc55c3c90298ab6d4d9c67971a80264ad10f8"
+    }
+  ],
+  "references": [
+    {
+      "id": "suql",
+      "authors": "Shicheng Liu, Jialiang Xu, Wesley Tjangnaka, Sina J. Semnani, Chen Jie Yu, Monica S. Lam",
+      "title": "SUQL: Conversational Search over Structured and Unstructured Data with Large Language Models",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2311.09818v2"
+    },
+    {
+      "id": "lotus",
+      "authors": "Liana Patel, Siddharth Jha, Melissa Pan, Harshit Gupta, Parth Asawa, Carlos Guestrin, Matei Zaharia",
+      "title": "Semantic Operators: A Declarative Model for Rich, AI-based Data Processing",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2407.11418v3"
+    },
+    {
+      "id": "lrobench",
+      "authors": "Yunxiang Su, Tianjing Zeng, Zhongjun Ding, Yin Lin, Rong Zhu, Zhewei Wei, Bolin Ding, Jingren Zhou",
+      "title": "Large Language Model-Enhanced Relational Operators: Taxonomy, Benchmark, and Analysis",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.02537v2"
+    },
+    {
+      "id": "flockmtl",
+      "authors": "Anas Dorbani, Sunny Yasser, Jimmy Lin, Amine Mhedhbi",
+      "title": "Beyond Quacking: Deep Integration of Language Models and RAG into DuckDB",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2504.01157v1"
+    },
+    {
+      "id": "ipdb",
+      "authors": "Udesh Kumarasinghe, Tyler Liu, Ahmed R. Mahmood, Chunwei Liu, Walid G. Aref",
+      "title": "iPDB -- Optimizing Semantic SQL Queries",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2601.16432v4"
+    },
+    {
+      "id": "sema",
+      "authors": "Kangkang Qi, Dongyang Xie, Wenbo Li, Hao Zhang, Yuanyuan Zhu, Jeffrey Xu Yu, Kangfei Zhao",
+      "title": "Sema: A High-performance System for LLM-based Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.11622v1"
+    },
+    {
+      "id": "uqe",
+      "authors": "Hanjun Dai, Bethany Yixin Wang, Xingchen Wan, Bo Dai, Sherry Yang, Azade Nova, Pengcheng Yin, Phitchaya Mangpo Phothilimthana, Charles Sutton, Dale Schuurmans",
+      "title": "UQE: A Query Engine for Unstructured Databases",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2407.09522v2"
+    },
+    {
+      "id": "palimpzest",
+      "authors": "Chunwei Liu, Matthew Russo, Michael Cafarella, Lei Cao, Peter Baille Chen, Zui Chen, Michael Franklin, Tim Kraska, Samuel Madden, Gerardo Vitagliano",
+      "title": "A Declarative System for Optimizing AI Workloads",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2405.14696v2"
+    },
+    {
+      "id": "docetl",
+      "authors": "Shreya Shankar, Tristan Chambers, Tarak Shah, Aditya G. Parameswaran, Eugene Wu",
+      "title": "DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2410.12189v3"
+    },
+    {
+      "id": "arxiv-2606-29151",
+      "authors": "Jaehyun Ha, Yongjoo Park, Wook-Shin Han",
+      "title": "CADENZA: Compiling Natural-Language Intent into Task-Specific Operator DAGs for Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.29151v3"
+    },
+    {
+      "id": "fast-semantic-filtering",
+      "authors": "Kyoungmin Kim, Martin Catheland, Anastasia Ailamaki",
+      "title": "Fast LLM-Based Semantic Filtering: From a Unified Framework to an Adaptive Two-Phase Method",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.08090v2"
+    },
+    {
+      "id": "arxiv-2512-05399",
+      "authors": "Sepanta Zeighami, Shreya Shankar, Aditya Parameswaran",
+      "title": "Featurized-Decomposition Join: Low-Cost Semantic Joins with Guarantees",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2512.05399v1"
+    },
+    {
+      "id": "semjoin",
+      "authors": "Christopher Gou, Aditya Banerjee, Jiaxuan Wang, Chunwei Liu",
+      "title": "SemJoin: Semantic Join Optimization",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.29532v1"
+    },
+    {
+      "id": "llm-order-by",
+      "authors": "Fuheng Zhao, Jiayue Chen, Yiming Pan, Tahseen Rabbani, Sohaib, Divyakant Agrawal, Amr El Abbadi, Paritosh Aggarwal, Anupam Datta, Dimitris Tsirogiannis",
+      "title": "Access Paths for Efficient Ordering with Large Language Models",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.00303v5"
+    },
+    {
+      "id": "larch",
+      "authors": "Fuheng Zhao, Pawel Liskowski, Zihan Li, Benjamin Han, Puxuan Yu, Varich Boonsanong, Dimitris Tsirogiannis, Anupam Datta",
+      "title": "Larch: Learned Query Optimization for Semantic Predicates",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.07923v1"
+    },
+    {
+      "id": "relational-llm-optimization",
+      "authors": "Shu Liu, Asim Biswal, Amog Kamsetty, Audrey Cheng, Luis Gaspar Schroeder, Liana Patel, Shiyi Cao, Xiangxi Mo, Ion Stoica, Joseph E. Gonzalez, Matei Zaharia",
+      "title": "Optimizing LLM Queries in Relational Data Analytics Workloads",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2403.05821v2"
+    },
+    {
+      "id": "kalypso",
+      "authors": "Hojae Son, Md Ashraful Islam, Huy Gia Cao, Hui Guan, Marco Serafini",
+      "title": "Kalypso: Relational LLM Serving",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.23815v2"
+    },
+    {
+      "id": "sembaker",
+      "authors": "Wenkai Dong, Yifan Wang",
+      "title": "From Interpretation to Compilation: A Compilation-Based Execution Engine for Semantic Operator Systems",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2608.06677v1"
+    },
+    {
+      "id": "semviews",
+      "authors": "Oktie Hassanzadeh, Dharmashankar Subramanian",
+      "title": "Semantic Views: Certified Reuse of LLM Labels Across Semantic Queries",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.12768v1"
+    },
+    {
+      "id": "semreuse",
+      "authors": "Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen",
+      "title": "SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.16035v1"
+    },
+    {
+      "id": "sembench",
+      "authors": "Jiale Lao, Andreas Zimmerer, Olga Ovcharenko, Tianji Cong, Matthew Russo, Gerardo Vitagliano, Michael Cochez, Fatma Özcan, Gautam Gupta, Thibaud Hottelier, H. V. Jagadish, Kris Kissel, Sebastian Schelter, Andreas Kipf, Immanuel Trummer",
+      "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.01716v2"
+    },
+    {
+      "id": "uda-bench",
+      "authors": "Qiyan Deng, Jianhui Li, Chengliang Chai, Jinqi Liu, Junzhi She, Kaisen Jin, Zhaoze Sun, Yuhao Deng, Jia Yuan, Ye Yuan, Guoren Wang, Lei Cao",
+      "title": "Unstructured Data Analysis using LLMs: A Comprehensive Benchmark",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2510.27119v1"
+    },
+    {
+      "id": "spider2-aifunc",
+      "authors": "Tianyang Liu, Canwen Xu, Fangyu Lei, Nikki Lijing Kuang, Jixuan Chen, Tao Yu, Julian McAuley, Zhewei Yao, Yuxiong He",
+      "title": "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.06229v1"
+    },
+    {
+      "id": "stochastic-shift",
+      "authors": "Tarfah Alrashed, Fatma Ozcan, Per Jacobsson, Tal Neiman, Xianshun Chen",
+      "title": "The Stochastic Shift: A New Evaluation Paradigm for Text-to-SQL with AI Operators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.21133v1"
+    },
+    {
+      "id": "run-to-run-variance",
+      "authors": "Oktie Hassanzadeh, Dharmashankar Subramanian",
+      "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.13823v1"
+    }
+  ]
+}

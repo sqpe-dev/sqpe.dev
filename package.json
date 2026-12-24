@@ -16,7 +16,8 @@
     "newsletter:status": "node scripts/newsletter-status.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "newsletter:verify": "node scripts/verify-newsletter-deployment.mjs"
+    "newsletter:verify": "node scripts/verify-newsletter-deployment.mjs",
+    "survey:publish": "node scripts/survey-editions.mjs"
   },
   "devDependencies": {
     "prettier": "3.9.10"

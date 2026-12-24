@@ -212,5 +212,9 @@
         "https://arxiv.org/abs/2612.10198"
       ]
     }
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-24"
   }
 }

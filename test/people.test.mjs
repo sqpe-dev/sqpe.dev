@@ -95,8 +95,13 @@ test('every catalog paper record is accounted for and core counts stay separate'
 test('public build and Git index contain no private research copies', async () => {
   const { readdir } = await import('node:fs/promises');
   const { execFileSync } = await import('node:child_process');
+  const { relative, join } = await import('node:path');
+  const { editions } = JSON.parse(await readFile('survey/publication.json'));
+  const publicPdfs = new Set(editions.map((e) => 'survey/editions/' + e.date + '.pdf'));
   const files = await readdir('dist', { recursive: true, withFileTypes: true });
   for (const file of files) {
+    if (file.isFile() && publicPdfs.has(relative('dist', join(file.parentPath, file.name))))
+      continue;
     assert.ok(!/\.pdf$/i.test(file.name) && file.name !== '.local-research');
     if (file.isFile())
       assert.notEqual(
@@ -105,7 +110,11 @@ test('public build and Git index contain no private research copies', async () =
       );
   }
   const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0');
-  assert.ok(tracked.every((p) => !/\.pdf$/i.test(p) && !p.startsWith('.local-research/')));
+  assert.ok(
+    tracked.every(
+      (p) => publicPdfs.has(p) || (!/\.pdf$/i.test(p) && !p.startsWith('.local-research/')),
+    ),
+  );
 });
 
 test('reviewed scope corrects semantic execution without counting adjacent retrieval as core', () => {

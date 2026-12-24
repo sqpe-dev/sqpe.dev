@@ -12,6 +12,7 @@ const before = JSON.parse(await readFile('data/newsletter.json'));
 const records = JSON.parse(await readFile('data/catalog.json'));
 const inventory = JSON.parse(await readFile('data/reference-inventory.json'));
 const people = JSON.parse(await readFile('data/people.json'));
+const article = JSON.parse(await readFile('survey/article.json'));
 const survey = await readFile('references/state-of-the-art.md', 'utf8');
 const latestIssueDate = newestIssues(before)[0].date;
 const nextIssueDate = new Date(latestIssueDate);
@@ -28,6 +29,8 @@ const fixture = () =>
     oldRecords: records,
     records,
     inventory,
+    beforeArticle: article,
+    article,
     beforeSurvey: survey,
     survey,
     beforePeople: people,
@@ -39,6 +42,7 @@ const fixture = () =>
       operation: 'site',
       date,
       summary: 'No changes required.',
+      article: { status: 'unchanged', summary: 'No revision to the article.', sources: [] },
       survey: { status: 'unchanged', summary: 'No material survey changes required.', sources: [] },
       sources: [source],
       blockers: [],
@@ -169,12 +173,18 @@ test('production verification rejects wrong status or bytes and checks the 404 p
   assert.equal(productionPath('newsletter/2026-12-06/index.html'), '/newsletter/2026-12-06/');
   const directory = await mkdtemp(join(tmpdir(), 'sqpe-verification-'));
   try {
+    await mkdir(join(directory, 'survey/editions'), { recursive: true });
     await mkdir(join(directory, 'newsletter'));
     await mkdir(join(directory, 'people'));
     for (const file of [
       'index.html',
       '404.html',
       'newsletter/feed.xml',
+      'survey/index.html',
+      'survey.css',
+      'survey/survey.bib',
+      'survey/editions/2026-12-24.pdf',
+      'survey/editions/2026-12-24.bib',
       'people/index.html',
       'people/data.json',
       'sitemap.xml',
@@ -192,6 +202,13 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       return new Response(path, { status: path === '404.html' ? 404 : 200 });
     };
     await verifyDeployment(directory, 'https://example.test', request);
+    const edition = 'survey/editions/2026-12-24.pdf';
+    await rm(join(directory, edition));
+    await assert.rejects(
+      verifyDeployment(directory, 'https://example.test', request),
+      /missing survey PDF/,
+    );
+    await writeFile(join(directory, edition), edition);
     await assert.rejects(
       verifyDeployment(directory, 'https://example.test', async () => new Response('wrong')),
       /differs|HTTP/,
@@ -204,7 +221,14 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       ),
       /HTTP 503/,
     );
-    for (const file of ['people/index.html', 'people/data.json']) {
+    for (const file of [
+      'people/index.html',
+      'people/data.json',
+      'survey/index.html',
+      'survey.css',
+      'survey/survey.bib',
+      'survey/editions/2026-12-24.bib',
+    ]) {
       await rm(join(directory, file));
       let requests = 0;
       await assert.rejects(

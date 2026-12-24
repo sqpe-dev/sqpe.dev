@@ -18,6 +18,8 @@ The site's core task is helping readers move from an unfamiliar idea to a credib
 
 Dark blue ink #253448; warm paper #faf9f6; primary #2d4059; neutral highlight #edf0f3. Georgia headlines create an editorial tone; native sans-serif body avoids font downloads. A compact monospaced layer distinguishes metadata. Fine borders and generous whitespace create hierarchy without decorative imagery.
 
+The [survey](https://sqpe.dev/survey/) uses a single reading column with numbered headings, inline references and a linked table of contents. The contents sit beside the text on wide screens and collapse above the abstract on smaller screens. Tables and code scroll within the column. Edition dates link each PDF to its citation.
+
 Profile cards collapse from three columns to two to one. Bibliography entries use a year column, publication details, and an evidence column; narrow layouts stack these within a padded entry. Mobile navigation uses an explicit menu. Native labels, keyboard focus indicators, a skip link, live result counts, semantic headings, reduced-motion handling and horizontally scrollable comparison tables are part of the base design. No client JavaScript is required to read the content or follow sources.
 
 ## Implementation rationale

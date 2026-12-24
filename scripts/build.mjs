@@ -1,3 +1,5 @@
+import { buildSurvey, editorName, pdfPath } from './survey-editions.mjs';
+import { surveyPage } from './survey-page.mjs';
 import { validateSurvey } from './survey.mjs';
 import { peoplePage, validatePeopleCoverage } from './people.mjs';
 import { bibtexEntry } from './bibtex.mjs';
@@ -45,6 +47,7 @@ const repo = 'https://github.com/sqpe-dev/catalog';
 const nav = [
   ['/', 'Overview'],
   ['/learn/', 'Learn'],
+  ['/survey/', 'Survey'],
   ['/systems/', 'Systems'],
   ['/research/', 'Research'],
   ['/benchmarks/', 'Benchmarks'],
@@ -65,6 +68,14 @@ await cp('public', 'dist', {
 });
 await cp('src/styles.css', 'dist/styles.css');
 await cp('src/app.js', 'dist/app.js');
+const survey = await buildSurvey();
+const surveyPDF = 'https://sqpe.dev/' + pdfPath(survey.current.date);
+const surveyLinks = `<link rel="stylesheet" href="/survey.css">
+        <link rel="alternate" type="application/pdf" href="${surveyPDF}">
+        <link rel="alternate" type="application/x-bibtex" href="/survey/survey.bib">
+        <meta name="citation_title" content="${esc(survey.article.title)}">
+        <meta name="citation_publication_date" content="${survey.current.date.replaceAll('-', '/')}">
+        <meta name="citation_pdf_url" content="${surveyPDF}">`;
 const label = (n, t) =>
   /* HTML */ `<span class="eyebrow"><span class="dot"></span>${n} / ${t}</span>`;
 const origin = 'https://sqpe.dev';
@@ -101,6 +112,24 @@ function structuredData(title, desc, path) {
     },
     webpage,
   ];
+  if (path === '/survey/') {
+    webpage.mainEntity = {
+      '@type': 'ScholarlyArticle',
+      '@id': url + '#article',
+      headline: survey.article.title,
+      abstract: survey.article.abstract,
+      inLanguage: 'en',
+      datePublished: survey.editions[0].date,
+      dateModified: survey.current.date,
+      editor: survey.article.editors.map((e) => ({ '@type': 'Person', name: editorName(e) })),
+      encoding: {
+        '@type': 'MediaObject',
+        contentUrl: surveyPDF,
+        encodingFormat: 'application/pdf',
+      },
+      citation: survey.references.map((r) => r.url),
+    };
+  }
   if (record) {
     // The profile describes a source; it is not the source paper itself.
     webpage.about = {
@@ -154,6 +183,7 @@ function layout(title, desc, body, path, active = path) {
         <meta property="og:image" content="https://sqpe.dev/social.svg" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="stylesheet" href="/styles.css" />
+        ${path === '/survey/' ? surveyLinks : ''}
         <link
           rel="alternate"
           type="application/atom+xml"
@@ -1067,6 +1097,14 @@ await page(
   null,
 );
 
+await cp('src/survey.css', 'dist/survey.css');
+await page(
+  '/survey/',
+  survey.article.title,
+  'A survey of semantic operators, query plans, inference costs, and evaluation in semantic query processing engines, with dated PDF editions and BibTeX citations.',
+  surveyPage(survey, esc),
+);
+
 await page(
   '/newsletter/',
   'SQPE newsletter',
@@ -1146,11 +1184,15 @@ await writeFile(
   'dist/robots.txt',
   'User-agent: *\nAllow: /\nSitemap: https://sqpe.dev/sitemap.xml\n',
 );
+const sitemapEntry = (path) => {
+  const updated = path === '/survey/' ? `<lastmod>${survey.current.date}</lastmod>` : '';
+  return `<url><loc>https://sqpe.dev${path}</loc>${updated}</url>`;
+};
 await writeFile(
   'dist/sitemap.xml',
   /* HTML */ `<?xml version="1.0" encoding="UTF-8"?><urlset
       xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      >${paths.map((p) => /* HTML */ `<url><loc>https://sqpe.dev${p}</loc></url>`).join('')}</urlset
+      >${paths.map(sitemapEntry).join('')}</urlset
     >`,
 );
 await writeFile(

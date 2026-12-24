@@ -9,7 +9,8 @@
     "sources",
     "blockers",
     "coverage",
-    "survey"
+    "survey",
+    "article"
   ],
   "properties": {
     "status": {
@@ -70,6 +71,26 @@
       }
     },
     "survey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "summary", "sources"],
+      "properties": {
+        "status": {
+          "enum": ["updated", "unchanged"]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "article": {
       "type": "object",
       "additionalProperties": false,
       "required": ["status", "summary", "sources"],

@@ -10,6 +10,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml',
   '.txt': 'text/plain',
+  '.pdf': 'application/pdf',
   '.bib': 'text/plain; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
 };

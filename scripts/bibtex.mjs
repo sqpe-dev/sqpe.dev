@@ -1,4 +1,4 @@
-const bibEscape = (s) =>
+export const bibEscape = (s) =>
   String(s)
     .replace(/[\\{}%&#_$]/g, (c) => '\\' + c)
     .replaceAll('~', '\\textasciitilde{}')
