@@ -61,15 +61,8 @@ export function numberArticle(article) {
     return result;
   }
   const sections = structuredClone(article.sections);
-  const anchors = new Set([
-    'main',
-    'main-nav',
-    'article',
-    'abstract',
-    'references',
-    'citation',
-    'editions',
-  ]);
+  const fixed = ['main', 'main-nav', 'article', 'abstract', 'references', 'citation', 'editions'];
+  const anchors = new Set(fixed);
   let table = 0;
   for (const section of sections) {
     assert.match(section.id, /^[a-z][a-z0-9-]*$/);
@@ -85,7 +78,8 @@ export function numberArticle(article) {
         assert.ok(block.code.every((line) => isText(line) && line.length <= 77));
         return block;
       }
-      assert.ok(isText(block.caption) && block.columns.length === 3 && block.columns.every(isText));
+      assert.ok(isText(block.caption), 'Missing table caption');
+      assert.ok(block.columns.length === 3 && block.columns.every(isText));
       assert.ok(block.rows.length);
       assert.ok(block.rows.every((row) => row.length === 3 && row.every(isText)));
       return { ...block, number: ++table };
@@ -113,15 +107,8 @@ function referencesFor(ids, records, people) {
   });
 }
 
-export function validateArticleProposal({
-  before,
-  after,
-  report,
-  operation,
-  checked,
-  records,
-  people,
-}) {
+export function validateArticleProposal(proposal) {
+  const { before, after, report, operation, checked, records, people } = proposal;
   assert.ok(before && after, 'Missing public article');
   const changed = !isDeepStrictEqual(before, after);
   assert.ok(
@@ -180,14 +167,8 @@ function renderPDF(input) {
 }
 
 // Only a completed site review (or an explicit editorial release) may append to the archive.
-export async function publishEdition({
-  date,
-  article,
-  records,
-  people,
-  root = site,
-  render = renderPDF,
-}) {
+export async function publishEdition(options) {
+  const { date, article, records, people, root = site, render = renderPDF } = options;
   validateDate(date);
   const numbered = numberArticle(article);
   const references = referencesFor(numbered.ids, records, people);
@@ -198,7 +179,8 @@ export async function publishEdition({
   const digest = contentHash(numbered.article, references);
   if (previous?.date === date) {
     assert.equal(previous.contentSha256, digest, 'Cannot replace an existing survey edition');
-    assert.equal(hash(await readFile(resolve(root, pdfPath(date)))), previous.pdfSha256);
+    const existing = await readFile(resolve(root, pdfPath(date)));
+    assert.equal(hash(existing), previous.pdfSha256, 'Survey PDF checksum mismatch');
     return;
   }
   assert.ok(!previous || previous.date < date, 'Cannot backdate a survey edition');
@@ -233,27 +215,20 @@ export async function buildSurvey(root = site) {
   for (const r of references) assert.equal(new URL(r.url).protocol, 'https:');
   assert.deepEqual(current.editors, article.editors);
   assert.equal(current.title, article.title);
-  assert.equal(
-    current.contentSha256,
-    contentHash(article, references),
-    'Publish a new edition after editing the survey',
-  );
+  const digest = contentHash(article, references);
+  assert.equal(current.contentSha256, digest, 'Publish a new edition after editing the survey');
   const archive = resolve(root, 'survey/editions');
-  assert.deepEqual(
-    (await readdir(archive)).sort(),
-    editions.map((e) => e.date + '.pdf'),
-    'Unlisted or missing survey PDF',
-  );
+  const listed = editions.map((e) => e.date + '.pdf');
+  assert.deepEqual((await readdir(archive)).sort(), listed, 'Unlisted or missing survey PDF');
   const out = resolve(root, 'dist/survey/editions');
   await mkdir(out, { recursive: true });
   for (const edition of editions) {
     const file = resolve(root, pdfPath(edition.date));
     assert.ok((await lstat(file)).isFile(), 'Expected a regular survey PDF');
     const pdf = await readFile(file);
-    assert.ok(
-      pdf.subarray(0, 5).toString() === '%PDF-' && hash(pdf) === edition.pdfSha256,
-      'Survey PDF checksum mismatch: ' + edition.date,
-    );
+    const error = 'Survey PDF checksum mismatch: ' + edition.date;
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', error);
+    assert.equal(hash(pdf), edition.pdfSha256, error);
     await writeFile(resolve(out, edition.date + '.pdf'), pdf);
     await writeFile(resolve(out, edition.date + '.bib'), surveyBibtex(edition));
   }
