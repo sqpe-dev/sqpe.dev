@@ -36,7 +36,7 @@
         {
           "heading": "Scope and organization"
         },
-        "We selected work from the sqpe.dev bibliography to cover four kinds of contributions. These are interfaces that expose new planning choices, physical methods for individual operators, optimizations across operators or queries, and evaluations that distinguish sources of error. We include earlier database work where it supplies a technique or explains a design decision. This is a selective technical survey. Several systems occur in more than one category because they contribute at different levels.",
+        "We selected papers that introduce a planning decision, describe a physical method for an operator, optimize a computation across operators or queries, or distinguish sources of error in an experiment. We include earlier database work where it supplies a technique or explains a design decision. This is a selective technical survey. Several systems occur in more than one category because they contribute at different levels.",
         "The discussion draws on primary publication records, abstracts, and selected method descriptions. For preprints we identify the version cited and use the year of first submission. Reported measurements are attributed to the corresponding studies. The service records, plans, and numerical examples are constructed here to explain the analysis.",
         "Section 2 develops the running query and its result semantics. Section 3 compares system architectures. Sections 4 and 5 examine physical operators and their placement in a plan. Sections 6 and 7 address serving, reuse, and statistical guarantees. Section 8 considers evaluation, followed by research questions in Section 9."
       ]
@@ -436,5 +436,6 @@
       ]
     }
   ],
-  "disclosure": "Oktie Hassanzadeh coauthored the studies on SemViews and run-to-run variance discussed in this survey."
+  "aiDisclosure": "Generative AI synthesized the literature, drafted and revised the text, developed the examples and figures, and prepared the LaTeX source.",
+  "disclosure": "The editor coauthored the studies on SemViews and run-to-run variance discussed in this survey."
 }

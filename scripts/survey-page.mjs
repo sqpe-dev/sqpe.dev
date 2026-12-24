@@ -4,7 +4,7 @@ import { displayDate, editorName, pdfPath, historyUrl, surveyBibtex } from './su
 const time = (date) => `<time datetime="${date}">${displayDate(date)}</time>`;
 
 export function surveyPage({ article, current, references }, esc) {
-  const { title, editors, abstract, keywords, sections, disclosure } = article;
+  const { title, editors, abstract, keywords, sections, disclosure, aiDisclosure } = article;
   const { revised } = current;
   const bib = surveyBibtex(current);
   const pdf = '/' + pdfPath;
@@ -78,7 +78,8 @@ export function surveyPage({ article, current, references }, esc) {
         </section>`,
           )
           .join('\n')}
-        <p class="survey-disclosure"><strong>Disclosure.</strong> ${esc(disclosure)}</p>
+        <p class="survey-disclosure"><strong>AI disclosure.</strong> ${esc(aiDisclosure)}</p>
+        <p class="survey-disclosure"><strong>Editorial disclosure.</strong> ${esc(disclosure)}</p>
         <section id="references">
           <h2>References</h2>
           <ol>${references

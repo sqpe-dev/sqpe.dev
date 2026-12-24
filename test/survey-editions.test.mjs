@@ -15,6 +15,7 @@ import {
   buildSurvey,
   historyUrl,
 } from '../scripts/survey-editions.mjs';
+import { latexSource } from '../scripts/survey-latex.mjs';
 import { surveyPage } from '../scripts/survey-page.mjs';
 
 const read = (path) => readFile(path, 'utf8');
@@ -67,6 +68,7 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   const bib = await read('dist/survey/survey.bib');
   assert.equal(bib, surveyBibtex(current));
   assert.ok(page.includes('data-copy-bibtex='));
+  assert.ok(page.includes('AI disclosure.') && page.includes(article.aiDisclosure));
   assert.match(bib, /editor = \{/);
   assert.doesNotMatch(bib, /author = /);
   assert.ok(page.includes('href="/' + pdfPath + '"'));
@@ -82,6 +84,26 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   assert.equal(page.match(/<figure id="fig-/g).length, figures.length);
   assert.equal(page.match(/role="math"/g).length, blocks.filter((b) => b.equation).length);
   assert.ok(page.includes('<code>COUNT(*)</code>'));
+});
+
+test('the PDF keeps the editor credit and AI disclosure in a first-page note without site branding', () => {
+  const source = latexSource({
+    ...numberArticle(article).article,
+    references,
+    label: displayDate(current.date),
+    revised: displayDate(current.revised),
+  });
+  assert.doesNotMatch(source, /sqpe\.dev/i);
+  const [front, body] = source.split('\\section{Introduction}');
+  assert.ok(body);
+  const [title, footnote] = front.split('\\footnotetext');
+  assert.ok(footnote.includes('AI disclosure.') && footnote.includes(article.aiDisclosure));
+  for (const editor of article.editors) {
+    const name = editor.given + ' ' + editor.family;
+    assert.ok(footnote.includes(name));
+    assert.ok(!title.split('\\begin{document}')[1].includes(name));
+  }
+  assert.throws(() => numberArticle({ ...article, aiDisclosure: '' }));
 });
 
 test('article proposals preserve editors, sections and prior citations and require checked evidence', () => {

@@ -53,6 +53,7 @@ export function numberArticle(article) {
   validateMetadata(article);
   assert.ok(
     isText(article.disclosure) &&
+      isText(article.aiDisclosure) &&
       isText(article.abstract) &&
       article.keywords.length &&
       article.keywords.every(isText),
@@ -269,7 +270,9 @@ export async function publishEdition({
     contentSha256: digest,
   };
   const input = typesetting(numbered.article, references, current);
-  current.texSha256 = hash(latexSource(input));
+  const source = latexSource(input);
+  assert.doesNotMatch(source, /sqpe\.dev/i, 'Keep the site address out of the PDF');
+  current.texSha256 = hash(source);
   if (
     previous?.date === date &&
     current.texSha256 === previous.texSha256 &&

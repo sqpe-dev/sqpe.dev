@@ -99,7 +99,7 @@ columns=fullflexible,keepspaces=true,backgroundcolor=\color{papergray},frame=tb,
 framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=false}
 \hypersetup{pdftitle={${escape(a.title)}},pdfauthor={},pdfsubject={${credit} - ${names}. Last updated ${a.label}},colorlinks=true,urlcolor=ink,linkcolor=ink}
 \fancypagestyle{survey}{\fancyhf{}
-\fancyhead[L]{\small\sffamily sqpe.dev\qquad Semantic Query Processing Engines}
+\fancyhead[L]{\small\sffamily ${escape(a.title)}}
 \fancyhead[R]{\small\sffamily ${a.label}\qquad\textbf{\thepage}}
 \renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{0pt}}
 \setlength{\emergencystretch}{1.35em}
@@ -114,16 +114,12 @@ framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=f
 \pagestyle{survey}
 \raggedbottom
 \twocolumn[{
-  \noindent{\small\sffamily\bfseries SQPE.DEV\enspace / \enspace SURVEY ARTICLE\hfill
+  \noindent{\small\sffamily\bfseries SURVEY ARTICLE\hfill
    \normalfont\small\sffamily Last updated ${a.label}${revised}}\par
   \vspace{4pt}\hrule height .65pt
   \vspace{12pt}
   \begin{center}
    {\sffamily\bfseries\fontsize{21}{24}\selectfont ${escape(a.title)}\par}
-   \vspace{7pt}
-   {\large ${credit}\enspace\textbf{${names}}}\par
-   \vspace{3pt}
-   {\small\sffamily\href{https://sqpe.dev/survey/}{sqpe.dev/survey/}}
   \end{center}
   \vspace{5pt}
   \begin{minipage}{\textwidth}
@@ -136,6 +132,11 @@ framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=f
   \par\vspace{11pt}\hrule height .35pt\vspace{9pt}
 }]
 \thispagestyle{empty}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\emph{Edited by} ${names}.\par
+\noindent\emph{AI disclosure.} ${escape(a.aiDisclosure)}}
+\endgroup
 ${a.sections
   .map(
     (s) => tex`\section{${escape(s.title)}}
@@ -143,7 +144,7 @@ ${s.blocks.map(blockTex).join('\n\n')}`,
   )
   .join('\n\n')}
 
-\smallskip{\raggedright\noindent\emph{Disclosure.} ${escape(a.disclosure)}\par}
+\smallskip{\raggedright\noindent\emph{Editorial disclosure.} ${escape(a.disclosure)}\par}
 \section*{References}
 \begingroup
 \raggedright\fontsize{7.95}{9.25}\selectfont

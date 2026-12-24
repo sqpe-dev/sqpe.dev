@@ -123,6 +123,9 @@
   color: #47576a;
   margin-bottom: 0;
 }
+.survey-disclosure + .survey-disclosure {
+  margin-top: 0.55em;
+}
 .survey-ref {
   color: #405d79;
   white-space: nowrap;
