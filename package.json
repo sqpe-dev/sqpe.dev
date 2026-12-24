@@ -15,7 +15,7 @@
     "catalog:update": "node scripts/update-catalog.mjs",
     "newsletter:status": "node scripts/newsletter-status.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format:check": "prettier --check . || (prettier scripts/survey-editions.mjs | diff -u scripts/survey-editions.mjs -; exit 1)",
     "newsletter:verify": "node scripts/verify-newsletter-deployment.mjs",
     "survey:publish": "node scripts/survey-editions.mjs"
   },
