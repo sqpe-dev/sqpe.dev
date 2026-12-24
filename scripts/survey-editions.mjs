@@ -39,7 +39,6 @@ export function surveyBibtex({ date, title, editors }) {
   return `@book{sqpe${date.replaceAll('-', '')},
   editor = {${editors.map((e) => bibEscape(e.family + ', ' + e.given)).join(' and ')}},
   title = {{${bibEscape(title)}}},
-  publisher = {sqpe.dev},
   year = {${date.slice(0, 4)}},
   date = {${date}},
   url = {https://sqpe.dev/${pdfPath}},

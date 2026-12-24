@@ -436,6 +436,6 @@
       ]
     }
   ],
-  "aiDisclosure": "Generative AI synthesized the literature, drafted and revised the text, developed the examples and figures, and prepared the LaTeX source.",
+  "aiDisclosure": "Generative AI synthesized the literature, drafted and revised the text, and developed the examples and figures. This survey is updated automatically after each completed site review.",
   "disclosure": "The editor coauthored the studies on SemViews and run-to-run variance discussed in this survey."
 }

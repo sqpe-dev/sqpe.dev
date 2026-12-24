@@ -69,8 +69,9 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   assert.equal(bib, surveyBibtex(current));
   assert.ok(page.includes('data-copy-bibtex='));
   assert.ok(page.includes('AI disclosure.') && page.includes(article.aiDisclosure));
+  assert.match(article.aiDisclosure, /updated automatically/i);
   assert.match(bib, /editor = \{/);
-  assert.doesNotMatch(bib, /author = /);
+  assert.doesNotMatch(bib, /^\s*(?:author|publisher)\s*=/im);
   assert.ok(page.includes('href="/' + pdfPath + '"'));
   assert.ok(page.includes('href="' + historyUrl + '"'));
   assert.doesNotMatch(page, /survey\/editions|\.pdf\?date=|\[@/);
