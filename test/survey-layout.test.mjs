@@ -25,7 +25,7 @@ window.onload = () => {
     const nav = find('#main-nav [aria-current]');
     const figures = Array.from(doc.querySelectorAll('figure svg'));
     return {
-      viewport:frame.contentWindow.innerWidth, page: doc.documentElement.scrollWidth,
+      viewport:frame.contentWindow.innerWidth, available:doc.documentElement.clientWidth, page: doc.documentElement.scrollWidth,
       column:find('.survey-text').offsetWidth, contents:open,
       surveyVisible:nav.offsetWidth > 0 && nav.getBoundingClientRect().right<=frame.contentWindow.innerWidth,
       copy: !find('[data-copy-bibtex]').hidden,
@@ -78,11 +78,12 @@ test(
       results.map((r) => r.viewport),
       widths,
     );
+    t.diagnostic(JSON.stringify(results));
     for (const r of results) {
       t.diagnostic(
         `Survey width ${r.viewport}px, page ${r.page}px, text ${r.column}px, contents ${r.contents ? 'expanded' : 'collapsed'}`,
       );
-      assert.equal(r.page, r.viewport);
+      assert.equal(r.page, r.available, JSON.stringify(r));
       assert.equal(r.contents, r.viewport > 880);
       assert.ok(r.column > 300 && r.column <= 740);
       assert.ok(r.surveyVisible && r.copy && r.graphics, JSON.stringify(r));
