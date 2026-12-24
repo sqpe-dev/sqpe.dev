@@ -1,26 +1,44 @@
 {
-  "editions": [
-    {
-      "date": "2026-12-24",
-      "title": "A Survey of Semantic Query Processing Engines",
-      "editors": [
-        {
-          "given": "Oktie",
-          "family": "Hassanzadeh",
-          "personId": "oktie-hassanzadeh"
-        }
-      ],
-      "contentSha256": "c9f5ffea6c1b2ffeb148b64217563ff2389cd469c2941be254454608444c8476",
-      "pdfSha256": "46ef591e8a4d1f055d2a35e17e7dc55c3c90298ab6d4d9c67971a80264ad10f8"
-    }
-  ],
+  "current": {
+    "date": "2026-12-24",
+    "published": "2026-12-24",
+    "revised": "2026-12-24",
+    "title": "A Survey of Semantic Query Processing Engines",
+    "editors": [
+      {
+        "given": "Oktie",
+        "family": "Hassanzadeh",
+        "personId": "oktie-hassanzadeh"
+      }
+    ],
+    "contentSha256": "c3afa24f1c61893b160e95ceb8543accb7adbd089569aa43a25a8c09a99d0ff5",
+    "texSha256": "6597211fef3f5279c4b0752e877fad04795e3fdf75d78aea4547df9d49162aaf",
+    "pdfSha256": "361ef471f647f31166e2f1941f876b64d7565ebb5bf3bb1dc9a361ca370aec33"
+  },
   "references": [
     {
-      "id": "suql",
-      "authors": "Shicheng Liu, Jialiang Xu, Wesley Tjangnaka, Sina J. Semnani, Chen Jie Yu, Monica S. Lam",
-      "title": "SUQL: Conversational Search over Structured and Unstructured Data with Large Language Models",
-      "year": "2023",
-      "url": "https://arxiv.org/abs/2311.09818v2"
+      "id": "selinger",
+      "authors": "P. Griffiths Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price",
+      "year": "1979",
+      "title": "Access Path Selection in a Relational Database Management System",
+      "url": "https://research.ibm.com/publications/access-path-selection-in-a-relational-database-management-system",
+      "venue": "SIGMOD"
+    },
+    {
+      "id": "graefe",
+      "authors": "Goetz Graefe",
+      "year": "1993",
+      "title": "Query Evaluation Techniques for Large Databases",
+      "url": "https://doi.org/10.1145/152610.152611",
+      "venue": "ACM Computing Surveys 25(2), 73–170"
+    },
+    {
+      "id": "migration",
+      "authors": "Joseph M. Hellerstein, Michael Stonebraker",
+      "year": "1993",
+      "title": "Predicate Migration: Optimizing Queries with Expensive Predicates",
+      "url": "https://doi.org/10.1145/170035.170078",
+      "venue": "SIGMOD, 267–276"
     },
     {
       "id": "lotus",
@@ -58,6 +76,41 @@
       "url": "https://arxiv.org/abs/2603.11622v1"
     },
     {
+      "id": "nousdb",
+      "authors": "Christos Tsapelas, Georgia Koutrika, Yannis Ioannidis",
+      "title": "NousDB - A Fast Query Engine for Semantic Analytics",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.28551v2"
+    },
+    {
+      "id": "arxiv-2511-07663",
+      "authors": "Paweł Liskowski, Benjamin Han, Paritosh Aggarwal, Bowei Chen, Boxin Jiang, Nitish Jindal, Zihan Li, Aaron Lin, Kyle Schmaus, Jay Tayade, Weicheng Zhao, Anupam Datta, Nathan Wiegand, Dimitris Tsirogiannis",
+      "title": "Cortex AISQL: A Production SQL Engine for Unstructured Data",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.07663v3"
+    },
+    {
+      "id": "jevdb",
+      "authors": "Zhengle Wang, Hanxu Yan, Fuheng Zhao, Chunwei Liu",
+      "title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.02046v1"
+    },
+    {
+      "id": "suql",
+      "authors": "Shicheng Liu, Jialiang Xu, Wesley Tjangnaka, Sina J. Semnani, Chen Jie Yu, Monica S. Lam",
+      "title": "SUQL: Conversational Search over Structured and Unstructured Data with Large Language Models",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2311.09818v2"
+    },
+    {
+      "id": "arxiv-2402-17882",
+      "authors": "Parker Glenn, Parag Pravin Dakle, Liang Wang, Preethi Raghavan",
+      "title": "BlendSQL: A Scalable Dialect for Unifying Hybrid Question Answering in Relational Algebra",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2402.17882v2"
+    },
+    {
       "id": "uqe",
       "authors": "Hanjun Dai, Bethany Yixin Wang, Xingchen Wan, Bo Dai, Sherry Yang, Azade Nova, Pengcheng Yin, Phitchaya Mangpo Phothilimthana, Charles Sutton, Dale Schuurmans",
       "title": "UQE: A Query Engine for Unstructured Databases",
@@ -84,6 +137,48 @@
       "title": "CADENZA: Compiling Natural-Language Intent into Task-Specific Operator DAGs for Semantic Query Processing",
       "year": "2026",
       "url": "https://arxiv.org/abs/2606.29151v3"
+    },
+    {
+      "id": "arxiv-2602-01701",
+      "authors": "Ruyu Li, Tinghui Zhang, Haodi Ma, Daisy Zhe Wang, Yifan Wang",
+      "title": "Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2602.01701v2"
+    },
+    {
+      "id": "kalypso",
+      "authors": "Hojae Son, Md Ashraful Islam, Huy Gia Cao, Hui Guan, Marco Serafini",
+      "title": "Kalypso: Relational LLM Serving",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.23815v2"
+    },
+    {
+      "id": "arxiv-2210-02875",
+      "authors": "Zhoujun Cheng, Tianbao Xie, Peng Shi, Chengzu Li, Rahul Nadkarni, Yushi Hu, Caiming Xiong, Dragomir Radev, Mari Ostendorf, Luke Zettlemoyer, Noah A. Smith, Tao Yu",
+      "title": "Binding Language Models in Symbolic Languages",
+      "year": "2022",
+      "url": "https://arxiv.org/abs/2210.02875v2"
+    },
+    {
+      "id": "arxiv-2602-05134",
+      "authors": "Olga Ovcharenko, Matthias Boehm, Sebastian Schelter",
+      "title": "SemPipes -- Optimizable Semantic Data Operators for Tabular Machine Learning Pipelines",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2602.05134v1"
+    },
+    {
+      "id": "ref-8891df20ddbe",
+      "authors": "Daniel Kang, John Emmons, Firas Abuzaid, Peter Bailis, Matei Zaharia",
+      "title": "NoScope: Optimizing Neural Network Queries over Video at Scale",
+      "year": "2017",
+      "url": "https://www.vldb.org/pvldb/vol10/p1586-kang.pdf"
+    },
+    {
+      "id": "arxiv-2509-12610",
+      "authors": "Hengrui Zhang, Yulong Hui, Yihao Liu, Huanchen Zhang",
+      "title": "ScaleDoc: Scaling LLM-based Predicates over Large Document Collections",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.12610v2"
     },
     {
       "id": "fast-semantic-filtering",
@@ -114,6 +209,20 @@
       "url": "https://arxiv.org/abs/2509.00303v5"
     },
     {
+      "id": "arxiv-2603-17223",
+      "authors": "Jason Shin, Jiwon Chang, Fatemeh Nargesian",
+      "title": "ListK: Semantic ORDER BY and LIMIT K with Listwise Prompting",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.17223v1"
+    },
+    {
+      "id": "arxiv-2403-14902",
+      "authors": "Gaurav Tarlok Kakkar, Jiashen Cao, Aubhro Sengupta, Joy Arulraj, Hyesoon Kim",
+      "title": "Hydro: Adaptive Query Processing of ML Queries",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2403.14902v1"
+    },
+    {
       "id": "larch",
       "authors": "Fuheng Zhao, Pawel Liskowski, Zihan Li, Benjamin Han, Puxuan Yu, Varich Boonsanong, Dimitris Tsirogiannis, Anupam Datta",
       "title": "Larch: Learned Query Optimization for Semantic Predicates",
@@ -121,18 +230,39 @@
       "url": "https://arxiv.org/abs/2606.07923v1"
     },
     {
+      "id": "plop",
+      "authors": "Qiuyang Mang, Yufan Xiang, Hangrui Zhou, Runyuan He, Jiaxiang Yu, Hanchen Li, Aditya Parameswaran, Alvin Cheung",
+      "title": "PLOP: Cost-Based Placement of Semantic Operators in Hybrid Query Plans",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2604.09944v2"
+    },
+    {
+      "id": "imlane",
+      "authors": "Chenyang Zhang, Linjun Lu, Qingfeng Pan, Chen Xu, Xianzhong Cao, Quanqing Xu, Chuanhui Yang",
+      "title": "IMLane: Composable Framework for Efficient AI Function Execution in Database Engine",
+      "year": "2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p4223-xu.pdf"
+    },
+    {
+      "id": "arxiv-2309-06180",
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2309.06180v1"
+    },
+    {
+      "id": "arxiv-2312-07104",
+      "authors": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, Ying Sheng",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.07104v2"
+    },
+    {
       "id": "relational-llm-optimization",
       "authors": "Shu Liu, Asim Biswal, Amog Kamsetty, Audrey Cheng, Luis Gaspar Schroeder, Liana Patel, Shiyi Cao, Xiangxi Mo, Ion Stoica, Joseph E. Gonzalez, Matei Zaharia",
       "title": "Optimizing LLM Queries in Relational Data Analytics Workloads",
       "year": "2024",
       "url": "https://arxiv.org/abs/2403.05821v2"
-    },
-    {
-      "id": "kalypso",
-      "authors": "Hojae Son, Md Ashraful Islam, Huy Gia Cao, Hui Guan, Marco Serafini",
-      "title": "Kalypso: Relational LLM Serving",
-      "year": "2026",
-      "url": "https://arxiv.org/abs/2607.23815v2"
     },
     {
       "id": "sembaker",
@@ -156,6 +286,20 @@
       "url": "https://arxiv.org/abs/2610.16035v1"
     },
     {
+      "id": "ref-120601be24c4",
+      "authors": "Daniel Kang, John Guibas, Peter Bailis, Tatsunori Hashimoto, Yi Sun, Matei Zaharia",
+      "title": "Accelerating Approximate Aggregation Queries with Expensive Predicates",
+      "year": "2021",
+      "url": "https://www.vldb.org/pvldb/vol14/p2341-kang.pdf"
+    },
+    {
+      "id": "ref-c1f091aed610",
+      "authors": "Daniel Kang, Edward Gan, Peter Bailis, Tatsunori Hashimoto, Matei Zaharia",
+      "title": "Approximate Selection with Guarantees using Proxies",
+      "year": "2020",
+      "url": "https://www.vldb.org/pvldb/vol13/p1990-kang.pdf"
+    },
+    {
       "id": "sembench",
       "authors": "Jiale Lao, Andreas Zimmerer, Olga Ovcharenko, Tianji Cong, Matthew Russo, Gerardo Vitagliano, Michael Cochez, Fatma Özcan, Gautam Gupta, Thibaud Hottelier, H. V. Jagadish, Kris Kissel, Sebastian Schelter, Andreas Kipf, Immanuel Trummer",
       "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
@@ -175,6 +319,13 @@
       "title": "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
       "year": "2026",
       "url": "https://arxiv.org/abs/2607.06229v1"
+    },
+    {
+      "id": "vectorsqlbench",
+      "authors": "Zhengren Wang, Dongwen Yao, Bozhou Li, Dongsheng Ma, Bo Li, Zhiyu Li, Feiyu Xiong, Bin Cui, Linpeng Tang, Wentao Zhang",
+      "title": "Text2VectorSQL: Towards a Unified Interface for Vector Search and SQL Queries",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2506.23071v2"
     },
     {
       "id": "stochastic-shift",

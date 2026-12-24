@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { renderPDF, latexSource } from './survey-latex.mjs';
+import { equations, figureNames } from './survey-figures.mjs';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir, lstat, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp, lstat, readdir, rename, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -12,7 +13,9 @@ const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 export const articlePath = 'survey/article.json';
 export const publicationPath = 'survey/publication.json';
-export const pdfPath = (date) => `survey/editions/${date}.pdf`;
+export const pdfPath = 'survey/survey.pdf';
+export const historyUrl = 'https://github.com/sqpe-dev/sqpe.dev/commits/main/' + pdfPath;
+const { foundations, checked: primarySources } = await json(resolve(site, 'survey/sources.json'));
 export const displayDate = (date) =>
   new Intl.DateTimeFormat('en-US', {
     dateStyle: 'long',
@@ -39,7 +42,7 @@ export function surveyBibtex({ date, title, editors }) {
   publisher = {sqpe.dev},
   year = {${date.slice(0, 4)}},
   date = {${date}},
-  url = {https://sqpe.dev/${pdfPath(date)}},
+  url = {https://sqpe.dev/${pdfPath}},
   note = {Last updated ${displayDate(date)}}
 }
 `;
@@ -48,8 +51,12 @@ export function surveyBibtex({ date, title, editors }) {
 // Resolve references in order of first mention. Both renderers consume the same numbered text.
 export function numberArticle(article) {
   validateMetadata(article);
-  assert.ok(isText(article.disclosure) && isText(article.abstract));
-  assert.ok(article.keywords.length && article.keywords.every(isText));
+  assert.ok(
+    isText(article.disclosure) &&
+      isText(article.abstract) &&
+      article.keywords.length &&
+      article.keywords.every(isText),
+  );
   const ids = [];
   function number(text) {
     assert.ok(isText(text) && !/\[\d+\]/.test(text), 'Use catalog IDs for survey citations');
@@ -61,43 +68,92 @@ export function numberArticle(article) {
     return result;
   }
   const sections = structuredClone(article.sections);
-  const fixed = ['main', 'main-nav', 'article', 'abstract', 'references', 'citation', 'editions'];
-  const anchors = new Set(fixed);
-  let table = 0;
+  const anchors = new Set([
+    'main',
+    'main-nav',
+    'article',
+    'abstract',
+    'references',
+    'citation',
+    'history',
+  ]);
+  let table = 0,
+    figure = 0,
+    equation = 0;
   for (const section of sections) {
     assert.match(section.id, /^[a-z][a-z0-9-]*$/);
-    assert.ok(!anchors.has(section.id) && !/^ref-\d+$/.test(section.id));
-    assert.ok(isText(section.title) && section.blocks.length, 'Invalid survey section');
+    assert.ok(
+      !anchors.has(section.id) &&
+        !/^ref-\d+$/.test(section.id) &&
+        isText(section.title) &&
+        section.blocks.length,
+      'Invalid survey section',
+    );
     anchors.add(section.id);
     let sub = 0;
     section.blocks = section.blocks.map((block) => {
       if (typeof block === 'string') return number(block);
       if (isText(block.heading)) return { heading: block.heading, number: ++sub };
+      if (block.figure) {
+        assert.ok(figureNames.includes(block.figure) && isText(block.caption), 'Invalid figure');
+        return { ...block, number: ++figure };
+      }
+      if (block.equation) {
+        assert.ok(Object.hasOwn(equations, block.equation), 'Invalid equation');
+        return { ...block, number: ++equation };
+      }
       if (block.code) {
-        assert.ok(block.code.length);
-        assert.ok(block.code.every((line) => isText(line) && line.length <= 77));
+        assert.ok(
+          block.code.length &&
+            block.code.every((line) => isText(line) && line.length <= 56 && !/[\\\n\r]/.test(line)),
+          'Invalid survey listing',
+        );
         return block;
       }
-      assert.ok(isText(block.caption), 'Missing table caption');
-      assert.ok(block.columns.length === 3 && block.columns.every(isText));
-      assert.ok(block.rows.length);
-      assert.ok(block.rows.every((row) => row.length === 3 && row.every(isText)));
-      return { ...block, number: ++table };
+      assert.ok(
+        isText(block.caption) &&
+          block.columns.length === 3 &&
+          block.columns.every(isText) &&
+          block.rows.length &&
+          block.rows.every((row) => row.length === 3 && row.every(isText)),
+        'Invalid survey table',
+      );
+      return { ...block, rows: block.rows.map((row) => row.map(number)), number: ++table };
     });
   }
-  assert.ok(ids.length && sections.length, 'Empty survey');
+  assert.ok(
+    ids.length && sections.length && figure && table,
+    'Survey needs references, figures and comparisons',
+  );
+  const prose = sections
+    .flatMap((s) => s.blocks)
+    .filter((b) => typeof b === 'string')
+    .join(' ');
+  for (const [kind, count] of [
+    ['Figure', figure],
+    ['Table', table],
+  ]) {
+    for (let i = 1; i <= count; i++)
+      assert.ok(
+        new RegExp(kind + ' ' + i + '\\b').test(prose),
+        'Discuss ' + kind + ' ' + i + ' in the text',
+      );
+  }
   return { ids, article: { ...article, sections } };
 }
 
 function referencesFor(ids, records, people) {
   return ids.map((id) => {
+    if (Object.hasOwn(foundations, id)) return { id, ...foundations[id] };
     const record = records.find((r) => r.id === id);
     const work = people.works.find((w) => w.kind === 'paper' && w.catalogIds.includes(id));
-    assert.ok(record?.verifiedDate && work, 'Survey needs a verified paper and byline: ' + id);
-    assert.ok(isText(work.title) && work.authors.length);
     assert.ok(
-      work.authors.every((a) => isText(a.name)),
-      'Missing survey byline: ' + id,
+      record && work && (record.verifiedDate || primarySources[id] === work.url),
+      'Survey needs a verified paper and byline: ' + id,
+    );
+    assert.ok(
+      isText(work.title) && work.authors.length && work.authors.every((a) => isText(a.name)),
+      'Missing survey reference metadata: ' + id,
     );
     assert.equal(new URL(work.url).protocol, 'https:');
     return {
@@ -110,8 +166,15 @@ function referencesFor(ids, records, people) {
   });
 }
 
-export function validateArticleProposal(proposal) {
-  const { before, after, report, operation, checked, records, people } = proposal;
+export function validateArticleProposal({
+  before,
+  after,
+  report,
+  operation,
+  checked,
+  records,
+  people,
+}) {
   assert.ok(before && after, 'Missing public article');
   const changed = !isDeepStrictEqual(before, after);
   assert.ok(
@@ -127,6 +190,11 @@ export function validateArticleProposal(proposal) {
   assert.ok(report.sources.length, 'Article changes need primary evidence');
   const previous = numberArticle(before).ids;
   const current = numberArticle(after).ids;
+  for (const block of before.sections.flatMap((s) => s.blocks).filter((b) => b.figure))
+    assert.ok(
+      after.sections.some((s) => s.blocks.some((b) => b.figure === block.figure)),
+      'Preserve explanatory figures',
+    );
   for (const section of before.sections)
     assert.ok(
       after.sections.some((s) => s.id === section.id),
@@ -137,106 +205,136 @@ export function validateArticleProposal(proposal) {
     if (previous.includes(ref.id)) continue;
     const record = records.find((r) => r.id === ref.id);
     assert.ok(
-      [record.url, ref.url, ...(record.aliases || [])].some((u) => report.sources.includes(u)),
+      [record?.url, ref.url, ...(record?.aliases || [])].some((u) => report.sources.includes(u)),
       'New article reference needs checked evidence: ' + ref.id,
     );
   }
 }
 
 const contentHash = (article, references) => hash(JSON.stringify({ article, references }));
-export function validateEditions(editions) {
-  let previous = '';
-  for (const edition of editions) {
-    validateDate(edition.date);
-    validateMetadata(edition);
-    assert.ok(edition.date > previous, 'Edition dates must increase');
-    assert.match(edition.pdfSha256, /^[a-f0-9]{64}$/);
-    assert.match(edition.contentSha256, /^[a-f0-9]{64}$/);
-    previous = edition.date;
-  }
-}
-export function revisionDate(editions) {
-  let i = editions.length - 1;
-  while (i > 0 && editions[i - 1].contentSha256 === editions[i].contentSha256) i--;
-  return editions[i].date;
-}
-
-function renderPDF(input) {
-  return execFileSync(
-    process.env.SURVEY_PYTHON || 'python3',
-    [resolve(site, 'scripts/survey-pdf.py')],
-    { input: JSON.stringify(input), maxBuffer: 10_000_000 },
+function validatePublication(current) {
+  validateMetadata(current);
+  for (const date of [current.published, current.date, current.revised]) validateDate(date);
+  assert.ok(
+    current.published <= current.revised && current.revised <= current.date,
+    'Invalid survey dates',
   );
+  for (const digest of [current.contentSha256, current.pdfSha256, current.texSha256])
+    assert.match(digest, /^[a-f0-9]{64}$/);
 }
 
-// Only a completed site review (or an explicit editorial release) may append to the archive.
-export async function publishEdition(options) {
-  const { date, article, records, people, root = site, render = renderPDF } = options;
+function typesetting(article, references, current) {
+  return {
+    ...article,
+    references,
+    date: current.date,
+    label: displayDate(current.date),
+    revised: displayDate(current.revised),
+  };
+}
+
+// Git records the history of a single stable file. Never import a PDF from a proposal.
+export async function publishEdition({
+  date,
+  article,
+  records,
+  people,
+  root = site,
+  render = renderPDF,
+}) {
   validateDate(date);
   const numbered = numberArticle(article);
   const references = referencesFor(numbered.ids, records, people);
   const manifest = resolve(root, publicationPath);
-  const { editions } = await json(manifest);
-  validateEditions(editions);
-  const previous = editions.at(-1);
-  const digest = contentHash(numbered.article, references);
-  if (previous?.date === date) {
-    assert.equal(previous.contentSha256, digest, 'Cannot replace an existing survey edition');
-    const existing = await readFile(resolve(root, pdfPath(date)));
-    assert.equal(hash(existing), previous.pdfSha256, 'Survey PDF checksum mismatch');
-    return;
+  const target = resolve(root, pdfPath);
+  const { current: previous } = await json(manifest);
+  if (previous) {
+    validatePublication(previous);
+    assert.ok(previous.date <= date, 'Cannot backdate the survey');
+    assert.ok((await lstat(target)).isFile(), 'Expected a regular survey PDF');
+    assert.equal(
+      hash(await readFile(target)),
+      previous.pdfSha256,
+      'Existing survey PDF checksum mismatch',
+    );
   }
-  assert.ok(!previous || previous.date < date, 'Cannot backdate a survey edition');
-  const { title, editors } = article;
-  const revised = previous?.contentSha256 === digest ? revisionDate(editions) : date;
-  const pdf = render({
-    ...numbered.article,
-    references,
+  const digest = contentHash(numbered.article, references);
+  const revised = previous?.contentSha256 === digest ? previous.revised : date;
+  const current = {
     date,
-    label: displayDate(date),
-    revised: displayDate(revised),
-    url: 'https://sqpe.dev/' + pdfPath(date),
-  });
-  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', 'Invalid survey PDF');
-  assert.ok(pdf.subarray(-10).toString().includes('%%EOF'), 'Invalid survey PDF');
-  const entry = { date, title, editors, contentSha256: digest, pdfSha256: hash(pdf) };
-  const publication = { editions: [...editions, entry], references };
-  await mkdir(resolve(root, 'survey/editions'), { recursive: true });
-  await writeFile(resolve(root, pdfPath(date)), pdf, { flag: 'wx' });
-  await writeFile(manifest, JSON.stringify(publication, null, 2) + '\n');
+    published: previous?.published || date,
+    revised,
+    title: article.title,
+    editors: article.editors,
+    contentSha256: digest,
+  };
+  const input = typesetting(numbered.article, references, current);
+  current.texSha256 = hash(latexSource(input));
+  if (
+    previous?.date === date &&
+    current.texSha256 === previous.texSha256 &&
+    previous.contentSha256 === digest
+  )
+    return;
+  const pdf = render(input);
+  assert.ok(
+    pdf.subarray(0, 5).toString() === '%PDF-' && pdf.subarray(-16).toString().includes('%%EOF'),
+    'Invalid survey PDF',
+  );
+  current.pdfSha256 = hash(pdf);
+  const staging = await mkdtemp(resolve(root, 'survey/.publish-'));
+  const tmp = resolve(staging, 'survey.pdf');
+  const meta = resolve(staging, 'publication.json');
+  try {
+    await writeFile(tmp, pdf, { flag: 'wx' });
+    await writeFile(meta, JSON.stringify({ current, references }, null, 2) + '\n', { flag: 'wx' });
+    await rename(tmp, target);
+    await rename(meta, manifest);
+  } finally {
+    await rm(staging, { force: true, recursive: true });
+  }
 }
 
-// A newsletter may update the catalog. Keep the edition's bibliography frozen with its PDF.
+// Ordinary builds are offline and use the reviewed PDF and its frozen reference list.
 export async function buildSurvey(root = site) {
-  const { editions, references } = await json(resolve(root, publicationPath));
-  validateEditions(editions);
-  const current = editions.at(-1);
-  assert.ok(current, 'Publish the first survey edition before building');
+  const { current, references } = await json(resolve(root, publicationPath));
+  validatePublication(current);
   const { article, ids } = numberArticle(await json(resolve(root, articlePath)));
-  const referenceIds = references.map((r) => r.id);
-  assert.deepEqual(referenceIds, ids, 'Survey reference order changed');
+  assert.deepEqual(
+    references.map((r) => r.id),
+    ids,
+    'Survey reference order changed',
+  );
   for (const r of references) assert.equal(new URL(r.url).protocol, 'https:');
   assert.deepEqual(current.editors, article.editors);
   assert.equal(current.title, article.title);
-  const digest = contentHash(article, references);
-  assert.equal(current.contentSha256, digest, 'Publish a new edition after editing the survey');
-  const archive = resolve(root, 'survey/editions');
-  const listed = editions.map((e) => e.date + '.pdf');
-  assert.deepEqual((await readdir(archive)).sort(), listed, 'Unlisted or missing survey PDF');
-  const out = resolve(root, 'dist/survey/editions');
-  await mkdir(out, { recursive: true });
-  for (const edition of editions) {
-    const file = resolve(root, pdfPath(edition.date));
-    assert.ok((await lstat(file)).isFile(), 'Expected a regular survey PDF');
-    const pdf = await readFile(file);
-    const error = 'Survey PDF checksum mismatch: ' + edition.date;
-    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', error);
-    assert.equal(hash(pdf), edition.pdfSha256, error);
-    await writeFile(resolve(out, edition.date + '.pdf'), pdf);
-    await writeFile(resolve(out, edition.date + '.bib'), surveyBibtex(edition));
-  }
-  await writeFile(resolve(out, '../survey.bib'), surveyBibtex(current));
-  return { article, editions, current, references };
+  assert.equal(
+    current.contentSha256,
+    contentHash(article, references),
+    'Publish the edited survey',
+  );
+  assert.equal(
+    current.texSha256,
+    hash(latexSource(typesetting(article, references, current))),
+    'Recompile the survey after a layout change',
+  );
+  const files = await readdir(resolve(root, 'survey'), { recursive: true });
+  assert.deepEqual(
+    files.filter((f) => /\.pdf$/i.test(f)),
+    ['survey.pdf'],
+    'Only the current survey PDF belongs in Git',
+  );
+  const file = resolve(root, pdfPath);
+  assert.ok((await lstat(file)).isFile(), 'Expected a regular survey PDF');
+  const pdf = await readFile(file);
+  assert.ok(
+    pdf.subarray(0, 5).toString() === '%PDF-' && hash(pdf) === current.pdfSha256,
+    'Survey PDF checksum mismatch',
+  );
+  await mkdir(resolve(root, 'dist/survey'), { recursive: true });
+  await writeFile(resolve(root, 'dist', pdfPath), pdf);
+  await writeFile(resolve(root, 'dist/survey/survey.bib'), surveyBibtex(current));
+  return { article, current, references };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

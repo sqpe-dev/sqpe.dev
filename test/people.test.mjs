@@ -96,8 +96,8 @@ test('public build and Git index contain no private research copies', async () =
   const { readdir } = await import('node:fs/promises');
   const { execFileSync } = await import('node:child_process');
   const { relative, join } = await import('node:path');
-  const { editions } = JSON.parse(await readFile('survey/publication.json'));
-  const publicPdfs = new Set(editions.map((e) => 'survey/editions/' + e.date + '.pdf'));
+  const publicPdfs = new Set(['survey/survey.pdf']);
+
   const files = await readdir('dist', { recursive: true, withFileTypes: true });
   for (const file of files) {
     if (file.isFile() && publicPdfs.has(relative('dist', join(file.parentPath, file.name))))

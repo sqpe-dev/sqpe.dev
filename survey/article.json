@@ -7,236 +7,398 @@
       "personId": "oktie-hassanzadeh"
     }
   ],
-  "abstract": "A database can count the products mentioned in a collection of incident reports once each mention has been resolved to a product identifier. Resolving the mentions may itself require a query over text, images, and catalog records. Semantic query processing engines let an analyst express such operations within a larger data processing task. This survey classifies the resulting plans by the unit of inference, the information available to the optimizer, and the evidence used to accept an answer. A running example shows how a change in the requested output, from matched pairs to a count of distinct incidents, alters both the available optimizations and the meaning of an error. We examine the conditions under which systems can avoid inference, share intermediate results, or substitute a cheaper decision procedure. We then relate those conditions to the measurements needed to compare engines.",
+  "abstract": "A query over service records asks how many incidents could have been resolved with an available part. An engineer can answer it by enumerating compatible pairs, finding one suitable part per incident, or estimating the fraction of incidents with a match. The three plans do different work and expose different errors. This survey examines how a database system can choose among such plans when a predicate requires interpreting text, images, or other evidence. We organize the literature around three questions. What result does the operator specify? Which alternatives can the optimizer enumerate? What evidence establishes that a cheaper plan is adequate for the enclosing query? We relate recent systems to work on expensive predicates, approximate query processing, and adaptive execution. We then compare physical methods for selection, matching, ranking, and aggregation, consider what can be shared across queries, and examine how benchmarks measure the quality and repeatability of answers.",
   "keywords": [
     "Semantic operators",
     "Query optimization",
     "Approximate query processing",
-    "Language models"
+    "Model serving"
   ],
   "sections": [
     {
       "id": "introduction",
       "title": "Introduction",
       "blocks": [
-        "Consider a manufacturer investigating whether a replacement battery has addressed a charging fault. The warranty database records the product family, the date of service, and a technician’s account of each incident. A separate table identifies replacement parts and describes the symptoms each part is intended to address. An analyst wants to know, for each product family, how many incidents describe a failure that an available replacement could remedy. A part number would make the match straightforward. The technician often records only a symptom.",
-        "The analyst can ask a language model to compare each report with each part description. This specifies one execution procedure. It leaves open whether a database should first retrieve likely matches, classify incidents into fault categories, extract a few discriminating attributes, or sample incidents to estimate the answer. Each choice changes what the system must read and what it can establish about the result.",
-        "We use the term semantic operator for a data operation in which a specification expressed in natural language, or a learned interpretation of the operands, determines part of the output. A semantic query processing engine (SQPE) composes such operations with one another or with conventional data operations. The distinction matters even when the interface is ordinary SQL. Generating a query from a question, interpreting the contents of a field during execution, and retrieving candidates for an inference step are separate tasks. SUQL illustrates how a system can combine all three [@suql].",
+        "A service engineer reads the following note in a warranty file. “The indicator lights up when the cable is held at an angle. Two new cables made no difference.” The parts catalog lists a charging cable, a replacement socket, and a battery. A search for the word *cable* will find a part the technician has already tried. A useful answer depends on what the two failed replacements tell us about the fault.",
+        "Now consider the same problem over a year of service records. A manufacturer wants to know, for each product family, how many incidents a part in stock could have resolved. The warehouse already records inventory, product families, and service dates. The missing relation is the set of incident–part pairs for which the proposed repair is appropriate. The manufacturer may never need to see this relation. It needs a count.",
+        "This distinction matters to the database implementer. Materializing all matching pairs would answer a more detailed question than the engineer asked. A plan that finds one satisfactory repair can stop looking for others for that incident. If a confidence interval is acceptable, the engine might inspect only a sample of incidents. An index that retrieves the three most similar parts offers yet another possibility, but it could discard the only part that would fix a particular fault. The query determines which savings are legitimate and which errors matter.",
         {
-          "heading": "Scope and selection"
+          "heading": "What is a semantic query processing engine?"
         },
-        "This is a selective review of work on declarative interfaces, execution strategies, and evaluation. We draw on the sqpe.dev catalog and include a study when it exposes a distinct planning decision, supplies an alternative implementation of a recurring operator, or evaluates a different part of the query pipeline. The unit of comparison is the decision a system makes. Several papers on a single engine may address different decisions, and the same technique may apply to several engines.",
-        "The descriptions of individual contributions draw on publication records and abstracts. The references identify the versions consulted and give the year of first submission. The examples and cost arguments below are analytical illustrations. Implementation details, the assumptions of formal results, and measurements specific to a test environment require examination of the corresponding papers and artifacts. The survey makes no independent performance estimates."
+        "We use *semantic operator* for a data transformation whose specification requires interpreting its operands under a stated criterion. Examples include selecting incident reports that describe an intermittent failure, matching a report to a proposed remedy, and grouping descriptions of the same defect. The criterion may be expressed by an instruction, examples, a learned decision rule, or a combination of these. A language model is one way to evaluate the criterion. Other implementations use a classifier, a retrieval index, a program, or a sequence of these methods.",
+        "A *semantic query processing engine* (SQPE) composes such operators with other data operations and takes responsibility for their execution. Systems differ in how much of the computation they can inspect and change. At one extreme, a database schedules calls to a user-defined function (UDF) whose body is opaque. At the other, an optimizer can decompose a match into feature extraction, candidate generation, and verification, then choose a physical method for each step. The intermediate cases account for much of the design space.",
+        "The term *semantic query* has a longer history in work on ontologies, data integration, and the Semantic Web. We focus here on queries that require interpretation of values during evaluation. This scope also separates three problems that often occur together. A natural-language interface determines which query to issue. An information retrieval system finds evidence that may bear on the query. An SQPE must decide, for example, which records qualify for an aggregate and how to account for records it did not examine. An application may need all three.",
+        {
+          "heading": "The database questions"
+        },
+        "System R placed the choice of an access path in the optimizer [@selinger]. Graefe’s survey of query evaluation explains how a single logical operator can admit distinct implementations with different requirements on order, memory, and input size [@graefe]. Work on expensive predicates showed why pushing a selection down a plan can be a poor decision when its cost is high [@migration]. All three observations carry over. A further question arises when replacing a physical method changes which tuples satisfy a predicate.",
+        "For example, the database can move a deterministic, side-effect-free test past a join under familiar conditions on the attributes it reads. Replacing that test with a smaller model is a different decision. Even when both procedures receive exactly the same input, they may return different labels. To compare these decisions we need a description of the operator, the alternatives available to the planner, and a way to evaluate the answer produced by each alternative.",
+        {
+          "heading": "Scope and organization"
+        },
+        "We selected work from the sqpe.dev bibliography to cover four kinds of contributions. These are interfaces that expose new planning choices, physical methods for individual operators, optimizations across operators or queries, and evaluations that distinguish sources of error. We include earlier database work where it supplies a technique or explains a design decision. This is a selective technical survey. Several systems occur in more than one category because they contribute at different levels.",
+        "The discussion draws on primary publication records, abstracts, and selected method descriptions. For preprints we identify the version cited and use the year of first submission. Reported measurements are attributed to the corresponding studies. The service records, plans, and numerical examples are constructed here to explain the analysis.",
+        "Section 2 develops the running query and its result semantics. Section 3 compares system architectures. Sections 4 and 5 examine physical operators and their placement in a plan. Sections 6 and 7 address serving, reuse, and statistical guarantees. Section 8 considers evaluation, followed by research questions in Section 9."
       ]
     },
     {
       "id": "operators",
-      "title": "Operators and result semantics",
+      "title": "From a predicate to a result",
       "blocks": [
-        "An operator specification has at least three parts. The first identifies its operands, including any context shared across them. The second describes the requested decision or transformation. The third specifies the form of the answer and the criterion for accepting it. The following query uses illustrative SQL syntax. Assume that each incident has a unique identifier and that part compatibility within a family is determined by the two descriptions.",
+        "Let `Incidents` contain one row per incident, with a unique identifier, a product family, and a report. Let `Parts` contain one row per part, with a family, a description, and an availability flag. Assume that the attributes used below are non-null. The following illustrative SQL uses `REMEDIES` for a predicate on a report and a part description.",
         {
           "code": [
             "SELECT i.family, COUNT(*) AS incidents",
-            "FROM incidents AS i",
+            "FROM Incidents AS i",
             "WHERE EXISTS (",
-            "  SELECT 1 FROM parts AS p",
-            "  WHERE p.family = i.family AND p.available",
-            "    AND SEM_MATCH(i.report, p.description,",
-            "        'Would this part remedy the reported fault?')",
+            "  SELECT 1 FROM Parts AS p",
+            "  WHERE p.family = i.family",
+            "    AND p.available",
+            "    AND REMEDIES(i.report, p.description)",
             ")",
-            "GROUP BY i.family"
+            "GROUP BY i.family;"
           ]
         },
-        "The relational skeleton fixes the multiplicities. An incident with three suitable parts contributes one to the count. An incident with no matching part contributes zero. A family with no qualifying incident is absent. Returning a row with zero for every such family would require a different relational query. None of these choices depends on how the model interprets a description.",
-        "A model may be unable to decide whether a part would remedy an underspecified fault. Treating that outcome as a negative decision produces a different population from deferring it for inspection. This distinction persists when the SQL interface exposes only a Boolean result. It belongs in the specification of the operator and in the interpretation of any reported recall.",
+        "We require evidence that the part can address the reported fault. A part mentioned only as a failed repair does not qualify on that basis. An application must also decide whether an inconclusive report counts as a negative decision or requires further inspection. For the moment suppose the procedure returns a Boolean for every candidate pair. We return to inconclusive evidence in Section 7.",
+        {
+          "heading": "Output multiplicity"
+        },
+        "For incident *i*, let *P(i)* be the available parts in its family and let *m(i,p)* be one if part *p* qualifies and zero otherwise. For a family *g* with incidents *I(g)*, the requested count is",
+        {
+          "equation": "count"
+        },
+        "The inner maximum represents existence, with value zero for an empty set. The sum gives the mathematical count for a specified family. In SQL a family with no qualifying incident has no output row in this query. A report that must show a zero for every such family should start with the family relation and preserve it through an outer join.",
+        "Figure 1 gives the complete match relation for a small instance. Three parts can remedy the first incident. They may be different compatible assemblies sold by different suppliers. The next two incidents each admit a single remedy, and the fourth has none. A join followed by `COUNT(*)` returns five. The query above returns three. A join followed by a count of distinct incident identifiers also returns three under the key assumption.",
+        {
+          "figure": "matches",
+          "caption": "Two ways to retain three of five true matches. The shaded cells are retained pairs. An open circle marks an omitted match. Both candidate sets have pair recall 3/5. Only the set on the right preserves every qualifying incident."
+        },
+        "A candidate generator can therefore have the same pair recall as another and give a very different answer. On the left in Figure 1 the three retained matches cover one incident. On the right they cover three. A verifier that never makes a mistake would still return the wrong count on the left. This is a useful reason to distinguish *candidate coverage* from the accuracy of the decisions made on surviving candidates.",
         {
           "heading": "The unit of inference"
         },
-        "LOTUS organizes operations around natural-language criteria for relational transformations [@lotus]. The taxonomy used in LROBench distinguishes selection, matching, imputation, clustering, and ordering [@lrobench]. Table 1 groups operations by the evidence needed for one output decision. This grouping makes explicit which inputs an implementation may process independently.",
+        "The unit on which a model acts need not be the unit in which the query reports its answer. LOTUS specifies semantic transformations over collections of records [@lotus]. LROBench classifies language-model-enhanced relational operations as selection, matching, imputation, clustering, and ordering [@lrobench]. Table 1 groups related operations by the evidence needed for a decision. This view helps identify which results can be reused and which changes to context may affect the result.",
         {
-          "caption": "Units of inference and their implications for execution",
-          "columns": ["Operation", "Evidence for one output", "Planning consequence"],
+          "caption": "Units of inference and the consequences for physical design.",
+          "columns": ["Operation", "Evidence for a decision", "Implication for execution"],
           "rows": [
             [
-              "Filter or map",
-              "One report and a fixed instruction",
-              "A decision can travel with the report if its context is fixed."
+              "Select or extract",
+              "One report and a criterion",
+              "Cache by the complete input when the decision is local."
             ],
             [
-              "Join",
-              "A report and a proposed part",
-              "Candidate generation can exclude true matches before verification."
+              "Match",
+              "A report and a proposed repair",
+              "Pruning removes possible witnesses before verification."
             ],
             [
               "Rank",
-              "A set of alternatives and an ordering criterion",
-              "The preferred part may depend on which alternatives are compared."
+              "An item, a pair, or a list of items",
+              "The comparison procedure determines which sorting methods apply."
             ],
             [
-              "Group or cluster",
-              "Relationships among descriptions",
-              "Independent pair judgments may fail to define a partition."
+              "Cluster",
+              "Relationships among reports",
+              "Pair decisions may fail to define a partition."
             ],
             [
-              "Aggregate",
-              "A group of incidents or a sample from it",
-              "The required statistic determines which intermediate errors matter."
+              "Reduce",
+              "A collection and an instruction",
+              "A summary of summaries can lose evidence needed for the final result."
             ]
           ]
         },
-        "The granularity of a model request and the unit of inference need not coincide. A batch may contain twenty independent report classifications. Conversely, a single decision about an incident may require reading several attachments in separate requests. The first case raises questions about interaction within a prompt. The second requires a rule for combining partial evidence.",
+        "A batch can contain twenty independent classifications. Conversely, a single classification may require several requests to extract, reconcile, and check evidence. Combining twenty reports into one prompt can change a decision if a model compares the reports with one another. A physical batch of independent requests and a single request containing a list have different failure modes.",
         {
-          "heading": "Reference procedures and task labels"
+          "heading": "What constitutes a correct answer?"
         },
-        "An optimizer needs a criterion for comparing alternatives. LOTUS specifies a reference algorithm for an operator and studies accuracy relative to that algorithm [@lotus]. An application may instead have expert labels, such as a technician’s assessment of which parts would have been suitable. These answer different questions. A plan can agree perfectly with a reference procedure that systematically overlooks a class of faults.",
-        "Even the eventual outcome of a repair needs interpretation. A successful replacement provides evidence about the part that was installed. It says little about untried alternatives. A benchmark that marks all other parts as unsuitable would penalize a system for finding a valid substitute. Defining the target relation can therefore be more consequential than choosing a similarity measure."
+        "It is useful to distinguish three possible specifications. The first is a set of labels established for the task, for instance by technicians who inspected the failed parts. The second is the result of a specified reference procedure. The third is a property of an acceptable output, such as a minimum recall or an error interval for a count. Each supports a different claim about an implementation.",
+        "LOTUS uses a reference algorithm to specify the behavior against which an optimization is evaluated [@lotus]. An implementation can agree closely with that algorithm and still miss a class of faults that technicians recognize. Conversely, a change that improves agreement with technicians can reduce agreement with the reference. An evaluation should state which of these comparisons it makes.",
+        "For a stochastic procedure the word *result* also needs care. A frozen table of reference labels defines a fixed target for a particular snapshot. A call to the same service tomorrow produces another observation. A claim about recovering entries in the table does not by itself describe the distribution of answers to future calls."
       ]
     },
     {
       "id": "interfaces",
-      "title": "Interfaces and plan space",
+      "title": "System architectures",
       "blocks": [
-        "The interface determines which parts of a task are visible to the optimizer. A scalar function exposes its arguments and return type. A semantic join additionally exposes the two input collections and the predicate that relates them. A workflow can expose the steps used to obtain the predicate’s inputs. Each representation permits a different class of transformations.",
+        "The first decision in the design of an SQPE is where to place the boundary between the database and the procedure that interprets a value. Figure 2 separates three kinds of information. The logical plan records what the query asks for. A physical plan specifies how to obtain an answer. Observations from the execution tell the system whether the choices made during planning remain appropriate.",
+        {
+          "figure": "architecture",
+          "caption": "A reference architecture for semantic query processing. Solid arrows trace the construction and execution of a plan. The return path carries observations about cost and quality. An implementation may place several of these functions in the same component."
+        },
+        "Consider what happens when an optimizer sees only the scalar call `REMEDIES(report, description)`. It can infer which columns a call requires. Subject to the function’s declared properties, it can avoid evaluating the call on unavailable parts, deduplicate equal arguments, and schedule calls in batches. It has no basis for replacing the call by a search on an embedding. To consider such a plan, the engine needs to know what role the search plays and what happens to omitted pairs.",
+        "Table 2 compares systems by the decisions that their interfaces expose. A DataFrame interface can support substantial physical planning. A SQL interface can expose little beyond the arguments of a model call. The syntax alone tells us surprisingly little about the optimizer.",
+        {
+          "caption": "Representative approaches to specifying and executing semantic queries. The last column gives a planning decision illustrated by each line of work.",
+          "columns": [
+            "Interface or layer",
+            "Representative work",
+            "Decision visible to the system"
+          ],
+          "rows": [
+            [
+              "SQL functions and prediction",
+              "FlockMTL [@flockmtl], iPDB [@ipdb]",
+              "Where a model call occurs in a relational expression"
+            ],
+            [
+              "Semantic SQL",
+              "Sema [@sema], NousDB [@nousdb], Cortex AISQL [@arxiv-2511-07663]",
+              "Which inferences can be moved, combined, or routed"
+            ],
+            [
+              "Collection operators",
+              "LOTUS [@lotus], JEVDB [@jevdb]",
+              "Which procedure should decide a filter, match, or ranking"
+            ],
+            [
+              "Hybrid languages",
+              "SUQL [@suql], BlendSQL [@arxiv-2402-17882], UQE [@uqe]",
+              "How to retrieve evidence or sample records for an answer"
+            ],
+            [
+              "Declarative workflows",
+              "Palimpzest [@palimpzest], DocETL [@docetl], CADENZA [@arxiv-2606-29151]",
+              "How to decompose a task and assign implementations to its parts"
+            ],
+            [
+              "Execution across engines",
+              "Meta Engine [@arxiv-2602-01701], Kalypso [@kalypso]",
+              "Which engine executes a subquery or when a serving system schedules its requests"
+            ]
+          ]
+        },
         {
           "heading": "Extending a relational engine"
         },
-        "FlockMTL makes models and prompts schema objects and supports scalar and aggregate operations in DuckDB [@flockmtl]. iPDB introduces a relational prediction operator for in-database inference and supports model calls in projections, predicates, joins, and aggregation [@ipdb]. These designs give the database a place to associate model selection and execution policies with the data they affect. In the repair query, a projection that extracts a fault code once per incident could feed several comparisons.",
-        "Sema embeds natural-language expressions in SQL clauses and combines logical transformations with adaptive execution. Its authors describe deriving relational constraints from semantic expressions, reordering and fusing operations, and batching prompts [@sema]. A derived constraint merits particular scrutiny. If every compatible part must belong to the same product family by schema definition, a family filter is exact. If the constraint follows only from an interpretation of the words “suitable part,” the plan needs evidence about the matches it might eliminate.",
+        "FlockMTL integrates models and prompts into DuckDB and provides scalar and aggregate operations [@flockmtl]. iPDB introduces a prediction operator that can participate in projections, predicates, joins, and aggregation [@ipdb]. Both approaches make it possible to apply a model within a relational query. For the repair example, one might extract a fault code from each report, store the code as a column, and use it in several subsequent queries.",
+        "Sema exposes natural-language expressions in SQL and explores both logical transformations and adaptive execution [@sema]. Its techniques include deriving relational constraints and fusing operations. A derived condition merits scrutiny. If a contract explicitly limits replacement parts to the same family, a family equality is a safe restriction. If the optimizer inferred that restriction from the word “compatible,” it might exclude an adapter that works across families. The cost saving is similar in both cases. The evidence needed to justify it is different.",
+        "NousDB develops algebraic rules for semantic operations and uses token histograms to plan batches under a context limit [@nousdb]. These two contributions illustrate separate questions. One concerns whether a rewritten expression has the desired behavior. The other concerns how much of its input can fit in a request. Estimating the second quantity does not resolve the first.",
+        "Snowflake’s account of Cortex AISQL describes cost-aware planning, cascades, and a reformulation of some semantic joins as multilabel classification [@arxiv-2511-07663]. A small catalog of product categories can be a natural label inventory. A rapidly changing parts relation with long descriptions raises a different problem. The system has to represent the choices in a form that fits the request and map the model’s labels back to the correct keys. The production report is evidence about that implementation and its workloads.",
         {
-          "heading": "Query languages for heterogeneous evidence"
+          "heading": "Querying heterogeneous evidence"
         },
-        "SUQL adds question answering and summarization over free text to SQL, allowing retrieval to interact with structured predicates [@suql]. UQE uses a SQL dialect with natural-language conditions and operators and studies sampling for queries over collections that include reviews, dialogs, and images [@uqe]. In SUQL, a useful question is which passages reach the answering step. In an aggregate query of the kind studied by UQE, a useful question is which records enter the sample and how their inclusion affects the estimate.",
-        "For example, retrieving the reports most similar to “battery failure” can help an engineer find illustrative cases. An unweighted average over those reports estimates the prevalence of faults in the retrieved subset. Estimating prevalence in the full population requires a sampling design or additional assumptions relating the subset to the population. The two uses of retrieval can share an index while demanding different evidence.",
+        "SUQL extends SQL with question answering and summarization over text and uses retrieval to support evaluation [@suql]. Binder allows model functions to occur in symbolic programs [@arxiv-2210-02875]. BlendSQL represents a sequence of reasoning steps over tables and documents as a query [@arxiv-2402-17882]. These languages make explicit a boundary that disappears when all the records and the question are placed in a single prompt. A subquery can determine which rows an operation may see.",
+        "UQE extends this perspective to analytics over collections that include images, conversations, and reviews [@uqe]. An analyst may ask for the proportion of returned products with a particular kind of damage. The system then has a choice between retrieving likely examples and constructing a sample from which the proportion can be estimated. An excellent set of examples may be a poor sample. Section 7 explains the difference.",
         {
           "heading": "Optimizing the computation inside an operator"
         },
-        "Palimpzest treats a declarative workload as a choice among implementations with different monetary costs, running times, and output quality [@palimpzest]. DocETL studies how to rewrite a document processing pipeline when a single invocation handles a task poorly. It uses task-specific validation prompts to evaluate alternatives [@docetl]. A rewrite may split a long report into passages, extract symptoms from each, and reconcile the results. The reconciliation step must distinguish repeated descriptions of one event from distinct events.",
-        "CADENZA represents the intermediate tasks of a semantic operator as a directed acyclic graph. Its planner considers dependencies among tasks and jointly tunes execution choices such as routing and thresholds [@arxiv-2606-29151]. Exposing intermediate outputs lets a planner share extraction across downstream decisions. It also creates new dependencies. If an early task normalizes a model number incorrectly, every downstream use may agree on the same wrong answer."
+        "Palimpzest describes a declarative workload and considers alternative implementations with monetary cost, time, and output quality as planning criteria [@palimpzest]. DocETL uses rewrite directives for document processing tasks [@docetl]. For a long service history, a rewrite might first extract repair attempts from individual visits and then reconcile them to determine which repairs failed. The first stage creates a relation that a later stage can inspect. It also creates a new opportunity to lose information, such as the date on which a repair was reversed.",
+        "CADENZA represents the computation inside a semantic operator as a directed acyclic graph of typed tasks [@arxiv-2606-29151]. Exposing intermediate results makes it possible to choose the implementations of extraction and verification separately. SemPipes considers synthesis of implementations in tabular machine learning pipelines [@arxiv-2602-05134]. These systems invite the optimizer to reason about the lifetime of intermediate data. A standardized fault code might be useful across queries. An explanation written for a particular ranking criterion may be useful only once.",
+        "At a different scale, Meta Engine routes work to specialized query systems through adapters and combines their outputs [@arxiv-2602-01701]. A subquery about a photograph and one about a textual description might run on different backends. A common incident identifier makes the outputs joinable. It does not establish that both backends interpret a label such as “physical damage” in the same way."
       ]
     },
     {
       "id": "access-paths",
-      "title": "Access paths for semantic operators",
+      "title": "Physical access paths",
       "blocks": [
-        "An access path specifies how an engine obtains the evidence for an operator and turns it into output. Its cost depends on how many inputs reach each stage, the amount of context per request, and the work needed to choose and validate the path. Its quality depends in part on the errors that subsequent stages can still correct.",
+        "An access path specifies how an operator obtains the evidence it needs. For an equality predicate this usually means finding tuples with a given key. For a semantic predicate the choices also include how to represent the operands, which decisions to make directly, and which to defer to another procedure. We examine four families of operations.",
         {
-          "heading": "Filters and cascades"
+          "heading": "Selection and extraction"
         },
-        "A cascade uses an inexpensive procedure, called a proxy, to handle some decisions and sends selected cases to a more expensive reference procedure, often called the oracle. For a filter, two thresholds can provisionally separate accepted records, rejected records, and a middle region that requires further inference. The word oracle denotes a role in the plan. The procedure supplying these labels can itself err.",
-        "Kim and colleagues study a two-phase strategy that begins with clustering and trains an additional proxy when necessary, sharing reference calls between the phases [@fast-semantic-filtering]. This choice is especially relevant when an engine has no history for the current predicate. A small initial sample may suffice for a simple distinction, while a distinction that turns on a few words may require a more informative representation.",
-        "A cost calculation illustrates the decision. Suppose a query reaches N records, a reference call costs c per record, the proxy costs p per record, and a fraction f still needs a reference call. Let B be all additional setup and validation cost, counting each reused call once. With these simplifying assumptions, the cascade saves work exactly when B + Np < N(1 − f)c. For a small input, even a proxy that resolves most records can lose the benefit to setup. An upstream filter that sharply reduces N can reverse the preferred choice.",
+        "The simplest implementation of a semantic selection submits every eligible record to a reference procedure. This gives a particularly useful baseline if the system saves the input, output, and cost for each record. A plan can then be replayed against fixed labels. It is also possible to examine which decisions would change under a different procedure.",
+        "A cascade begins with a less expensive decision procedure, often called a *proxy*. Suppose a filter asks whether an incident involves a loose electrical connection. The proxy assigns a score to each report. One threshold provisionally rejects reports with low scores. Another accepts reports with high scores. The intervening region goes to the reference procedure. Separate thresholds allow the analyst to place different costs on missing a fault and inspecting an irrelevant report.",
+        "This organization has antecedents in video analytics. NoScope exploits differences between adjacent frames and uses specialized models to reduce calls to a more expensive detector [@ref-8891df20ddbe]. Repeated frames and repeated service reports suggest different inexpensive tests. The transferable observation is that the distribution of a particular stream or collection may admit a much simpler decision rule than the general task requires.",
+        "ScaleDoc constructs document representations offline and trains a lightweight filter for a query online [@arxiv-2509-12610]. Kim and colleagues study a combination of clustering and an online proxy, sharing reference calls between phases [@fast-semantic-filtering]. The costs fall at different times. Preprocessing pays off over a workload. Training a query-specific proxy must usually pay off within one execution. We quantify this distinction in Section 5.",
+        "Extraction returns a value and often a location in the evidence. To use an extracted part number as a join key, an implementation should distinguish a missing number from an invalid number and from a number for which the evidence conflicts. A schema can rule out an ill-formed identifier. The database still needs a way to detect a well-formed identifier copied from the wrong repair attempt.",
         {
-          "heading": "Joins and candidate coverage"
+          "heading": "Matching and semijoins"
         },
-        "After the conventional predicates in the example, suppose one family contains m incident reports and n available parts. Exhaustive pair evaluation has mn possible decisions. A two-stage plan first proposes candidate pairs and then verifies them. Relative to a fixed set of true pairs, overall recall is the fraction retained by the candidate stage multiplied by the fraction of retained true pairs accepted by the verifier, provided both denominators are positive. This identity requires no independence assumption.",
-        "Featurized-Decomposition Join extracts features from the two inputs and constructs a logical expression over those features to prune pairs [@arxiv-2512-05399]. SemJoin considers a clustering strategy and a classification strategy for predicates that admit a shared set of labels [@semjoin]. A fault code and a list of supported codes are useful features when the part description enumerates remedies. A diagnosis that depends on a combination of symptoms can be difficult to express as agreement on a single category.",
-        "The consequence of pruning depends on the consumer of the join. Consider two incidents with five suitable parts each. A candidate stage that loses all five matches for one incident has the same pair recall as one that retains two matches for the first and three for the second. With perfect verification, the first plan counts one incident and the second counts two. Pair recall alone cannot distinguish these outcomes.",
-        "Existence also permits early termination after one accepted match. When false positives are possible, the first accepted candidate can be a false witness. A system that must supply an auditable explanation should retain the specific pair that justified the decision. That requirement can change which candidate ordering is desirable even when several orders yield the same count.",
+        "A semantic join asks which pairs satisfy a condition. If the left and right inputs have *M* and *N* rows, direct evaluation considers up to *MN* pairs. An equality condition on family partitions the problem into smaller products. The sizes of those products depend on the frequencies of the keys on both sides. Multiplying two average group sizes can seriously underestimate the work if the same family dominates both tables.",
+        "Figure 3 compares two physical plans for the query in Section 2. The left plan computes every matching pair and removes duplicate incident identifiers before counting. The right plan implements a semijoin. It considers parts in the order A, B, C and stops at the first match for each incident. It tests one, two, three, and three pairs respectively. Both plans return the same answer under fixed pair decisions. Only the first produces the full set of matching pairs.",
         {
-          "heading": "Ordering and selection"
+          "figure": "plans",
+          "caption": "Two plans for the four incidents in Figure 1. The figures beside the operators are cardinalities or numbers of predicate tests for this instance. The nine tests on the right assume sequential probes in the stated order and no speculative requests."
         },
-        "Selecting the best replacement introduces an ordering criterion. A pointwise score permits reuse across comparisons when the score has a common scale. Pairwise comparison avoids specifying a global scale but can produce cycles. A listwise judgment can exploit context among candidates at the cost of sensitivity to the composition and order of the list. Zhao and colleagues investigate alternative ordering algorithms and a budget-aware choice of access path for semantic ordering [@llm-order-by].",
-        "An evaluation should distinguish the quality of the candidate set from the order within that set. If the best part never reaches the ranking stage, a perfect ordering of the candidates cannot recover it. Conversely, when all that is needed is one suitable part, spending the remaining budget on ranking may have little value compared with checking more incidents."
+        "A retrieval index can supply a promising order for the probes. If the engine eventually considers all remaining candidates when the first probes fail, a poor ranking costs time. If the engine stops after a fixed number of unsuccessful probes, the same poor ranking can change the answer. This distinction between ordering and exclusion is central to the design of approximate joins.",
+        "Featurized-Decomposition Join extracts features and combines them in a Boolean expression to screen pairs [@arxiv-2512-05399]. SemJoin chooses between strategies based on clustering and classification into a shared label space [@semjoin]. JEVDB combines relational semijoin reduction with screening conditions and typed decision models [@jevdb]. The useful comparison is the information each strategy needs about the predicate. Similarity can locate descriptions of the same item. A relationship such as “is a substitute for” may depend on compatible voltage and current ratings even when the descriptions share few words.",
+        "One way to evaluate a decomposition is to write down its implied necessary condition. Suppose the proposed test requires a voltage field in both descriptions. What happens if the catalog stores voltage only at the product-family level? A missing field supplies no evidence of an incompatibility. The system can retrieve the family record, retain the pair for a more expensive decision, or accept the risk of a missed match. Treating missing values as unequal commits to the last policy.",
+        {
+          "heading": "Ranking and top-k selection"
+        },
+        "An order can be induced by scoring each record against a rubric, comparing pairs, or asking for a ranking of a list. With fixed scalar scores and a specified tie rule, a database can retain a heap of the best *k* records as scores arrive. A pairwise judge may place A ahead of B, B ahead of C, and C ahead of A. A sorting algorithm will still return an order, but its output may depend on which comparisons it happened to request.",
+        "Zhao and colleagues examine access paths for semantic ordering, including external merge sorting and budget-aware selection [@llm-order-by]. ListK studies how to combine partial listwise rankings using tournaments and multipivot selection or sorting [@arxiv-2603-17223]. Increasing the list size can reduce the number of requests while increasing the length and difficulty of each request. A query for a short list of candidates can tolerate mistakes far below the cutoff. A query that exposes the entire order cannot make the same concession.",
+        "For the service query, a ranking can direct the search for a witness even if the ranking itself is never shown. The relevant measure here is the position of the first suitable part. An ordering with poor agreement on the remaining parts can be quite effective for that purpose.",
+        {
+          "heading": "Grouping, reduction, and synthesis"
+        },
+        "An equality join and a grouping operation normally rely on the same equivalence relation. A pairwise judgment of similarity need not be transitive. If two reports both resemble a third, joining all three into one cluster by transitive closure is a substantive modeling choice. A representative-based procedure can yield another partition. A useful interface states whether the intended result is a graph of related records, a partition, or a set of overlapping topics.",
+        "Reduction raises a related issue. A count can be distributed over disjoint partitions and the partial counts added. A summary of two summaries can lose a rare exception that was visible in the original evidence. Consider a collection of largely successful repairs with one report of a safety hazard. To preserve the exception, the query might first extract possible hazards and retain their record identifiers, then summarize the remaining reports. This changes the intermediate schema to carry evidence that an ordinary summary could discard."
       ]
     },
     {
       "id": "planning",
-      "title": "Planning across operators",
+      "title": "Choosing a query plan",
       "blocks": [
-        "Optimizing each operator in isolation misses two kinds of interaction. An earlier operator changes the population seen by later operators. Separate operators can also share work, including data transformations, model state, and decisions made for earlier queries. Each form of sharing imposes its own conditions for reuse.",
+        "A physical method can be attractive in isolation and expensive in the plan that uses it. A filter changes the population seen by the next operator. A join can duplicate the arguments of a model call. An index can eliminate enough work to make the construction of a proxy uneconomical. These interactions make operator placement and method selection a joint problem.",
         {
-          "heading": "Order and conditional selectivity"
+          "heading": "The cost of a cascade"
         },
-        "Consider two deterministic predicates A and B in a conjunction. Suppose they cost a and b per input, respectively, and pass fractions s and t of their common input. If evaluation stops at the first rejection, the expected costs per row are a + sb and b + ta. Evaluating A first is preferable when a(1 − t) < b(1 − s). Under this model, the relevant quantity is cost per expected rejection. The comparison requires neither statistical independence nor equal selectivity.",
-        "For a third predicate, the optimizer needs the pass fraction among records that survived the preceding tests. A test for an undamaged charger may behave very differently among reports that already mention a charging failure. The per-record cost can also change if the remaining reports are unusually long. Larch studies learned ordering of semantic predicates, including a variant that predicts selectivities and uses dynamic programming to choose an order for each input row [@larch].",
-        "The simple comparison assumes that changing the order preserves each decision. A plan that inserts an earlier model’s explanation into a later prompt changes the evidence for the later predicate. Reordering this plan is a change to the inference procedure. Its quality must be examined alongside its cost.",
+        "Suppose *N* records reach a filter. A reference call costs *c* per record, a proxy costs *p* per record, and a fraction *f* of records still require the reference. Let *B* denote the additional cost of constructing and validating the proxy, counting a label used for two purposes only once. With all costs expressed in the same units, direct evaluation and the cascade cost",
         {
-          "heading": "Reuse within a query"
+          "equation": "cascade"
         },
-        "Repeated text offers opportunities below the level of a logical decision. Liu and colleagues reorder rows and fields to increase reuse of cached key and value vectors during inference [@relational-llm-optimization]. Kalypso makes the serving scheduler aware of dependencies in a query plan so that a later operator can use cached state before memory pressure evicts it [@kalypso]. The former changes which requests share a prefix. The latter changes the time between uses of that prefix.",
-        "A batch scheduler may favor reading many reports concurrently. A pipeline may favor finishing work on a small group of reports while their state remains resident. Both can execute the same number of model calls. Reporting only that number conceals the difference in recomputation, queueing time, and peak memory. A measurement of time to the first qualifying incident may also favor a different schedule from a measurement of time to the final count.",
-        "SemBaker explores another way to amortize work. It generates a local function for selected filters, maps, and joins and chooses between compiled and native execution [@sembaker]. A function that recognizes an explicit part-number format has a readily testable domain. A function that attempts to infer the cause of a failure from an unconstrained narrative needs a broader validation set. Deterministic execution of generated code still permits systematic error.",
+        "The cascade saves work only if the additional setup cost is smaller than the saving on the records it resolves, net of the proxy cost. In particular, if the per-record cost of the combined procedure is already at least *c*, a larger input cannot rescue it. The comparison assumes that the methods meet the same quality requirement.",
+        "Figure 4 illustrates the consequence for a query optimizer. Let one reference call cost one unit. The proxy costs 0.05 units per record, one fifth of the input requires a reference call, and setup costs 120 units. The two methods break even at 160 records. For 400 records the cascade costs 220 units. If a preceding inventory check leaves 80 records, the same method costs 140 units, compared with 80 for direct evaluation.",
         {
-          "heading": "Reuse across queries"
+          "figure": "crossover",
+          "caption": "Total work for the illustrative filter. A preceding selection can move the input from one side of the intersection to the other. The lines are consequences of Equation (2), with fixed costs and referral fraction. They are not measured system performance."
         },
-        "Suppose an earlier query identified reports that mention a charging problem. The current query asks which reports describe faults that a particular replacement would remedy. The earlier labels are informative even if neither predicate implies the other. A previous positive can guide the order of inspection without being accepted as a match.",
-        "SemViews uses prior labels and other signals to order records, then draws fresh stratified samples to certify the result against the reference procedure [@semviews]. SemReuse considers relationships between predicates, proposes decisions from materialized results, and audits the resulting rewrite, evaluating more records when needed [@semreuse]. Both separate the source of a suggested decision from the evidence used to certify the returned set. Their different uses of a view suggest measuring the cost of recovery when a prior predicate is only weakly related to the current one.",
+        "The referral fraction is a property of the input that remains. A filter on product family might retain the records with the shortest descriptions, or precisely those with unusual terminology. If the optimizer learns *f* before that filter, it needs a reason to believe that the estimate applies afterward. Cost estimates also depend on whether the model service prices requests, input tokens, output tokens, or reserved capacity.",
         {
-          "caption": "What a plan reuses and what must still be established",
-          "columns": ["Reusable object", "Potential saving", "Condition to examine"],
+          "heading": "Ordering predicates"
+        },
+        "Consider two deterministic predicates *A* and *B* in a conjunction. Suppose their costs per input are *a* and *b*, and their respective pass fractions on the same input are *s* and *t*. If evaluation stops on the first rejection, the expected costs of the two orders are",
+        {
+          "equation": "ordering"
+        },
+        "Evaluating *A* first is preferable when *a*(1 − *t*) is smaller than *b*(1 − *s*). For positive rejection rates this amounts to comparing the cost per expected rejection. Independence of the predicates is unnecessary for this two-way comparison. The first predicate’s marginal pass fraction is all that determines how often the other one runs.",
+        "With three predicates the comparison between the last two depends on the rows that survived the first. A test for an undamaged charger may pass much less often among reports that already mention a charging failure. The cost per record can also change as reports become longer. Hydro monitors UDF statistics and adapts predicate order and resource allocation [@arxiv-2403-14902]. Larch studies learned ordering of semantic predicates, including per-row planning using predicted selectivities [@larch]. These methods pay for observations or predictions in exchange for a more specific estimate of the remaining work.",
+        "Two qualifications matter. First, a parallel engine can submit both calls before either returns. This can shorten elapsed time even as it eliminates the saving from early rejection. Second, a planner might feed the explanation produced by the first model into the second prompt. Swapping the operators would then change the information available to each decision.",
+        {
+          "heading": "Placement around a join"
+        },
+        "Suppose a predicate examines only the incident report. One thousand reports join to a parts catalog. Only a hundred have an available part, and each of those joins to twenty parts. Applying the predicate first costs a thousand calls. Applying it after the join costs two thousand calls if each joined row is evaluated independently, but only a hundred calls if identical incident arguments are evaluated once. These counts assume that incident reports are distinct and the predicate is independent of the proposed part.",
+        "A third plan first projects the keys of families with stock and uses them to reduce the incident relation. It evaluates the predicate on the hundred surviving incidents, then joins the qualifying incidents to parts. This plan obtains the lower call count without first carrying every report through the two-thousand-row intermediate result. It requires an extra relational operation. The tradeoff depends on the width of the rows, available indexes, and whether the family relation is already materialized.",
+        "This is the setting studied by PLOP, which couples the cost of semantic inference with the cost of conventional relational processing [@plop]. Its analysis of deferred evaluation assumes function caching. The example explains why a rule aimed only at minimizing calls can still select a slow plan. It also explains why the same argument cannot simply be applied to `REMEDIES`, whose second argument varies with the part.",
+        {
+          "heading": "A cost model for the whole query"
+        },
+        "For a monetary budget, costs of requests and preprocessing can often be added. Elapsed time requires a model of dependency and concurrency. Two branches that run on separate workers may overlap. Two branches that contend for the same model server can slow each other down. The cost of a retry includes the work already performed and the possibility that the new response changes downstream cardinalities.",
+        "A useful plan comparison fixes the required output and quality criterion before comparing resource use. Among feasible plans an application may prefer minimum expected cost, a bound on tail latency, or a particular tradeoff between them. Reporting the alternatives that survive these constraints is more informative than collapsing money, seconds, and error into a score with unspecified weights."
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Execution and reuse",
+      "blocks": [
+        "The optimizer hands the execution layer a stream of work whose shape can change after every inference. A report with no plausible candidate may cause many probes. A report with an immediate match may cause only one. The model server sees requests of varying lengths competing for memory and computation. It may have little information about which request will release the next stage of the query.",
+        {
+          "heading": "Batching and scheduling"
+        },
+        "A database can issue requests concurrently, pack several inputs into a single request, or arrange inputs so the serving system can share computation. The three techniques reduce different costs. Concurrency hides waiting time. Packing amortizes instructions but places multiple examples in a shared context. Prefix reuse avoids recomputing a common prefix of a model’s input.",
+        "Consider ten reports, each of which may require a second probe. A scheduler that immediately submits every possible pair keeps many workers busy. If the first probe succeeds often, many of those requests do no useful work. A scheduler that issues one probe per incident and waits for every result before continuing may leave workers idle behind a single long request. A third scheduler can advance each incident independently, keeping a bounded number of unresolved probes in flight. The appropriate bound depends on how often the next result eliminates work.",
+        "IMLane separates AI function scheduling from database scheduling and uses process-level execution to address parallelism in Python-based functions [@imlane]. At the model-serving level, PagedAttention manages blocks of key and value state for attention [@arxiv-2309-06180]. SGLang uses a radix-tree organization to reuse cached prefixes across requests [@arxiv-2312-07104]. These mechanisms change the resources available to a physical plan even when the logical operator remains the same.",
+        "Liu and colleagues explore reordering rows and fields to increase prefix reuse in relational workloads [@relational-llm-optimization]. A fixed prompt followed by the same incident report and a different part description offers a long common prefix. Placing the part first instead favors sharing across incidents. The choice resembles choosing the outer relation of a nested-loop join. One difference is that changing the presentation order within a prompt may change the decision itself.",
+        "Kalypso gives the serving layer information about the semantic plan and schedules work in light of memory pressure and downstream demand [@kalypso]. A prefix has value only if a later request uses it before eviction. The engine may therefore prefer to advance one group of related requests before admitting another group. Measuring only the number of calls would miss this benefit.",
+        {
+          "heading": "What can a system reuse?"
+        },
+        "Table 3 distinguishes four objects that are sometimes described simply as a cache. A cache of an exact function value can eliminate a request. A cache of attention state can make the request cheaper. A learned implementation can avoid remote execution. A materialized set of prior decisions can guide a new search. Each object requires different metadata.",
+        {
+          "caption": "Objects retained across operator evaluations.",
+          "columns": ["Object", "Work avoided", "Condition to check"],
           "rows": [
             [
-              "Extracted attribute",
-              "Repeated reading of a report",
-              "The attribute retains the distinctions needed by each consumer."
+              "Extracted value",
+              "Reading the same evidence again",
+              "The relevant data and extraction specification agree."
             ],
             [
-              "Inference state",
-              "Computation on a shared input prefix",
-              "The serving configuration permits reuse and the state remains available."
+              "Attention state",
+              "Computing a shared prefix",
+              "The model, token sequence, and serving configuration permit reuse."
             ],
             [
               "Compiled function",
-              "Repeated interpretation of an instruction",
-              "The function handles the cases present in the target population."
+              "Interpreting a recurring instruction",
+              "The function remains valid on the current input domain."
             ],
             [
-              "Prior decisions",
-              "New reference calls",
-              "Evidence for the current predicate supports the requested error criterion."
+              "Prior labels",
+              "Obtaining new labels for every tuple",
+              "The reuse rule or its audit justifies decisions for this predicate."
             ]
           ]
-        }
+        },
+        "SemBaker generates local functions for selected filters, maps, and joins and chooses between compiled and native evaluation [@sembaker]. Recognizing an explicit part-number format provides a testable domain for a generated function. Inferring a failure mode from unconstrained prose requires broader validation. A deterministic function can reproduce the same mistake indefinitely.",
+        "Reuse across queries poses a further problem. Yesterday’s query asked whether a report described a charging fault. Today’s query asks whether a replacement socket would repair it. Yesterday’s labels may induce a useful order in which to examine reports. They do not settle the new predicate.",
+        "SemViews uses earlier labels and other signals to order records, then uses fresh stratified samples of reference labels to certify the result [@semviews]. SemReuse examines relationships between an incoming filter and materialized results, proposes which decisions to reuse, and audits the proposal [@semreuse]. The methods differ in what the old result contributes. In the first case it can guide where to look. In the second it can support provisional decisions about particular tuples. In both cases the cost of recovering from an unhelpful view belongs in a comparison.",
+        "A database that retains this evidence needs a policy for change. A corrected report invalidates a decision about that report. A revised prompt can affect decisions across the entire table. A new model snapshot can make earlier labels valuable for sampling while making them inappropriate as exact answers. Recording why a value may be reused is as important as recording what the value is."
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Approximation and guarantees",
+      "blocks": [
+        "The query in Section 2 admits two different approximations. An engine can evaluate every incident using an approximate matcher, or it can evaluate a sample of incidents carefully and estimate the total. The former changes the decisions. The latter changes how many decisions are observed. An implementation can do both, in which case its answer has two sources of error.",
+        {
+          "heading": "Estimating a count"
+        },
+        "Fix a family with *N* incidents. Choose *n* of them uniformly without replacement and determine for each sampled incident whether any suitable part exists. If *y* is the resulting zero-or-one indicator and *S* is the sample, an estimator for the total is",
+        {
+          "equation": "estimate"
+        },
+        "Each incident contributes its indicator with probability *n/N*. The scale factor therefore gives the correct total in expectation, provided that each sampled decision is correct for the target being estimated. For example, if a sample of 100 from 1,000 incidents contains 37 that qualify, the estimate is 370. Its uncertainty depends on the sampling design and the variation of the indicators. The estimate alone says little about either.",
+        "Sampling pairs instead is tempting because the join may already be producing a stream of them. In Figure 1, three of the five matching pairs come from the first incident. A uniform sample of matching pairs therefore draws that incident with probability three fifths, while each of the other qualifying incidents has probability one fifth. Counting distinct identifiers in a sample and expanding by the inverse pair sampling rate generally gives a biased estimate. The required inclusion probability is for an incident to appear at least once.",
+        "Stratification can improve precision. UQE describes clustering embeddings, sampling within the resulting groups, and combining group estimates with weights determined by their population sizes [@uqe]. ABae uses a proxy to construct strata and pilot observations to allocate effort for expensive aggregate queries [@ref-120601be24c4]. For a warranty database, product family and the age of the report might already define useful strata. A learned representation earns its cost only if it provides enough additional information about variation within the groups.",
+        {
+          "heading": "Returning a set"
+        },
+        "A technician who needs the identifiers of individual incidents cannot act on an estimated total. Approximate selection instead seeks a set with suitable precision or recall. Earlier work on selection with proxies develops procedures for obtaining these guarantees using a limited number of expensive reference decisions [@ref-c1f091aed610]. The population being audited and the definition of a correct label are essential parts of the guarantee.",
+        "For a proposed output, checking a sample of returned records gives information about false positives. It supplies no direct evidence about qualifying records in the rejected region. A high-recall claim therefore needs information about the rejected region as well. If a retrieval stage discarded candidates before the audit population was defined, the guarantee may apply only to the surviving candidates.",
+        "The effect is particularly sharp for existential queries. Removing one of three good repairs for an incident may have no visible effect. Removing a unique repair eliminates the incident. Conversely, a single false positive is sufficient to add an incident that has no valid repair. Pairwise error rates do not determine the resulting error on the set of incidents.",
+        {
+          "heading": "Uncertainty in the reference"
+        },
+        "For an incident with an incomplete diagnosis, a technician might legitimately defer judgment. A database can retain a third state and report two counts. The lower count includes incidents with a confirmed matching part. The upper count adds incidents with no confirmed match and at least one unresolved candidate. This is a range of possible answers under the available evidence. It is distinct from a confidence interval obtained by sampling a well-defined population.",
+        "A similar distinction applies to repeated inference. Suppose an audit estimates a count relative to one fixed set of model decisions. Increasing the audit sample can narrow the sampling interval. It cannot establish whether a different execution of the same model would produce the same target. An evaluation that samples inputs and reruns models should report both sources of variation separately."
       ]
     },
     {
       "id": "evaluation",
-      "title": "Evaluating a query plan",
+      "title": "Reading the experimental evidence",
       "blocks": [
-        "A measured disagreement at the end of a pipeline can arise in query generation, evidence selection, model inference, or conventional relational logic. A useful experiment states which stages are fixed and which are under comparison. The distinction determines what one may infer from a difference in scores.",
+        "A statement that two engines disagree on a query is hard to interpret without knowing where the disagreement occurred. One system may have translated the question into a different predicate. Another may have dropped a relevant document at retrieval. A third may have found the document and classified it differently. These failures call for different experiments.",
         {
           "heading": "What the benchmarks measure"
         },
-        "SemBench varies application scenarios, modalities, and operators across engines [@sembench]. LROBench includes single-operator and multi-operator workloads, allowing a comparison of implementation choices at different levels of composition [@lrobench]. UDA-Bench provides manually constructed relational views of document collections as a basis for evaluating analytical queries [@uda-bench]. The first two help distinguish behavior across engines and operators. The third offers a way to trace an incorrect aggregate back to a value that should have been extracted.",
-        "Spider 2.0-AIFunc studies whether a system can produce SQL workflows that invoke AI functions [@spider2-aifunc]. The generated predicate may be wrong even when the engine evaluates it as intended. Conversely, two executions of a well-formed predicate may disagree. Alrashed and colleagues propose evaluating relational logic and AI operations separately for this reason [@stochastic-shift]. A study of execution efficiency should fix the query or explicitly account for variation in the generated program.",
+        "SemBench varies scenarios, modalities, and operators [@sembench]. Its workloads include tasks over text, images, and audio, which makes it possible to ask which parts of a system carry over from one modality to another. LROBench isolates individual operator choices as well as their composition. Its authors report 290 single-operator and 60 multi-operator queries over 27 databases [@lrobench]. A discrepancy that appears only after composition is a reason to inspect the intermediate relations.",
+        "UDA-Bench supplies manually constructed relational views of document collections [@uda-bench]. This design makes it possible to ask how errors in recovering attributes affect the queries that consume them. A wrong value in a column unused by the workload may have no effect on the measured answers. An error in a grouping key can affect multiple output rows.",
+        "Spider 2.0-AIFunc examines whether a system can produce SQL that invokes AI functions [@spider2-aifunc]. VectorSQLBench considers the joint use of SQL and vector search [@vectorsqlbench]. Alrashed and colleagues examine how to assess generated queries when AI operations can return different but acceptable values [@stochastic-shift]. Here the system is responsible for constructing a program. An experiment on physical plans usually holds that program fixed.",
+        "Table 4 gives a sequence of experiments for the running query. Each row changes one decision and holds others fixed. The sequence also locates missing evidence. Without a set of known candidate pairs, for instance, an end-to-end score cannot reveal whether the index or the verifier lost the last valid repair.",
         {
-          "caption": "Experimental comparisons for the repair query",
+          "caption": "A protocol for comparing implementations of the repair query.",
           "columns": ["Question", "Hold fixed", "Measure"],
           "rows": [
             [
-              "Was the question translated correctly?",
-              "Database, task description, interpretation of missing values",
-              "Grouping, multiplicities, predicate meaning, and treatment of uncertainty"
+              "Did the system express the right query?",
+              "Schema, question, and example data",
+              "Grouping key, treatment of duplicates, and meaning of the predicate"
             ],
             [
-              "Which matcher is preferable?",
-              "Input pairs, labels, and decision policy",
-              "Precision and recall by family, calls, and cost per pair"
+              "Did it retain the evidence?",
+              "Available parts and a labeled match relation",
+              "Pair recall, incident coverage, and number of pairs examined"
             ],
             [
-              "Did pruning help?",
-              "Verification procedure and underlying population",
-              "Candidate coverage, distinct incidents recovered, and verification work"
+              "Did it make the right decisions?",
+              "Candidate pairs, instructions, and reference labels",
+              "Precision and recall by family, abstentions, and errors on rare faults"
             ],
             [
-              "Which plan serves the analyst?",
-              "Requested output, data snapshot, and budget",
-              "Count error by family, latency distribution, total cost, and variation across runs"
+              "Did the plan improve the result?",
+              "Requested output, snapshot, and resource budget",
+              "Count error, response time distribution, and total cost across runs"
             ]
           ]
         },
         {
-          "heading": "From row decisions to an aggregate"
+          "heading": "Comparing costs at a specified quality"
         },
-        "With a fixed reference set of qualifying incidents, the signed error of the count equals the number of falsely included incidents minus the number of missed incidents. One of each leaves the count unchanged. If the errors occur in different families, the total still agrees while both group counts are wrong. Comparing only the grand total rewards cancellation. Comparing only exact agreement of all groups, on the other hand, conceals the magnitude of the differences.",
-        "If the analyst accepts an estimate, the engine can sample incidents within each family and test for the existence of a suitable part for each sampled incident. Under simple random sampling of incidents and exact decisions, multiplying the observed qualifying fraction by the family size gives an unbiased estimate of the count. Uniform sampling of matched pairs instead gives incidents with many suitable parts more opportunities for selection. Estimating the number of distinct incidents from such a sample requires accounting for that multiplicity.",
-        "Sampling uncertainty and inference error therefore enter at different stages. A narrow interval for the proportion of incidents that a model accepts can coexist with a substantial discrepancy from expert assessments. A report should identify the source of labels, the population represented by the sample, and any approximation made in resolving each sampled incident.",
+        "For a cascade, record the cost of training, calibration, calls to both models, and any extra verification. For an index, report the cost of construction and maintenance and the number of queries over which that cost is spread. For a materialized result, separate a cold start from a workload in which earlier queries have already paid for labels. The best plan for a repeated dashboard can be a poor choice for an analyst’s first question.",
+        "An informative report gives several operating points. For the repair query, one can vary the candidate budget and plot the resulting incident recall against cost. If one plan retrieves more witnesses for frequent faults and another covers more rare faults, their overall recall may coincide. Reporting recall by family and the number of families with no retrieved witnesses helps explain the difference.",
         {
-          "heading": "Variation and reproducibility"
+          "heading": "Repeated execution"
         },
-        "Hassanzadeh and Subramanian report changes in row-level decisions and final answers across repeated executions of benchmark workloads, including at temperature zero [@run-to-run-variance]. The structure of a query helps explain why those two measures can diverge. If each of k independent decisions changes with probability q, the probability that at least one changes is 1 − (1 − q)^k. A result exposing every decision can change whenever one does. An existence test with several witnesses can remain true after most of them disappear.",
-        "For a plan comparison, retain the data snapshot and query, model identifiers, prompts, decoding settings, and cache policy. Record the input and output cardinalities of expensive stages, including rejected candidates where feasible. Charge tuning, sampling, validation, and retries to the plan that incurred them. Report cold and warm executions separately and repeat the comparison on the same inputs. Paired differences by query preserve information that disappears when results are averaged over unlike tasks.",
-        "A practical comparison first specifies a minimum acceptable quality for the requested output. Among plans that meet it, the remaining choices trade monetary cost against response time. A plan that occasionally violates the requirement should be distinguished from one that always meets it on the observed runs, even when their mean quality is identical. Establishing a bound for future runs is a further statistical question."
+        "Hassanzadeh and Subramanian re-executed text and tabular benchmark workloads and examined changes in individual decisions and final answers [@run-to-run-variance]. Across the models in their study, they report that 0.07% to 10.2% of rows changed their operator output over five executions at temperature zero. That figure describes variation over a set of runs. It is neither an error rate against human labels nor a probability of disagreement between a particular pair of runs.",
+        "Consider two runs in which each of *k* exposed decisions differs independently with probability *q*. The probability that at least one differs is",
+        {
+          "equation": "variation"
+        },
+        "With a per-decision probability of 0.01 and 100 decisions the probability is about 0.63. A result listing all 100 labels displays every change. A count may hide offsetting changes, and an existence test may survive the loss of several witnesses. The calculation assumes independence for illustration. Repeated values, shared prompts, and model updates can correlate errors.",
+        "A practical evaluation records the query, data snapshot, model identifier, decoding settings, prompt, execution plan, and cache policy. It compares systems on the same inputs, repeats the runs, and records both row-level changes and the distribution of final answers. When the application cannot retain raw evidence, it can often retain version identifiers and aggregate counts at each stage. A record of rejected candidates is especially useful when the disputed result is an omission."
       ]
     },
     {
@@ -244,28 +406,33 @@
       "title": "Open research questions",
       "blocks": [
         {
-          "heading": "Which rewrites preserve the observable result?"
+          "heading": "Which transformations preserve a query?"
         },
-        "A semantic operator can be modeled as a fixed function, a random procedure, or a set of admissible answers. These models support different rewrite rules. Duplicating an expression in a relational plan is harmless for a pure function. Duplicating an inference call can draw two different labels for the same incident. An algebra for such plans must specify when two occurrences share a decision and whether equivalence concerns a particular result, a distribution, or a task-level measure.",
+        "Consider a rewrite that evaluates a predicate once for every distinct argument and joins the result back to the original rows. For a deterministic function this removes repeated work. For an independently sampled procedure it also forces all equal arguments to receive the same decision. The expected count can remain unchanged while its variance increases. A query language could specify whether equal inputs must share a decision, whether repeated decisions are independent, or whether only a property of the output distribution matters. A useful algebra would identify the rewrites valid under each specification.",
         {
-          "heading": "How should an optimizer allocate an error budget?"
+          "heading": "What statistics should an optimizer collect?"
         },
-        "An error constraint on the final count does not uniquely determine appropriate thresholds for retrieval, verification, and aggregation. In the repair example, a missed pair matters most when it is the only witness for an incident. Estimating the distribution of witnesses by family could direct verification toward consequential decisions. A central difficulty is learning this distribution without paying for the exhaustive join that the optimizer seeks to avoid.",
+        "For the repair query, the number of matches per incident and the positions of the first witnesses predict the cost of an existence test. The fraction of qualifying pairs alone is insufficient. It remains to determine which of these statistics can be estimated cheaply, reused across related predicates, and corrected after an upstream selection. A promising experiment would hold pair selectivity fixed, vary the concentration of witnesses, and measure how often an optimizer changes its choice of join method.",
         {
-          "heading": "What evidence survives a change in the workload?"
+          "heading": "How should quality constraints be allocated?"
         },
-        "A stored decision may depend on the data snapshot, the prompt, the supplied context, and the model version. The system could record these dependencies with each materialized result, then distinguish changes that invalidate a decision from changes that only weaken its value as a predictor. An informative experiment would vary the predicate, the data, and the inference procedure separately and measure the cost of establishing the requested quality again.",
+        "A bound on the error of a final count does not prescribe a recall target for each operator. An overlooked part matters most when it is the sole remedy. A plan could use a small audit to identify families with many single-witness incidents and direct further verification to them. The statistical problem is to retain a valid bound while the system uses the same observations to choose where to spend its remaining budget.",
         {
-          "heading": "How can a plan explain an omission?"
+          "heading": "How should computation be shared over time?"
         },
-        "A witness can explain why an incident was counted. Explaining its absence may require a record of the family filter, retrieval cutoff, model abstentions, and any decisions inherited from earlier queries. Storing all rejected pairs would negate much of the benefit of candidate pruning. Compact evidence for negative decisions, together with a way to inspect a representative sample of excluded cases, remains a useful target for system design."
+        "A workload of related queries provides opportunities for view selection, model specialization, and common subexpression elimination. The value of a stored decision depends on how the data, prompts, and model versions change. An experiment that replays a workload in chronological order can measure the value of a view at each reuse, the cost of checking it, and the work needed after a change in the underlying collection.",
+        {
+          "heading": "What explains an absent answer?"
+        },
+        "For a returned incident, an engine can show a proposed repair and the evidence supporting it. To explain an omission, it may have to establish which candidates existed, which were screened out, which were tested, and whether a call failed. Storing that information for every rejected pair can approach the cost of the computation the index was intended to avoid. Compact evidence for entire rejected groups, together with a way to inspect representative exceptions, would make an important class of failures easier to diagnose."
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
       "blocks": [
-        "In the repair query, an analyst asking for suitable pairs, an analyst asking for incidents with at least one match, and an analyst asking for an estimated count can all use the same semantic predicate. Their plans can legitimately perform different amounts of work. Pair enumeration requires coverage of the relation, existence permits termination at a witness, and estimation permits sampling at the appropriate unit. This distinction gives a practical basis for comparing semantic query processing engines. Specify the result the analyst will observe, identify the decisions a plan avoids or shares, and examine the evidence that those choices preserve the required property of the result."
+        "The repair engineer’s question required one witness per qualifying incident. Enumerating all pairs, finding the first witness, and estimating a population total respond to three distinct information needs. The example also exposes a limit of operator-level evaluation. A plan can retain three of five matching pairs and return either one incident or all three.",
+        "For a system designer the first step is to specify what the consumer of an operator can observe. That specification determines which work can be avoided exactly, which substitutions require validation, and which statistics belong in a cost model. For an experimenter it identifies the unit on which to measure quality. In an SQPE the relation between these two decisions runs from the logical query through the physical plan to the evidence offered with the answer."
       ]
     }
   ],

@@ -12,13 +12,12 @@ export async function verifyDeployment(directory, base = 'https://sqpe.dev', req
   const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile() && !entry.name.startsWith('_'))
     .map((entry) => resolve(entry.parentPath, entry.name).slice(resolve(directory).length + 1));
-  const pdfs = files.filter((p) => /^survey\/editions\/\d{4}-\d{2}-\d{2}\.pdf$/.test(p));
-  assert.ok(pdfs.length, 'Incomplete build: missing survey PDF');
+  assert.ok(files.includes('survey/survey.pdf'), 'Incomplete build: missing survey PDF');
+  assert.equal(files.filter((file) => /\.pdf$/i.test(file)).length, 1, 'Unexpected PDF in build');
   for (const required of [
     'survey/index.html',
     'survey.css',
     'survey/survey.bib',
-    ...pdfs.map((p) => p.slice(0, -3) + 'bib'),
     'index.html',
     '404.html',
     'people/index.html',

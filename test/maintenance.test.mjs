@@ -173,7 +173,7 @@ test('production verification rejects wrong status or bytes and checks the 404 p
   assert.equal(productionPath('newsletter/2026-12-06/index.html'), '/newsletter/2026-12-06/');
   const directory = await mkdtemp(join(tmpdir(), 'sqpe-verification-'));
   try {
-    await mkdir(join(directory, 'survey/editions'), { recursive: true });
+    await mkdir(join(directory, 'survey'), { recursive: true });
     await mkdir(join(directory, 'newsletter'));
     await mkdir(join(directory, 'people'));
     for (const file of [
@@ -183,8 +183,7 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       'survey/index.html',
       'survey.css',
       'survey/survey.bib',
-      'survey/editions/2026-12-24.pdf',
-      'survey/editions/2026-12-24.bib',
+      'survey/survey.pdf',
       'people/index.html',
       'people/data.json',
       'sitemap.xml',
@@ -202,7 +201,7 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       return new Response(path, { status: path === '404.html' ? 404 : 200 });
     };
     await verifyDeployment(directory, 'https://example.test', request);
-    const edition = 'survey/editions/2026-12-24.pdf';
+    const edition = 'survey/survey.pdf';
     await rm(join(directory, edition));
     await assert.rejects(
       verifyDeployment(directory, 'https://example.test', request),
@@ -227,7 +226,6 @@ test('production verification rejects wrong status or bytes and checks the 404 p
       'survey/index.html',
       'survey.css',
       'survey/survey.bib',
-      'survey/editions/2026-12-24.bib',
     ]) {
       await rm(join(directory, file));
       let requests = 0;

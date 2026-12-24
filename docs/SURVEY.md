@@ -1,31 +1,44 @@
 # Survey maintenance
 
-The Tuesday and Friday site reviews maintain a working survey in `references/state-of-the-art.md` and a separately edited [survey article](https://sqpe.dev/survey/) in `survey/article.json`. The active schedule reads [the publication procedure](CLOUD-MAINTENANCE.md) from current main. A completed site review produces one dated PDF even if the article is unchanged. Sunday newsletter checks preserve both sources and the entire archive.
+The Tuesday and Friday site reviews maintain a working survey in `references/state-of-the-art.md` and a separately edited [survey article](https://sqpe.dev/survey/) in `survey/article.json`. The active schedule reads [the publication procedure](CLOUD-MAINTENANCE.md) from current main. A completed site review updates the single PDF in place even if the article is unchanged. Sunday newsletter checks preserve both sources, the PDF and its date.
 
 ## Public article
 
+Write for a reader who understands relations and physical plans. Use the working survey to identify questions and primary evidence. Motivate each new technique with the database decision it changes. Explain its assumptions, the work it saves, and one case in which its cost or result differs from an alternative. Revisit the example from the introduction when comparing a join with a semijoin, a proxy with direct evaluation, or a set with an estimated count. Distinguish calculations on illustrative data from measurements in the literature.
+
+Maintain the journal structure, numbered sections, equations, worked SQL and informative figures. State the inference from each figure in the text. Keep labels readable at the final column width and distinguish marks without relying on color. Preserve the editor credit. This is an independent sqpe.dev publication.
+
 Assess new evidence against the article’s scope and selection criteria. Revise comparisons when a result changes the conditions under which a technique applies, what it costs or how it can be evaluated. Keep the running example consistent across sections. Attribute empirical findings, state the evidence inspected and distinguish the article’s own examples from published results. Retain the exact titles of cited works. Update the disclosure when appropriate.
 
-The article source contains the title, ordered editors, abstract, keywords, sections and disclosure. Section blocks are paragraphs, subheadings, code listings or three-column tables. Cite papers in paragraphs with `[@catalog-id]`, for example `[@lotus]`. Numbering follows first mention. For a new citation, check the primary source, the catalog record and the paper’s complete byline in People. Preserve existing section IDs and references during routine reviews. Changes to the editor list or title require a separate editorial revision. Each editor has `given` and `family` fields and an optional `personId` for the People link.
+The article source contains the title, ordered editors, abstract, keywords, sections and disclosure. Section blocks are paragraphs, subheadings, code listings, three-column tables, figures or equations. Cite papers in paragraphs or table cells with `[@catalog-id]`, for example `[@lotus]`. Numbering follows first mention. The foundational references in `survey/sources.json` supplement the catalog. Its checked URLs identify individual versions verified for this article. Drawings and equations in `scripts/survey-figures.mjs` supply both the web view and LaTeX. For a new citation, check the primary source, the catalog record and the paper’s complete byline in People. Preserve existing section IDs and references during routine reviews. Changes to the editor list or title require a separate editorial revision. Each editor has `given` and `family` fields and an optional `personId` for the People link.
 
 Every proposal includes the article and a separate `report.article` with `status` (`updated` or `unchanged`), `summary` and `sources`. For revisions, use checked primary URLs from the main source report and include the source of each new citation. Leave the source unchanged when the evidence warrants no revision. The article’s last-updated date identifies the edition. When the text and bibliography are unchanged, the page and PDF also give the date of the last revision.
 
-## Edition archive
+## Publishing one PDF
 
-Only publication needs Python. In the clean publication checkout, use Python 3 with the pinned ReportLab version. An existing interpreter with that version can be selected via `SURVEY_PYTHON`. Otherwise prepare a temporary environment in the same shell.
+Use the [file history](https://github.com/sqpe-dev/sqpe.dev/commits/main/survey/survey.pdf) to retrieve earlier versions. Commit exactly one PDF at `survey/survey.pdf`. Never add dates to filenames or maintain a second archive. The stable public paths are `/survey/survey.pdf` and `/survey/survey.bib`. The BibTeX lists the editors and records the full last-updated date.
+
+For publication, use Node.js 22 or later and [Tectonic](https://tectonic-typesetting.github.io/book/latest/installation/index.html) on PATH. The current layout was tested with Tectonic 0.17.0. Check with `tectonic --version`. If needed, install the official prebuilt executable for the runner in a temporary directory on PATH. On Linux x86-64, the following uses the release’s published checksum and installs without administrator privileges.
 
 ```sh
-survey_env="$(mktemp -d)"
-python3 -m venv "$survey_env"
-export SURVEY_PYTHON="$survey_env/bin/python"
-"$SURVEY_PYTHON" -m pip install -r scripts/survey-requirements.txt
+texdir="$(mktemp -d)"
+release="$(gh api repos/tectonic-typesetting/tectonic/releases/latest --jq .tag_name)"
+asset="$(gh api "repos/tectonic-typesetting/tectonic/releases/tags/$release" --jq '.assets[].name | select(endswith("-x86_64-unknown-linux-gnu.tar.gz"))')"
+gh release download "$release" --repo tectonic-typesetting/tectonic --pattern "$asset" --dir "$texdir"
+digest="$(gh api "repos/tectonic-typesetting/tectonic/releases/tags/$release" --jq ".assets[] | select(.name == \"$asset\") | .digest")"
+printf '%s  %s\n' "${digest#sha256:}" "$texdir/$asset" | sha256sum --check - &&
+  tar -xzf "$texdir/$asset" -C "$texdir" tectonic &&
+  export PATH="$texdir:$PATH"
+tectonic --version
 ```
 
-For a scheduled site review, `scripts/maintenance.mjs accept` renders the edition after validation. It reads the accepted source and verified bylines, writes `survey/editions/YYYY-MM-DD.pdf` and updates `survey/publication.json` with the title, editors, hashes and current reference list. Publication takes the review date in America/New_York. The importer ignores any proposed PDFs or publication record. An identical same-day retry reuses the PDF. Earlier dates and changes to an existing edition are rejected.
+The first compilation needs the TeX bundle for `acmart`, TikZ, listings and tables. Keep standard network and certificate settings. With a populated cache, `SURVEY_TEX_OFFLINE=1` limits compilation to cached resources. Ordinary builds, tests and deployment use the committed PDF and require no TeX installation. If typesetting or review fails, retain the previous publication and report the failure. Never substitute a generic document.
 
-For an editorial release outside scheduled maintenance, use `npm run survey:publish -- YYYY-MM-DD` with the actual publication date after editing the source. Run `npx prettier --write survey/article.json survey/publication.json` and `npm run check`. Inspect the article and rendered PDF before committing both JSON files and the new dated PDF together. Publish corrections in a subsequent edition.
+For scheduled site reviews, `scripts/maintenance.mjs accept` runs the LaTeX renderer after validating the proposal. It uses the accepted article and checked bylines. Proposals cannot supply a PDF or publication record. The date is the review date in America/New_York. Identical same-day retries reuse the file. Earlier dates are rejected. An editorial correction can replace the file on the same day. Git retains the earlier revision.
 
-Ordinary builds verify the archived PDFs, check that the current article and frozen references match the latest edition, and generate the HTML and BibTeX without Python or network access. Each edition has permanent paths `/survey/editions/YYYY-MM-DD.pdf` and `/survey/editions/YYYY-MM-DD.bib`. The current citation is also available at `/survey/survey.bib`. Git preserves the source and bibliography for each publication. The deployment check compares the complete archive and the current article with production.
+For a separate editorial release, edit `survey/article.json` and run `npm run survey:publish -- YYYY-MM-DD` using the actual date. Format the article and `survey/publication.json` with Prettier. Run `npm run check`. The build compares the article, references, LaTeX source and PDF against the publication record. It generates the web article and BibTeX using that same record.
+
+Review the PDF before committing. Render all pages at reading size, for example with `pdftoppm -scale-to 1450 -png survey/survey.pdf "$texdir/page"`. Inspect both columns, floats, diagram labels, captions, section breaks, mathematical symbols, links, references and the balance of the last page. Recompute worked examples. Check the page on a phone-sized viewport and a desktop, including the contents, navigation, figures, citation and file history. Confirm that editor names and dates agree in all three formats. Commit the sources, publication record and single PDF together. Production verification compares the deployed bytes with the checked build.
 
 ## Working survey
 

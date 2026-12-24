@@ -425,11 +425,12 @@ async function main() {
       const { pendingPublication } = await readState();
       const editionFiles = [];
       if (pendingPublication?.operation === 'site') {
-        const { editions } = await json(resolve(site, publicationPath));
-        const { date } = editions.at(-1);
+        const {
+          current: { date },
+        } = await json(resolve(site, publicationPath));
         assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
         assert.equal(date, pendingPublication.date, 'Site review is missing its survey edition');
-        editionFiles.push(articlePath, publicationPath, pdfPath(date));
+        editionFiles.push(articlePath, publicationPath, pdfPath);
       }
       await output(
         'site_sha',

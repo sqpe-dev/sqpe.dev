@@ -69,7 +69,7 @@ await cp('public', 'dist', {
 await cp('src/styles.css', 'dist/styles.css');
 await cp('src/app.js', 'dist/app.js');
 const survey = await buildSurvey();
-const surveyPDF = 'https://sqpe.dev/' + pdfPath(survey.current.date);
+const surveyPDF = 'https://sqpe.dev/' + pdfPath;
 const surveyLinks = `<link rel="stylesheet" href="/survey.css">
         <link rel="alternate" type="application/pdf" href="${surveyPDF}">
         <link rel="alternate" type="application/x-bibtex" href="/survey/survey.bib">
@@ -119,7 +119,7 @@ function structuredData(title, desc, path) {
       headline: survey.article.title,
       abstract: survey.article.abstract,
       inLanguage: 'en',
-      datePublished: survey.editions[0].date,
+      datePublished: survey.current.published,
       dateModified: survey.current.date,
       editor: survey.article.editors.map((e) => ({ '@type': 'Person', name: editorName(e) })),
       encoding: {
@@ -1101,7 +1101,7 @@ await cp('src/survey.css', 'dist/survey.css');
 await page(
   '/survey/',
   survey.article.title,
-  'A survey of semantic operators, query plans, inference costs, and evaluation in semantic query processing engines, with dated PDF editions and BibTeX citations.',
+  'A survey of semantic operators, query plans, inference costs, and evaluation in semantic query processing engines, with an illustrated PDF, revision history, and BibTeX citation.',
   surveyPage(survey, esc),
 );
 

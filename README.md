@@ -4,7 +4,7 @@
 
 A reference site for semantic query processing: research engines, semantic operators, optimization methods, and evaluation. The site combines explanatory articles with source-linked profiles and a searchable bibliography.
 
-The [survey](https://sqpe.dev/survey/) compares query semantics, execution strategies and evaluation methods. Each completed site review publishes a [dated PDF](survey/editions/) and a BibTeX entry for that edition. See [survey maintenance](docs/SURVEY.md) for the editorial procedure and PDF dependencies.
+The [survey](https://sqpe.dev/survey/) compares query semantics, execution strategies and evaluation methods. Each completed site review replaces [survey.pdf](survey/survey.pdf) and dates its BibTeX citation. [Git history](https://github.com/sqpe-dev/sqpe.dev/commits/main/survey/survey.pdf) retains earlier revisions. See [survey maintenance](docs/SURVEY.md) for the editorial procedure and PDF dependencies.
 
 The [newsletter](https://sqpe.dev/newsletter/) provides dated research and industry reports with an [Atom feed](https://sqpe.dev/newsletter/feed.xml). Sources are checked weekly; issues are published when at least three substantive developments, including one directly relevant to semantic query processing, have accumulated. See [newsletter maintenance](docs/NEWSLETTER.md) for source verification and publication, and [hosted maintenance](docs/AUTOMATION.md) for the twice-weekly site review and weekly newsletter checks, credentials and activation checks.
 
@@ -50,7 +50,7 @@ The checks cover catalog integrity, citation provenance, safe source URLs, gener
 | `test/`                        | Content, rendering, and validation checks                    |
 | `docs/`                        | Design, deployment verification, and release documentation   |
 | `references/`                  | Working survey and sources for catalog reconciliation        |
-| `survey/`                      | Public article, publication record and archived PDFs         |
+| `survey/`                      | Public article, publication record and one LaTeX PDF         |
 
 ## Updating the catalog
 
