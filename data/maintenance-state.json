@@ -207,10 +207,7 @@
     "survey": {
       "status": "unchanged",
       "summary": "The newsletter review preserves the December 8 survey. The CSVStorm paper adds adjacent evidence about reconstructing tables before query execution.",
-      "sources": [
-        "https://arxiv.org/abs/2612.13274",
-        "https://arxiv.org/abs/2612.10198"
-      ]
+      "sources": ["https://arxiv.org/abs/2612.13274", "https://arxiv.org/abs/2612.10198"]
     }
   },
   "pendingPublication": {

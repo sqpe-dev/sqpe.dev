@@ -228,11 +228,8 @@ export async function buildSurvey(root = site) {
   const current = editions.at(-1);
   assert.ok(current, 'Publish the first survey edition before building');
   const { article, ids } = numberArticle(await json(resolve(root, articlePath)));
-  assert.deepEqual(
-    references.map((r) => r.id),
-    ids,
-    'Survey reference order changed',
-  );
+  const referenceIds = references.map((r) => r.id);
+  assert.deepEqual(referenceIds, ids, 'Survey reference order changed');
   for (const r of references) assert.equal(new URL(r.url).protocol, 'https:');
   assert.deepEqual(current.editors, article.editors);
   assert.equal(current.title, article.title);

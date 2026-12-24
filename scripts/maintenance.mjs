@@ -473,11 +473,10 @@ async function main() {
       maintenance.lastVerifiedAt = new Date().toISOString();
       maintenance.lastVerifiedCommit = head(site);
       await save(resolve(site, 'data/maintenance-state.json'), maintenance);
-      commitAndPush(
-        site,
-        ['data/newsletter-state.json', 'data/maintenance-state.json'],
-        'Record verified production publication',
-      );
+      const stateFiles = ['data/newsletter-state.json', 'data/maintenance-state.json'];
+      const prettier = resolve(site, 'node_modules/.bin/prettier');
+      execFileSync(prettier, ['--write', ...stateFiles], { cwd: site });
+      commitAndPush(site, stateFiles, 'Record verified production publication');
       console.log('Production matches the checked build; publication state persisted.');
       break;
     }
