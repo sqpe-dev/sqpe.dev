@@ -95,7 +95,10 @@ function referencesFor(ids, records, people) {
     const work = people.works.find((w) => w.kind === 'paper' && w.catalogIds.includes(id));
     assert.ok(record?.verifiedDate && work, 'Survey needs a verified paper and byline: ' + id);
     assert.ok(isText(work.title) && work.authors.length);
-    assert.ok(work.authors.every((a) => isText(a.name)), 'Missing survey byline: ' + id);
+    assert.ok(
+      work.authors.every((a) => isText(a.name)),
+      'Missing survey byline: ' + id,
+    );
     assert.equal(new URL(work.url).protocol, 'https:');
     return {
       id,
