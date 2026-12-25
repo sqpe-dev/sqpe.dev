@@ -1047,8 +1047,8 @@
       "Model serving",
       "Batch analytics"
     ],
-    "verifiedDate": "2026-10-23",
-    "evidence": "Vendor documentation reviewed",
+    "verifiedDate": "2026-12-25",
+    "evidence": "SQL function reference, asynchronous batch API and dated release notes checked.",
     "caveat": "Requires a supported runtime or SQL environment, region and endpoint permissions; not available on Databricks SQL Classic. No optimizer equivalence with research engines is implied.",
     "profile": true,
     "sourceType": "Product documentation",
@@ -1067,6 +1067,14 @@
       {
         "label": "Databricks extraction updates — dated announcement",
         "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october"
+      },
+      {
+        "label": "December asynchronous API release",
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available"
+      },
+      {
+        "label": "Asynchronous batch API",
+        "url": "https://docs.databricks.com/api/ai-functions/v1/batch"
       }
     ]
   },
@@ -1599,10 +1607,10 @@
     "category": "Operator-specific optimizer and query-centric workflow papers",
     "sourceType": "Research paper",
     "relevance": "Related methods and background",
-    "reviewStatus": "Metadata pending verification",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-25",
+    "evidence": "Primary publication record, abstract and byline checked.",
     "tags": [],
     "aliases": [],
     "provenance": [
@@ -1614,7 +1622,8 @@
       }
     ],
     "publicationDate": "2025-10-09",
-    "publicationDateSource": "https://arxiv.org/abs/2510.08489"
+    "publicationDateSource": "https://arxiv.org/abs/2510.08489",
+    "summary": "Trummer batches rows from both join inputs into a prompt and asks the model to identify matching pairs. The choice of block sizes accounts for both input and output limits. An adaptive variant addresses uncertainty about how many pairs will match."
   },
   {
     "id": "arxiv-2505-14661",
@@ -1625,10 +1634,10 @@
     "category": "Operator-specific optimizer and query-centric workflow papers",
     "sourceType": "Research paper",
     "relevance": "Related methods and background",
-    "reviewStatus": "Metadata pending verification",
+    "reviewStatus": "Publication record checked",
     "profile": false,
-    "verifiedDate": null,
-    "evidence": "Imported reference; metadata not independently checked",
+    "verifiedDate": "2026-12-25",
+    "evidence": "Primary publication record, abstract and byline checked.",
     "tags": [],
     "aliases": [],
     "provenance": [
@@ -1637,10 +1646,18 @@
         "line": 2051,
         "section": "Operator-specific optimizer and query-centric workflow papers",
         "citation": "[Abacus: A Cost-Based Optimizer for Semantic Operator Systems](https://arxiv.org/abs/2505.14661). Konstantinos Chasialis, Yannis Foufoulas, Alkis Simitsis, Yannis Ioannidis, Samuel Madden, Michael Cafarella. 2025."
+      },
+      {
+        "citation": "Abacus: A Cost-Based Optimizer for Semantic Operator Systems. Matthew Russo, Chunwei Liu, Sivaprasad Sudhir, Gerardo Vitagliano, Michael Cafarella, Tim Kraska, Samuel Madden. arXiv:2505.14661.",
+        "source": "https://arxiv.org/abs/2505.14661",
+        "eventDate": "2025-05-20",
+        "discoveredDate": "2026-12-25"
       }
     ],
     "publicationDate": "2025-05-20",
-    "publicationDateSource": "https://arxiv.org/abs/2505.14661"
+    "publicationDateSource": "https://arxiv.org/abs/2505.14661",
+    "summary": "Abacus selects physical implementations of semantic operators under constraints on quality, cost and latency. It estimates operator performance from validation examples, prior estimates, or model judgments.",
+    "metadataNote": "The imported survey citation misattributes the paper. The arXiv byline lists Matthew Russo, Chunwei Liu, Sivaprasad Sudhir, Gerardo Vitagliano, Michael Cafarella, Tim Kraska, and Samuel Madden."
   },
   {
     "id": "arxiv-2507-06515",
@@ -4909,5 +4926,86 @@
         "source": "references/state-of-the-art.md"
       }
     ]
+  },
+  {
+    "id": "farsight",
+    "name": "Farsight",
+    "title": "Farsight: A Database-Native Framework for LLM-Backed Query Processing",
+    "url": "https://arxiv.org/abs/2612.38503",
+    "year": 2026,
+    "category": "Research engine",
+    "sourceType": "Research paper",
+    "relevance": "Core SQPE research",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-25",
+    "profile": true,
+    "evidence": "Publication record, abstract and version 1 author block checked.",
+    "interface": "SQL over model-enriched virtual columns",
+    "summary": "Farsight lets analysts declare a virtual column with a domain and a function that supplies its values. SQL probes identify cells whose values could still affect a query result. The middleware computes those cells on demand and keeps the values for later queries.",
+    "caveat": "The authors’ equivalence result assumes the function returns values in the declared domain. It concerns agreement with full enrichment. The accuracy of the model’s labels is a separate question.",
+    "tags": [
+      "Query execution",
+      "Virtual columns",
+      "Cross-query reuse"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.38503"
+    ],
+    "publicationDate": "2026-12-23",
+    "publicationDateSource": "https://arxiv.org/abs/2612.38503",
+    "provenance": [
+      {
+        "citation": "Farsight: A Database-Native Framework for LLM-Backed Query Processing. Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra. arXiv:2612.38503, 2026.",
+        "source": "https://arxiv.org/abs/2612.38503",
+        "eventDate": "2026-12-23",
+        "discoveredDate": "2026-12-25"
+      },
+      {
+        "line": 2089,
+        "citation": "[Farsight: A Database-Native Framework for LLM-Backed Query Processing](https://arxiv.org/abs/2612.38503). Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra. arXiv:2612.38503, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ]
+  },
+  {
+    "id": "multimodal-rag-search",
+    "name": "Multimodal RAG search",
+    "title": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+    "url": "https://arxiv.org/abs/2612.35915",
+    "year": 2026,
+    "category": "Benchmark",
+    "sourceType": "Research paper",
+    "relevance": "Related methods and background",
+    "reviewStatus": "Publication record checked",
+    "verifiedDate": "2026-12-25",
+    "profile": true,
+    "evidence": "Publication record, abstract, author block and database configurations in version 1 checked.",
+    "interface": "Vector search with relational attributes",
+    "summary": "Roy and Ray evaluate multimodal retrieval in PostgreSQL with pgvector and in SQLite with a vector extension. They use a nutrition application with image and text data and a synthetic workload to examine scaling.",
+    "caveat": "The study measures retrieval in two database configurations. Its workload gives limited evidence about the cost or quality of evaluating natural-language predicates across an entire relation.",
+    "tags": [
+      "Multimodal retrieval",
+      "Vector databases",
+      "Evaluation"
+    ],
+    "aliases": [
+      "https://doi.org/10.48550/arXiv.2612.35915"
+    ],
+    "publicationDate": "2026-12-21",
+    "publicationDateSource": "https://arxiv.org/abs/2612.35915",
+    "provenance": [
+      {
+        "citation": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation. Suchitra Roy, Suprio Ray. arXiv:2612.35915, 2026.",
+        "source": "https://arxiv.org/abs/2612.35915",
+        "eventDate": "2026-12-21",
+        "discoveredDate": "2026-12-25"
+      },
+      {
+        "line": 2265,
+        "citation": "[The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation](https://arxiv.org/abs/2612.35915). Suchitra Roy, Suprio Ray. arXiv:2612.35915, 2026.",
+        "source": "references/state-of-the-art.md"
+      }
+    ],
+    "benchmarkGroup": "adjacent"
   }
 ]

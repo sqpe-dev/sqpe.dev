@@ -687,6 +687,62 @@
           "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking"
         }
       ]
+    },
+    {
+      "id": "farsight-preprint",
+      "date": "2026-12-23",
+      "title": "Farsight asks which model outputs can still change a SQL result",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "Farsight declares model outputs as virtual columns. SQL probes narrow enrichment to cells that can still affect the answer. Computed values persist for subsequent queries.",
+      "implication": "Under the declared-domain assumption, the authors show that these probes can skip model calls while preserving the result of full enrichment. The comparison holds the supplied values fixed.",
+      "recordIds": ["farsight"],
+      "sources": [
+        {
+          "label": "Farsight preprint",
+          "url": "https://arxiv.org/abs/2612.38503"
+        }
+      ]
+    },
+    {
+      "id": "multimodal-rag-search-preprint",
+      "date": "2026-12-21",
+      "title": "Multimodal retrieval in PostgreSQL and SQLite",
+      "scope": "adjacent",
+      "kind": "Research",
+      "summary": "Roy and Ray evaluate search over images and text in two vector-relational database configurations. Their workloads include a nutrition application and synthetic data for studying scale.",
+      "implication": "A query that retrieves candidates by embedding similarity has a different evaluation target from a semantic filter that must identify all qualifying rows. The study provides a point of comparison for the retrieval step.",
+      "recordIds": ["multimodal-rag-search"],
+      "sources": [
+        {
+          "label": "Retrieval study",
+          "url": "https://arxiv.org/abs/2612.35915"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-functions-batch-ga",
+      "date": "2026-12-22",
+      "title": "Databricks adds decision queries to its generally available batch API",
+      "scope": "direct",
+      "kind": "Product",
+      "summary": "The asynchronous AI Functions API accepts batches of ai_decide requests. That function evaluates questions about each input and returns probabilities, choices or scores.",
+      "implication": "External applications can submit and monitor a batch of semantic decisions. The API documents the execution interface. Query-plan selection and answer quality require separate evidence.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "December 22 release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available"
+        },
+        {
+          "label": "Batch API",
+          "url": "https://docs.databricks.com/api/ai-functions/v1/batch"
+        },
+        {
+          "label": "Decision function",
+          "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide"
+        }
+      ]
     }
   ],
   "issues": [

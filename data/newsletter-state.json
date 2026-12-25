@@ -4,6 +4,9 @@
   "pendingItemIds": [
     "raptor-preprint",
     "vectraflow-d-release",
-    "databricks-ai-functions-usage-tracking"
+    "databricks-ai-functions-usage-tracking",
+    "farsight-preprint",
+    "multimodal-rag-search-preprint",
+    "databricks-ai-functions-batch-ga"
   ]
 }

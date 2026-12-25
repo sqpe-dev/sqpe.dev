@@ -1,6 +1,6 @@
 {
-  "checkedDate": "2026-12-18",
-  "catalogCommit": "fa73c0aefaa92b7df219f4e8cac838541d9457fa",
+  "checkedDate": "2026-12-25",
+  "catalogCommit": "d2cc1d18e77b85a1c40ebdae566ecd3a3f9534c1",
   "coverage": [
     {
       "catalogId": "lotus",
@@ -1001,6 +1001,20 @@
       "status": "included",
       "workId": "actis",
       "source": "https://arxiv.org/abs/2611.35595"
+    },
+    {
+      "catalogId": "farsight",
+      "catalogTitle": "Farsight: A Database-Native Framework for LLM-Backed Query Processing",
+      "status": "included",
+      "workId": "farsight",
+      "source": "https://arxiv.org/abs/2612.38503"
+    },
+    {
+      "catalogId": "multimodal-rag-search",
+      "catalogTitle": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+      "status": "included",
+      "workId": "multimodal-rag-search",
+      "source": "https://arxiv.org/abs/2612.35915"
     }
   ],
   "people": [
@@ -1678,7 +1692,11 @@
     { "id": "zhifeng-bao", "name": "Zhifeng Bao" },
     { "id": "neil-marchant", "name": "Neil Marchant" },
     { "id": "benjamin-rubinstein", "name": "Benjamin Rubinstein" },
-    { "id": "olga-ohrimenko", "name": "Olga Ohrimenko" }
+    { "id": "olga-ohrimenko", "name": "Olga Ohrimenko" },
+    { "id": "sarvesh-pandey", "name": "Sarvesh Pandey" },
+    { "id": "vishal-chakraborty", "name": "Vishal Chakraborty" },
+    { "id": "suchitra-roy", "name": "Suchitra Roy" },
+    { "id": "suprio-ray", "name": "Suprio Ray" }
   ],
   "works": [
     {
@@ -7267,6 +7285,70 @@
         "checkedDate": "2026-12-18",
         "basis": "Versioned PDF first-page author block"
       }
+    },
+    {
+      "id": "farsight",
+      "catalogIds": ["farsight"],
+      "title": "Farsight: A Database-Native Framework for LLM-Backed Query Processing",
+      "kind": "paper",
+      "scope": "core",
+      "originalScope": "core",
+      "date": "2026-12-23",
+      "topic": "Query execution",
+      "url": "https://arxiv.org/abs/2612.38503v1",
+      "metadataSource": "https://arxiv.org/abs/2612.38503",
+      "checkedDate": "2026-12-25",
+      "authors": [
+        {
+          "name": "Ashwin Gerard Colaco",
+          "personId": "ashwin-colaco",
+          "affiliations": ["University of California, Irvine"]
+        },
+        {
+          "name": "Sarvesh Pandey",
+          "personId": "sarvesh-pandey",
+          "affiliations": ["University of California, Irvine"]
+        },
+        {
+          "name": "Vishal Chakraborty",
+          "personId": "vishal-chakraborty",
+          "affiliations": ["University of California, Irvine"]
+        },
+        {
+          "name": "Sharad Mehrotra",
+          "personId": "sharad-mehrotra",
+          "affiliations": ["University of California, Irvine"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.38503v1",
+      "affiliationReview": { "checkedDate": "2026-12-25", "basis": "Version 1 PDF author block" }
+    },
+    {
+      "id": "multimodal-rag-search",
+      "catalogIds": ["multimodal-rag-search"],
+      "title": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+      "kind": "paper",
+      "scope": "related",
+      "originalScope": "related",
+      "date": "2026-12-21",
+      "topic": "Multimodal retrieval",
+      "url": "https://arxiv.org/abs/2612.35915v1",
+      "metadataSource": "https://arxiv.org/abs/2612.35915",
+      "checkedDate": "2026-12-25",
+      "authors": [
+        {
+          "name": "Suchitra Roy",
+          "personId": "suchitra-roy",
+          "affiliations": ["University of New Brunswick"]
+        },
+        {
+          "name": "Suprio Ray",
+          "personId": "suprio-ray",
+          "affiliations": ["University of New Brunswick"]
+        }
+      ],
+      "affiliationSource": "https://arxiv.org/pdf/2612.35915v1",
+      "affiliationReview": { "checkedDate": "2026-12-25", "basis": "Version 1 PDF author block" }
     }
   ],
   "classificationPolicy": {

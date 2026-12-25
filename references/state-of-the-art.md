@@ -1,6 +1,6 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: December 18, 2026. See the [Changelog](#changelog)._
+_Last updated: December 25, 2026. See the [Changelog](#changelog)._
 
 ## Scope
 
@@ -615,6 +615,8 @@ Databricks is important in this landscape because it combines:
 - MLflow and evaluation infrastructure,
 - agent and Genie-style enterprise data interfaces.
 
+Databricks made its [asynchronous AI Functions API](https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available) generally available on December 22. An external application can submit a batch of decisions and retrieve its status. The [decision function](https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide) returns a probability, named choice, or score for a question about each input. Batching determines how these requests are submitted. It leaves open which inputs a relational plan needs to evaluate.
+
 From an SQPE perspective, Databricks is currently strongest as an AI-enabled lakehouse platform. The open research question is how far the platform moves from UDF-style AI calls toward optimizer-visible semantic operators with cost, quality, and provenance semantics.
 
 ---
@@ -622,6 +624,10 @@ From an SQPE perspective, Databricks is currently strongest as an AI-enabled lak
 ### 6. LLM UDF and inference optimization inside relational workloads
 
 [GSQ](https://arxiv.org/abs/2612.05153) executes relational operators and task-specialized model inference in the same GPU process. It applies non-generative proxies where suitable for text, image, and audio inputs. Its comparison with served multimodal models changes both the model and its placement. Isolating the effect of execution placement would require holding the model fixed.
+
+#### Farsight: demand-driven enrichment
+
+[Farsight](https://arxiv.org/abs/2612.38503) represents an expensive attribute as a virtual column with a declared domain. Consider a query that asks which labels occur in a collection. Once each possible label has occurred, filling the remaining cells cannot add another distinct value. Farsight uses SQL probes to find cells that could still change an answer, computes their values, and repeats. The database optimizer plans the probes, and later queries can reuse the computed cells. The equivalence to full enrichment depends on each returned value belonging to the declared domain.
 
 #### Optimizing LLM Queries in Relational Workloads
 
@@ -1748,6 +1754,8 @@ A RAG system often answers one question at a time. An SQPE can express bulk anal
 - rank documents by a task-specific rubric,
 - compute approximate statistics over semantic predicates.
 
+[Roy and Ray](https://arxiv.org/abs/2612.35915) evaluate an adjacent task in PostgreSQL and SQLite. Their queries retrieve multimodal candidates for a nutrition application, and synthetic inputs expose the effect of collection size. A retrieval experiment can measure the cost of finding candidates for a semantic join. Evaluating the join also requires checking how many qualifying pairs fall outside the candidate set.
+
 ### SQPEs versus vector databases
 
 Vector databases provide similarity search and indexing. SQPEs may use vector search as a physical operator, but semantic queries often require more than similarity:
@@ -2078,6 +2086,8 @@ For a concise but deep entry into the area:
 
 ### Core SQPE papers
 
+- [Farsight: A Database-Native Framework for LLM-Backed Query Processing](https://arxiv.org/abs/2612.38503). Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra. arXiv:2612.38503, 2026.
+
 - [Decision Models for Continuous Semantic Queries in VectraFlow-D](https://arxiv.org/abs/2612.25349). Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan. arXiv:2612.25349, 2026.
 
 - [SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution](https://arxiv.org/abs/2612.10198). Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis. arXiv:2612.10198, 2026.
@@ -2150,6 +2160,7 @@ For a concise but deep entry into the area:
 - [BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance](https://doi.org/10.18653/v1/2023.findings-emnlp.896). Karel D'Oosterlinck et al. Findings of EMNLP 2023.
 - [Implementing Semantic Join Operators Efficiently](https://arxiv.org/abs/2510.08489). Immanuel Trummer. 2025. Also referred to above as the Adaptive Block Join / ABJ line of work.
 - [Abacus: A Cost-Based Optimizer for Semantic Operator Systems](https://arxiv.org/abs/2505.14661). Konstantinos Chasialis, Yannis Foufoulas, Alkis Simitsis, Yannis Ioannidis, Samuel Madden, Michael Cafarella. 2025.
+  *Byline correction, December 25, 2026.* The [primary record](https://arxiv.org/abs/2505.14661) credits Matthew Russo, Chunwei Liu, Sivaprasad Sudhir, Gerardo Vitagliano, Michael Cafarella, Tim Kraska, and Samuel Madden.
 - [Quest: Query Optimization in Unstructured Document Analysis](https://arxiv.org/abs/2507.06515). Zhaoze Sun, Qiyan Deng, Chengliang Chai, Kaisen Jin, Xinyu Guo, Han Han, Ye Yuan, Guoren Wang, Lei Cao. 2025.
 - [ScaleDoc: Scaling LLM-based Predicates over Large Document Collections](https://arxiv.org/abs/2509.12610). Hengrui Zhang, Yulong Hui, Yihao Liu, Huanchen Zhang. 2025.
 - [Beyond Linear LLM Invocation: An Efficient and Effective Semantic Filter Paradigm](https://arxiv.org/abs/2603.04799). Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu. 2026.
@@ -2251,6 +2262,8 @@ These sources are especially relevant because LROBench reframes them as instance
 
 ### Adjacent data management and extraction systems
 
+- [The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation](https://arxiv.org/abs/2612.35915). Suchitra Roy, Suprio Ray. arXiv:2612.35915, 2026.
+
 - [Agentic Parsing: Reading CSV Files the Way Humans Do](https://arxiv.org/abs/2612.13274). Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf. arXiv:2612.13274, 2026.
 
 - [SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data](https://arxiv.org/abs/2612.09408). Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar. arXiv:2612.09408, 2026.
@@ -2322,6 +2335,7 @@ This section consolidates the previous update notes into one end-of-document his
 | December 5, 2026 | DecideSQL system report | Added the December 1 companion report on probabilistic relations, decision reuse, and answer probabilities after checking the publication record and abstract. |
 | December 8, 2026 | Relational pruning, GPU inference, and view maintenance | Added SWAN-AISQL, UniBays, GSQ, SemMV, and the SHIBA benchmark from publication records and abstracts. Checked vendor documentation for input access, function deployment, and model-assisted classification. |
 | December 18, 2026 | Plan search, continuous queries, and cascade tuning | Added RAPTOR, VectraFlow-D, Falcon, ACTIS, and CSVStorm from publication records and abstracts. Reconciled the Meta Engine version titles and checked the document-processing release notes. |
+| December 25, 2026 | Demand-driven inference and retrieval | Added Farsight and the multimodal vector-relational study from their preprints, checked the Databricks batch API release, and annotated the Abacus byline from its primary record. |
 
 ### Sources added or elevated in the core SQPE expansion
 

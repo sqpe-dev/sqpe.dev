@@ -4,96 +4,80 @@
   "site": {
     "status": "completed",
     "operation": "site",
-    "date": "2026-12-18",
-    "summary": "Reviewed developments since the December 8 site review, including the December 13 newsletter. Added RAPTOR and VectraFlow-D and queued both with Databricks AI Functions usage tracking. Added the November Falcon and ACTIS papers as earlier work. Reconciled the Meta Engine titles across versions and verified the query-centric AI workflow paper. The four new papers have complete contributor bylines and versioned affiliations. No contributor records are pending.",
+    "date": "2026-12-25",
+    "summary": "Added Farsight as an engine and the PostgreSQL/SQLite multimodal retrieval study as an adjacent evaluation. Checked both complete bylines and versioned affiliations. Queued both preprints and the Databricks asynchronous AI Functions release alongside the three pending developments. Verified the Abacus and adaptive block join records, including a byline correction for the historical Abacus citation. No catalog papers await contributor review.",
     "sources": [
       {
-        "url": "https://arxiv.org/abs/2612.26961",
-        "finding": "RAPTOR uses an agent to inspect a dataset, propose changes to a semantic query plan, and measure candidate plans on a subset of the data. The agent uses operator measurements and earlier trials to choose its next rewrites."
+        "url": "https://arxiv.org/abs/2612.38503",
+        "finding": "Farsight lets analysts declare a virtual column with a domain and a function that supplies its values. SQL probes identify cells whose values could still affect a query result. The middleware computes those cells on demand and keeps the values for later queries."
       },
       {
-        "url": "https://arxiv.org/pdf/2612.26961v1",
-        "finding": "The version 1 byline identifies Joy Ren (MIT), Matthew Russo (MIT), Michael Cafarella (MIT), Tim Kraska (MIT), Samuel Madden (MIT)."
+        "url": "https://arxiv.org/pdf/2612.38503v1",
+        "finding": "The version 1 author block lists Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra at University of California, Irvine. The first page also prints a publisher DOI that did not resolve at review time. The catalog records the verified preprint only."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.35915",
+        "finding": "Roy and Ray introduce a multimodal retrieval evaluation with two vector-relational databases, a nutrition application, and synthetic inputs of varying size. The first preprint was submitted December 21."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.35915v1",
+        "finding": "The version 1 author block lists Suchitra Roy, Suprio Ray at University of New Brunswick. The experimental setup identifies PostgreSQL with pgvector and SQLite with a vector extension."
+      },
+      {
+        "url": "https://arxiv.org/html/2610.32586v1",
+        "finding": "The OCTOPUS author block and the Farsight PDF give the same Irvine affiliation and contact address for Ashwin Colaco and Ashwin Gerard Colaco. Both papers list Sharad Mehrotra as a coauthor. The two byline forms share one contributor identity."
+      },
+      {
+        "url": "https://arxiv.org/abs/2505.14661",
+        "finding": "Abacus selects physical implementations of semantic operators under constraints on quality, cost and latency. It estimates operator performance from validation examples, prior estimates, or model judgments. The imported survey citation misattributes the paper. The arXiv byline lists Matthew Russo, Chunwei Liu, Sivaprasad Sudhir, Gerardo Vitagliano, Michael Cafarella, Tim Kraska, and Samuel Madden."
+      },
+      {
+        "url": "https://arxiv.org/abs/2510.08489",
+        "finding": "Trummer batches rows from both join inputs into a prompt and asks the model to identify matching pairs. The choice of block sizes accounts for both input and output limits. An adaptive variant addresses uncertainty about how many pairs will match."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query",
+        "finding": "The SQL function invokes a model-serving endpoint and returns its parsed response. Databricks documents real-time and batch inference."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available",
+        "finding": "The December 22 announcement makes the asynchronous AI Functions API generally available and lists support for ai_decide. The separately documented Lakeflow AI Function tasks remain in beta."
+      },
+      {
+        "url": "https://docs.databricks.com/api/ai-functions/v1/batch",
+        "finding": "The API creates, inspects, lists and cancels batches. Requests are read from Unity Catalog volumes. The endpoint field includes ai_decide, ai_classify, ai_parse_document and ai_extract."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+        "finding": "ai_decide applies questions to text, structured data or images and returns probabilities, named choices or scores for use in SQL."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/",
+        "finding": "The beta Lakeflow tasks cover parsing, extraction and classification. They track input changes and write per-row or per-file results to a managed table."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26961",
+        "finding": "RAPTOR measures alternative query plans on a subset of the input. The agent uses earlier trial results to choose subsequent rewrites."
       },
       {
         "url": "https://arxiv.org/abs/2612.25349",
-        "finding": "VectraFlow-D maintains state for standing queries over arriving records. Its operators can classify a record, decide whether it continues a window, or score its relevance. A Python library and the Studio interface support live and archived inputs."
-      },
-      {
-        "url": "https://arxiv.org/pdf/2612.25349v1",
-        "finding": "The version 1 byline identifies Peter Popescu (Brown University), Shu Chen (Brown University), Ugur Cetintemel (Brown University), Deepti Raghavan (Brown University)."
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.36385",
-        "finding": "Falcon learns predicate-specific scores from embeddings, model-derived priors, and a sample labeled by an oracle. A lightweight proxy handles confident cases and routes uncertain records to the oracle. Threshold selection uses an F1 target."
-      },
-      {
-        "url": "https://arxiv.org/pdf/2611.36385v1",
-        "finding": "The version 1 byline identifies Zepeng Liu (University of Queensland), Hai Lan (University of Queensland), Yiming Shi (University of Queensland), Sheng Wang (Wuhan University), Zhifeng Bao (University of Queensland)."
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.35595",
-        "finding": "ACTIS acquires oracle labels incrementally to tune cascade thresholds for precision and recall. It uses sequential tests that remain valid as labels accumulate and weighs the cost of another label against expected savings on the remaining workload."
-      },
-      {
-        "url": "https://arxiv.org/pdf/2611.35595v1",
-        "finding": "The version 1 byline identifies Neil Marchant (University of Melbourne), Renata Borovica-Gajic (University of Melbourne), Benjamin Rubinstein (University of Melbourne), Olga Ohrimenko (University of Melbourne)."
-      },
-      {
-        "url": "https://arxiv.org/abs/2602.01701",
-        "finding": "Meta Engine routes operators to specialized systems for different data modalities. Adapters translate each routed subquery into the backend interface, and an aggregator combines the results."
-      },
-      {
-        "url": "https://arxiv.org/abs/2602.01701v1",
-        "finding": "The first version is titled Meta Engine: A Unified Semantic Query Engine on Heterogeneous LLM-Based Query Systems."
-      },
-      {
-        "url": "https://arxiv.org/abs/2602.01701v2",
-        "finding": "Version 2 is titled Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data. The identifier and first submission date are shared with version 1."
-      },
-      {
-        "url": "https://arxiv.org/abs/2607.00254",
-        "finding": "The study compares progressive aggregate sampling with filtering by a small decision-tree proxy trained on oracle labels. A shared label cache lets the two approaches reuse observations when estimating or selecting outputs in AI workflows."
-      },
-      {
-        "url": "https://arxiv.org/abs/2612.13274",
-        "finding": "CSVStorm evaluates exact whole-table reconstruction when files contain hierarchical headers, footnotes, or other structural irregularities. The authors compare parsers against human-verified tables."
-      },
-      {
-        "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga",
-        "finding": "The November document extraction improvements became generally available on December 10. The updated behavior applies when cross-region inference is enabled."
-      },
-      {
-        "url": "https://github.com/mitdbg/RAPTOR",
-        "finding": "The project documentation describes measuring plan performance on an optimization subset and using the search history to select subsequent candidates."
-      },
-      {
-        "url": "https://database.cs.brown.edu/vectraflow-d/",
-        "finding": "The Brown Database Group describes the Python library and Studio workbench for continuous semantic queries."
-      },
-      {
-        "url": "https://github.com/brown-db/vectraflow-d",
-        "finding": "The release documentation specifies a local workbench run from a source checkout."
+        "finding": "VectraFlow-D evaluates standing queries as records arrive. Its library and workbench support stateful decisions about matches, windows and relevance."
       },
       {
         "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking",
-        "finding": "The December 15 release note adds AI Functions usage to the system table, including request attribution, latency, failures, and page counts for ai_parse_document."
-      },
-      {
-        "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking",
-        "finding": "The system table exposes request and response metadata, including latency and measured page counts for document parsing."
+        "finding": "The December 15 change records the caller, latency and failures for AI Functions requests and adds page counts for document parsing. It is a separate event from the December 22 API release."
       },
       {
         "url": "https://arxiv.org/list/cs.DB/recent",
-        "finding": "The December database announcements include the RAPTOR and VectraFlow-D reports. Their submission dates were verified on the individual records."
+        "finding": "The recent database listing includes Farsight. The submission date and author list were checked on its publication record."
       },
       {
-        "url": "https://arxiv.org/search/?query=%22semantic+filtering%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
-        "finding": "The search also surfaced Falcon and ACTIS. Their first submissions date to November 26."
+        "url": "https://arxiv.org/abs/2612.33805",
+        "finding": "Pipette compiles a language for model-authored queries into PostgreSQL SQL and checks result conditions within the query snapshot. Its paper studies query authoring and checking."
       },
       {
         "url": "https://docs.cloud.google.com/bigquery/docs/release-notes",
-        "finding": "The December 17 entry adds AI.TRANSLATE to conversational analytics. The function itself was already generally available."
+        "finding": "The December 18 entry adds a model option for existing generative AI functions. It describes a model availability change."
       }
     ],
     "blockers": [],
@@ -102,9 +86,11 @@
         "cadenza-publication",
         "csvstorm-preprint",
         "decidesql-preprint-v1",
+        "farsight-preprint",
         "fdj-preprint",
         "imlane-library",
         "jevdb-v1",
+        "multimodal-rag-search-preprint",
         "nousdb-v2",
         "octopus-v1-background",
         "probe-v1-background",
@@ -121,19 +107,19 @@
     },
     "survey": {
       "status": "updated",
-      "summary": "Added agent-driven plan search, continuous query execution, and a comparison of cascade quality targets. Integrated CSVStorm and the December extraction release from the latest issue, and distinguished the two Meta Engine preprint titles.",
+      "summary": "Added an example of domain-bounded enrichment, distinguished multimodal candidate retrieval from join coverage, documented the batch decision interface, and annotated the historical Abacus citation with the verified byline.",
       "sources": [
-        "https://arxiv.org/abs/2612.26961",
-        "https://arxiv.org/abs/2612.25349",
-        "https://arxiv.org/abs/2611.36385",
-        "https://arxiv.org/abs/2611.35595",
-        "https://arxiv.org/abs/2612.13274",
-        "https://arxiv.org/abs/2602.01701v1",
-        "https://arxiv.org/abs/2602.01701v2",
-        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga",
-        "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking",
-        "https://database.cs.brown.edu/vectraflow-d/"
+        "https://arxiv.org/abs/2612.38503",
+        "https://arxiv.org/abs/2612.35915",
+        "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available",
+        "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+        "https://arxiv.org/abs/2505.14661"
       ]
+    },
+    "article": {
+      "status": "unchanged",
+      "summary": "The editorial hold preserves the published survey edition. A future revision could compare Farsight’s domain-based stopping condition with approximate semantic filtering.",
+      "sources": ["https://arxiv.org/abs/2612.38503"]
     }
   },
   "newsletter": {
@@ -209,5 +195,9 @@
       "summary": "The newsletter review preserves the December 8 survey. The CSVStorm paper adds adjacent evidence about reconstructing tables before query execution.",
       "sources": ["https://arxiv.org/abs/2612.13274", "https://arxiv.org/abs/2612.10198"]
     }
+  },
+  "pendingPublication": {
+    "operation": "site",
+    "date": "2026-12-25"
   }
 }
