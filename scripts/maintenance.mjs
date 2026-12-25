@@ -23,6 +23,12 @@ import {
 } from './survey-editions.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// Editorial hold. Only resume scheduled editions after the editor lifts it.
+const surveyPublicationPaused = true;
+export function publishesSurvey(operation) {
+  return operation === 'site' && !surveyPublicationPaused;
+}
+
 const catalog = resolve(site, '../catalog');
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const save = (path, data) => writeFile(path, JSON.stringify(data, null, 2) + '\n');
@@ -101,6 +107,12 @@ export function validateProposal({
     date,
     operation,
   });
+  if (surveyPublicationPaused)
+    assert.deepEqual(
+      article,
+      beforeArticle,
+      'Survey publication is paused. Keep article.json unchanged.',
+    );
   validateArticleProposal({
     before: beforeArticle,
     after: article,
@@ -328,7 +340,7 @@ async function accept(proposalDirectory) {
     operation: process.env.MAINTENANCE_OPERATION,
     date: process.env.MAINTENANCE_DATE,
   });
-  if (report.operation === 'site') {
+  if (publishesSurvey(report.operation)) {
     await publishEdition({ date: report.date, article, records, people });
     if (!isDeepStrictEqual(beforeArticle, article)) await save(resolve(site, articlePath), article);
   }
@@ -424,13 +436,19 @@ async function main() {
     case 'push-site': {
       const { pendingPublication } = await readState();
       const editionFiles = [];
-      if (pendingPublication?.operation === 'site') {
+      if (publishesSurvey(pendingPublication?.operation)) {
         const {
           current: { date },
         } = await json(resolve(site, publicationPath));
         assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
         assert.equal(date, pendingPublication.date, 'Site review is missing its survey edition');
         editionFiles.push(articlePath, publicationPath, pdfPath);
+      } else {
+        assert.equal(
+          git(site, 'status', '--porcelain', '--', 'survey/'),
+          '',
+          'This run must preserve the published survey, including staged files',
+        );
       }
       await output(
         'site_sha',
