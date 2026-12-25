@@ -1,6 +1,6 @@
 {
-  "lastVerifiedAt": "2026-12-24T22:40:39.126Z",
-  "lastVerifiedCommit": "0ab17c5d3346d4589449178f1c7e4c501442af89",
+  "lastVerifiedAt": "2026-12-25T15:32:51.432Z",
+  "lastVerifiedCommit": "6596ad90de3bcb226b0e08adca7d07a539d3c88e",
   "site": {
     "status": "completed",
     "operation": "site",
@@ -195,9 +195,5 @@
       "summary": "The newsletter review preserves the December 8 survey. The CSVStorm paper adds adjacent evidence about reconstructing tables before query execution.",
       "sources": ["https://arxiv.org/abs/2612.13274", "https://arxiv.org/abs/2612.10198"]
     }
-  },
-  "pendingPublication": {
-    "operation": "site",
-    "date": "2026-12-25"
   }
 }
